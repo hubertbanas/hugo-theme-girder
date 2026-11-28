@@ -1,12 +1,12 @@
 {
   $schema: 'https://docs.renovatebot.com/renovate-schema.json',
   // config:recommended plus digest pinning of actions and images, weekly lock
-  // file maintenance, config migration and abandoned-package detection.
+  // file maintenance, config migration and abandoned-package detection. The
+  // Dependency Dashboard comes with it (config:recommended), so it isn't set here.
   extends: ['config:best-practices'],
   schedule: ['on friday and saturday'],
   timezone: 'America/New_York',
   lockFileMaintenance: { enabled: true, schedule: ['on friday and saturday'] },
-  dependencyDashboard: true,
   prConcurrentLimit: 5,
   assignees: ['hubertbanas'],
   packageRules: [
