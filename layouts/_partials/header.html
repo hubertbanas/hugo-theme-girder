@@ -19,7 +19,7 @@
           {{ end }}
           {{ if $showTitle }}<span class="navbar__brand-text">{{ site.Title }}</span>{{ end }}
         </a>
-        {{/* The colour-scheme button: automatic (as the visitor's device),
+        {{/* The color-scheme button: automatic (as the visitor's device),
              light or dark. Shown by assets/js/color-scheme.js, so without
              scripts there's no button and the scheme is automatic.
              [params] dark_mode_toggle = false leaves it out. */}}
@@ -30,7 +30,7 @@
               <a href="{{ .url }}" target="_blank" rel="noopener"><span class="sr-only">{{ .name }} (opens in a new tab)</span>{{ partial "icon.html" (.icon | default .name) }}</a>
             {{ end }}
             {{ if $toggle }}
-              <button type="button" class="scheme-toggle" aria-label="Colour scheme: automatic" hidden>
+              <button type="button" class="scheme-toggle" aria-label="Color scheme: automatic" hidden>
                 <span class="scheme-toggle__icon scheme-toggle__icon--auto">{{ partial "icon.html" "circle-half" }}</span>
                 <span class="scheme-toggle__icon scheme-toggle__icon--light">{{ partial "icon.html" "sun" }}</span>
                 <span class="scheme-toggle__icon scheme-toggle__icon--dark">{{ partial "icon.html" "moon" }}</span>

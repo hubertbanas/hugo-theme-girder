@@ -1,6 +1,6 @@
 {
   "version": "0.2",
-  "language": "en,en-GB",
+  "language": "en",
   "words": [
     "Agafonkin",
     "Banas",
@@ -38,10 +38,12 @@
     "Poznań",
     "Referer",
     "Salvino",
+    "Sergey",
     "Sherbakov",
     "stylesheet",
     "Stöhr",
     "toplevel",
+    "unpadded",
     "Vadim",
     "Vilcina",
     "Volodymyr",

@@ -1,6 +1,6 @@
 // The theme's settings.
 //
-// Colours are CSS custom properties, so they can change with the colour
+// Colors are CSS custom properties, so they can change with the color
 // scheme while the page is open: _colors.scss sets them, for the light and
 // the dark scheme, from the site's [params.colors] and [params.colors_dark].
 @use 'sass:color';
@@ -28,11 +28,11 @@ $color-btn-border: var(--color-btn-border);
 $color-btn-border-hover: var(--color-btn-border-hover);
 $color-focus: var(--color-focus);
 
-// Text on the primary colour, and on the carousel's dark caption box, is
+// Text on the primary color, and on the carousel's dark caption box, is
 // white in both schemes.
 $color-white: #ffffff;
 
-// The primary colour lightened, for small text on the dark caption box (at
+// The primary color lightened, for small text on the dark caption box (at
 // least 4.5:1 there, even over a white photo).
 $color-primary-on-dark: color.scale(hugo.$light-primary, $lightness: 60%);
 
