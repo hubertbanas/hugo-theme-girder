@@ -1,4 +1,4 @@
-// The colours, as CSS custom properties on :root: the light scheme, and the
+// The colors, as CSS custom properties on :root: the light scheme, and the
 // dark one for visitors whose device asks for dark (prefers-color-scheme) or
 // who picked dark with the header's button (data-color-scheme="dark" on
 // <html>, set by assets/js/color-scheme.js). The other partials use them
@@ -7,13 +7,13 @@
 // The palettes come from layouts/_partials/main-css.html (the theme's
 // defaults and the site's [params.colors] / [params.colors_dark]). The
 // light scheme's greys are fixed; the dark scheme's are mixed from its
-// background colour, so a site's own dark background keeps them in tune.
+// background color, so a site's own dark background keeps them in tune.
 @use 'sass:color';
 @use 'sass:math';
 @use 'sass:string';
 @use 'hugo:vars' as hugo;
 
-// A computed colour rounded to whole channels, so it's written as #rrggbb.
+// A computed color rounded to whole channels, so it's written as #rrggbb.
 @function round($color) {
   @return rgb(
     math.round(color.channel($color, 'red', $space: rgb)),
@@ -22,7 +22,7 @@
   );
 }
 
-// A colour for an SVG in a data: URL: hex, with "#" written %23.
+// A color for an SVG in a data: URL: hex, with "#" written %23.
 @function svg-color($color) {
   $digits: '0123456789abcdef';
   $out: '%23';

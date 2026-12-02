@@ -14,7 +14,7 @@ A boxed, corporate [Hugo](https://gohugo.io/) theme for company sites: a hero ca
 - Page layouts: text beside a photo, quick-facts and link lists, figures, section listings, a photo gallery with a lightbox, and a contact page with an OpenStreetMap map
 - Responsive WebP images in several sizes, made by Hugo from your originals
 - Dark mode: follows the visitor's device, with a header button to pick automatic, light or dark (remembered, applied before the page is drawn)
-- Colours for both schemes set in your site config; your own styles in one file
+- Colors for both schemes set in your site config; your own styles in one file
 - Self-hosted fonts and scripts: pages load nothing from other hosts (except the map's tiles)
 - Works under a sub-path, such as a GitHub Pages project site
 - No jQuery, no Bootstrap, no npm needed to build: Hugo and Dart Sass only
@@ -61,7 +61,7 @@ All under `[params]` in your `hugo.toml`, all optional.
 | `copyright`                         | Footer text, Markdown; `{year}` becomes the current year                                                                                                                                               |
 | `hero_width`, `hero_height`         | The shape every hero photo is cropped to (default 1920 x 580)                                                                                                                                          |
 | `[[params.social]]`                 | Header links: `name`, `url`, and `icon` (`x`, `linkedin`, `facebook`, `github`, `instagram`, `youtube`; default: the name)                                                                             |
-| `[params.colors]`                   | `primary`, `primary_dark`, `link`, `text`, `muted`, `background`, `surface`, `dark` (what each colours: see the demo's config)                                                                         |
+| `[params.colors]`                   | `primary`, `primary_dark`, `link`, `text`, `muted`, `background`, `surface`, `dark` (what each colors: see the demo's config)                                                                          |
 | `[params.colors_dark]`              | The same keys for the dark scheme                                                                                                                                                                      |
 | `dark_mode`, `dark_mode_toggle`     | Dark mode (default on) and its header button (default shown); `false` turns either off                                                                                                                 |
 | `logo_dark`                         | A logo for the dark scheme (optional)                                                                                                                                                                  |
@@ -77,7 +77,7 @@ Menus: `main` is the navigation (up to three levels, with `parent`), `footer` th
 - `slides`: the hero carousel, each `image` (under `assets/`), `kicker`, `heading`, `link`, `alt`; plus `slides_interval` (ms) and `slides_label`
 - `tagline` and `buttons` (`label`, `link`, `style` `primary` or `default`): the band under the hero
 - `featured` (`heading`, `image`, `image_dark` for the dark scheme, `link`, `alt`) and `cards` (`title`, `text`, `image`, `link`)
-- `banner`: a line of text in a band of the primary colour
+- `banner`: a line of text in a band of the primary color
 - `logos`: a grid of logos (`image`, `name`, `link`, `width`, `height`)
 
 **Pages and sections**, all optional:
@@ -93,10 +93,10 @@ Menus: `main` is the navigation (up to three levels, with `parent`), `footer` th
 
 Links in front matter and in Markdown may be page paths (`/services/`, `../history.md`): the theme turns them into the right URLs.
 
-## Customising
+## Customizing
 
-- **Colours:** `[params.colors]` and `[params.colors_dark]`. Check the contrast of your own colours in both schemes: text and links at least 4.5:1 on their background, white text on `primary` too.
-- **Your own CSS:** create `assets/scss/_custom.scss` in your site. It's loaded last, and `@use 'variables' as *;` gives you the theme's colours (CSS custom properties, so they follow the scheme) and fonts, and `@include dark { … }` inside a rule styles it for the dark scheme only.
+- **Colors:** `[params.colors]` and `[params.colors_dark]`. Check the contrast of your own colors in both schemes: text and links at least 4.5:1 on their background, white text on `primary` too.
+- **Your own CSS:** create `assets/scss/_custom.scss` in your site. It's loaded last, and `@use 'variables' as *;` gives you the theme's colors (CSS custom properties, so they follow the scheme) and fonts, and `@include dark { … }` inside a rule styles it for the dark scheme only.
 - **Templates:** copy any file from the theme's `layouts/` into your site's `layouts/` at the same path and change it there.
 
 ## Working on the theme

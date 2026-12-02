@@ -89,7 +89,7 @@
   }
 }
 
-// The colour-scheme button, after the social links: its icon shows the
+// The color-scheme button, after the social links: its icon shows the
 // current setting (automatic, light or dark; color-scheme.js).
 .scheme-toggle {
   display: inline-flex;
@@ -138,7 +138,7 @@
 }
 
 // Three 3px bars, 3px apart (an inline SVG in currentColor, so it also shows
-// in forced-colours mode).
+// in forced-colors mode).
 .navbar__toggle-bars {
   display: block;
   width: 18px;
@@ -490,7 +490,7 @@
   }
 
   // Submenus are plain text indented under their parent, not the desktop
-  // dropdown's coloured panel.
+  // dropdown's colored panel.
   .navbar__submenu {
     position: static;
     box-shadow: none;

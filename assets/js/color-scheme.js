@@ -1,4 +1,4 @@
-// The colour scheme: automatic (as the visitor's device; the default), light
+// The color scheme: automatic (as the visitor's device; the default), light
 // or dark. The header's button steps through them, and the choice is kept in
 // localStorage. A chosen scheme is data-color-scheme="light" or "dark" on
 // <html> (see assets/scss/_colors.scss); automatic is no attribute.
@@ -36,7 +36,7 @@
 
   function label() {
     if (!button) return;
-    var name = 'Colour scheme: ' + names[current];
+    var name = 'Color scheme: ' + names[current];
     button.setAttribute('aria-label', name);
     button.title = name + (current === 'auto' ? ' (as your device)' : '');
   }
@@ -72,7 +72,7 @@
       save();
       load();
       label();
-      if (status) status.textContent = 'Colour scheme: ' + names[current];
+      if (status) status.textContent = 'Color scheme: ' + names[current];
     });
   });
 })();

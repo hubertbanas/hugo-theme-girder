@@ -51,9 +51,9 @@ disableKinds = ["taxonomy", "term", "rss"]
     name = "X"
     url = "https://x.com/"
 
-  # Colours; any not set keep the theme's default (shown here). primary is
+  # Colors; any not set keep the theme's default (shown here). primary is
   # the background of buttons, menus and the footer (under white text), link
-  # the colour of links ("auto": the primary colour), text the headings',
+  # the color of links ("auto": the primary color), text the headings',
   # muted the body text's, background the page's, surface the title band's
   # and code's, dark the band under the hero on phones.
   [params.colors]
@@ -67,7 +67,7 @@ disableKinds = ["taxonomy", "term", "rss"]
     dark = "#333333"
 
   # The same for the dark scheme. primary and primary_dark default to the
-  # light ones above; link "auto" is the primary colour lightened.
+  # light ones above; link "auto" is the primary color lightened.
   [params.colors_dark]
     link = "auto"
     text = "#e8e8e8"
