@@ -21,12 +21,12 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "cspell": "10.6.0",
+    "cspell": "10.7.0",
     "eslint": "10.16.0",
-    "eslint-config-prettier": "10.1.9",
-    "globals": "17.14.0",
+    "eslint-config-prettier": "10.2.0",
+    "globals": "17.15.0",
     "markdownlint-cli2": "0.24.2",
-    "prettier": "3.10.1"
+    "prettier": "3.10.2"
   },
   "engines": {
     "node": ">=22"
