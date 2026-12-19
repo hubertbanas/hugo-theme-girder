@@ -6,7 +6,7 @@ services:
   hugo:
     # Hugo's official image: the extended edition, with Dart Sass bundled.
     # CI builds with this same image (.github/workflows/ci.yml).
-    image: ghcr.io/gohugoio/hugo:v0.170.1@sha256:4cc9f383086c0fba180efcf7132cf2f025969c462fedf5fcd2bf921915416797
+    image: ghcr.io/gohugoio/hugo:v0.172.4@sha256:5d6760b0ab7b8b88b4af9a833301b08e8205a3380b277334dfefb8c769041cf6
     # Straight to hugo (the image's default entrypoint would npm install).
     entrypoint: ['hugo']
     # Run as the host user, so generated files (public/, resources/) are yours.
