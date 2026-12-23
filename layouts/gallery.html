@@ -4,7 +4,8 @@
   <div class="container">
     {{/* The page bundle's photos, in file name order. Each one's caption is
          its title (front matter resources: title). The first sits beside
-         the text, the rest go in the grid below. */}}
+         the text, the rest go in the grid below (gallery_rows and
+         gallery_height lay it out in rows instead, see gallery-grid.html). */}}
     {{ $images := .Resources.ByType "image" }}
     {{ if $images }}
       {{ $first := index $images 0 }}
@@ -18,7 +19,7 @@
           </a>
         </div>
       </div>
-      {{ partial "gallery-grid.html" (dict "images" (after 1 $images)) }}
+      {{ partial "gallery-grid.html" (dict "images" (after 1 $images) "rows" .Params.gallery_rows "height" .Params.gallery_height) }}
     {{ else }}
       {{ .Content }}
     {{ end }}

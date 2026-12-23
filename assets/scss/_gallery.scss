@@ -17,9 +17,50 @@
   }
 }
 
+// With gallery_rows (gallery-grid.html): rows of 1 to 6 photos, each row the
+// full width. The img's height attribute (gallery_height) sets every photo's
+// height; object-fit crops it to its box.
+.gallery-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.gallery-row {
+  display: grid;
+  gap: 16px;
+
+  @for $i from 1 through 6 {
+    &--cols-#{$i} {
+      grid-template-columns: repeat($i, 1fr);
+    }
+  }
+
+  &__item img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+  }
+}
+
+// Phones and tablets: two to a row. The rows merge into one grid of square
+// thumbnails, so a row of three leaves no gap and no photo turns into a
+// sliver.
 @media (max-width: $breakpoint-mobile) {
-  .gallery-grid {
+  .gallery-grid,
+  .gallery-rows {
+    display: grid;
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-row {
+    display: contents;
+
+    &__item img {
+      height: auto;
+      aspect-ratio: 1 / 1;
+    }
   }
 }
 

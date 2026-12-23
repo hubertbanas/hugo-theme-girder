@@ -1,10 +1,41 @@
-{{/* The gallery's square thumbnails, four to a row (two on phones). */}}
+{{/* The gallery's photos below the first one. Params: images; rows and
+     height, from the page's gallery_rows and gallery_height.
+     Without rows: square thumbnails, four to a row (two on phones).
+     With rows, a list of how many photos go in each row ([4, 3]: four, then
+     three; the last number repeats for the rest, 1 to 6 each): each row
+     fills the width, and every photo is height px tall (default 400),
+     cropped to its box. Phones show two to a row either way. */}}
 {{ with .images }}
-  <div class="gallery-grid">
-    {{ range . }}
-      <a href="{{ (. | resources.Fingerprint).RelPermalink }}" class="gallery-grid__item glightbox" data-gallery="gallery" data-title="{{ .Title }}">
-        {{ partial "img.html" (dict "image" . "alt" .Title "width" 400 "height" 400 "widths" (slice 400)) }}
-      </a>
-    {{ end }}
-  </div>
+  {{ $images := . }}
+  {{ with $.rows }}
+    {{ $sizes := . }}
+    {{ $height := int ($.height | default 400) }}
+    {{ $rest := $images }}
+    {{ $row := 0 }}
+    <div class="gallery-rows">
+      {{ range $images }}
+        {{ if $rest }}
+          {{ $size := index $sizes (int (math.Min $row (sub (len $sizes) 1))) }}
+          {{ $size = int (math.Max 1 (math.Min 6 $size)) }}
+          <div class="gallery-row gallery-row--cols-{{ $size }}">
+            {{ range first $size $rest }}
+              <a href="{{ (. | resources.Fingerprint).RelPermalink }}" class="gallery-row__item glightbox" data-gallery="gallery" data-title="{{ .Title }}">
+                {{ partial "img.html" (dict "image" . "alt" .Title "width" 400 "height" $height "widths" (slice 400)) }}
+              </a>
+            {{ end }}
+          </div>
+          {{ $rest = after $size $rest }}
+          {{ $row = add $row 1 }}
+        {{ end }}
+      {{ end }}
+    </div>
+  {{ else }}
+    <div class="gallery-grid">
+      {{ range $images }}
+        <a href="{{ (. | resources.Fingerprint).RelPermalink }}" class="gallery-grid__item glightbox" data-gallery="gallery" data-title="{{ .Title }}">
+          {{ partial "img.html" (dict "image" . "alt" .Title "width" 400 "height" 400 "widths" (slice 400)) }}
+        </a>
+      {{ end }}
+    </div>
+  {{ end }}
 {{ end }}
