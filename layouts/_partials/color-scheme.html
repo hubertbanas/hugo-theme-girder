@@ -1,0 +1,37 @@
+{{/* The site's color scheme, from [params], as a dict:
+
+       scheme  "auto" (follow the visitor's device; the default), "light"
+               or "dark" (always that one): [params] color_scheme.
+       toggle  true when the header shows the button that lets the visitor
+               pick automatic, light or dark: [params] color_scheme_toggle,
+               on unless false, and only with "auto" (a fixed scheme has
+               nothing to pick).
+
+     The 0.1.0 settings still work when color_scheme isn't set: dark_mode =
+     false is color_scheme = "light", and dark_mode_toggle = false is
+     color_scheme_toggle = false.
+
+     Called with partialCached, so it runs (and warns) once per build. */}}
+{{ $p := site.Params }}
+{{ $scheme := "auto" }}
+{{ with $p.color_scheme }}
+  {{ $scheme = lower . }}
+  {{ if not (in (slice "auto" "light" "dark") $scheme) }}
+    {{ errorf "girder: [params] color_scheme is %q; use \"auto\", \"light\" or \"dark\"" . }}
+  {{ end }}
+{{ else }}
+  {{ if eq $p.dark_mode false }}
+    {{ $scheme = "light" }}
+  {{ end }}
+{{ end }}
+{{ if isset $p "dark_mode" }}
+  {{ warnf "girder: [params] dark_mode is deprecated; use color_scheme = \"auto\", \"light\" or \"dark\"" }}
+{{ end }}
+{{ $toggle := true }}
+{{ if isset $p "color_scheme_toggle" }}
+  {{ $toggle = not (eq $p.color_scheme_toggle false) }}
+{{ else if isset $p "dark_mode_toggle" }}
+  {{ $toggle = not (eq $p.dark_mode_toggle false) }}
+  {{ warnf "girder: [params] dark_mode_toggle is deprecated; use color_scheme_toggle" }}
+{{ end }}
+{{ return dict "scheme" $scheme "toggle" (and $toggle (eq $scheme "auto")) }}

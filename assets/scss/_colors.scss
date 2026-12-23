@@ -1,8 +1,11 @@
 // The colors, as CSS custom properties on :root: the light scheme, and the
-// dark one for visitors whose device asks for dark (prefers-color-scheme) or
-// who picked dark with the header's button (data-color-scheme="dark" on
-// <html>, set by assets/js/color-scheme.js). The other partials use them
-// through _variables.scss. Printing always uses the light scheme.
+// dark one. Which one shows on screen follows [params] color_scheme
+// (hugo.$color-scheme): "auto", the dark one for visitors whose device asks
+// for dark (prefers-color-scheme) or who picked dark with the header's
+// button (data-color-scheme="dark" on <html>, set by
+// assets/js/color-scheme.js); "dark", always the dark one; "light", never.
+// The other partials use them through _variables.scss. Printing always uses
+// the light scheme.
 //
 // The palettes come from layouts/_partials/main-css.html (the theme's
 // defaults and the site's [params.colors] / [params.colors_dark]). The
@@ -135,7 +138,13 @@
   color-scheme: dark;
 }
 
-@if hugo.$dark-mode == 1 {
+@if hugo.$color-scheme == 'dark' {
+  @media screen {
+    :root {
+      @include dark-scheme;
+    }
+  }
+} @else if hugo.$color-scheme == 'auto' {
   @media screen and (prefers-color-scheme: dark) {
     :root:not([data-color-scheme='light']) {
       @include dark-scheme;

@@ -6,8 +6,10 @@
      site sets in [params.colors] or [params.colors_dark]. The dark palette's
      primary colors follow the light ones unless set, and "link" set to
      "auto" means: the primary color (light), or the dark palette's primary
-     color lightened (dark). [params] dark_mode = false leaves out the dark
-     palette, so the site is always light.
+     color lightened (dark). Which palette a visitor sees is up to [params]
+     color_scheme (color-scheme.html), handed in as "color-scheme": "auto"
+     (as the device, or the visitor's pick), "light" or "dark" (always that
+     one on screen; printing always uses the light palette).
 
      Web fonts: their files are published with a hash in their names
      (asset.html), so their URLs go in as hugo:vars too (font-<file name>,
@@ -41,7 +43,7 @@
 {{ range $key, $value := site.Params.colors_dark }}
   {{ $dark = merge $dark (dict (replace $key "_" "-") $value) }}
 {{ end }}
-{{ $vars := dict "dark-mode" (cond (eq site.Params.dark_mode false) 0 1) }}
+{{ $vars := dict "color-scheme" (partialCached "color-scheme.html" . "color-scheme").scheme }}
 {{ range $key, $value := $light }}
   {{ $vars = merge $vars (dict (printf "light-%s" $key) $value) }}
 {{ end }}

@@ -21,12 +21,13 @@ disableKinds = ["taxonomy", "term", "rss"]
   # A logo for the dark scheme, if the main one doesn't show well on dark.
   logo_dark = "images/logo-dark.svg"
 
-  # Dark mode: the site follows the visitor's device (light or dark), and a
-  # button in the header picks automatic, light or dark. dark_mode = false
-  # keeps the site light; dark_mode_toggle = false keeps dark mode but drops
-  # the button.
-  dark_mode = true
-  dark_mode_toggle = true
+  # Color scheme: "auto" follows the visitor's device (light or dark);
+  # "light" or "dark" keeps the site in that one scheme for everyone.
+  # With "auto", a button in the header lets the visitor pick automatic,
+  # light or dark; color_scheme_toggle = false drops it (the site then just
+  # follows the device). A fixed scheme never shows the button.
+  color_scheme = "auto"
+  color_scheme_toggle = true
 
   # Icons, from the site's static/ folder.
   favicon = "favicon.svg"

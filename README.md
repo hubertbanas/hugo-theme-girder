@@ -13,7 +13,7 @@ A boxed, corporate [Hugo](https://gohugo.io/) theme for company sites: a hero ca
 - Navigation three levels deep, with dropdowns on desktop and a MENU button on phones
 - Page layouts: text beside a photo, quick-facts and link lists, figures, section listings, a photo gallery with a lightbox, and a contact page with an OpenStreetMap map
 - Responsive WebP images in several sizes, made by Hugo from your originals
-- Dark mode: follows the visitor's device, with a header button to pick automatic, light or dark (remembered, applied before the page is drawn)
+- Dark mode: follows the visitor's device, with an optional header button to pick automatic, light or dark (remembered, applied before the page is drawn); or the site stays light or dark for everyone
 - Colors for both schemes set in your site config; your own styles in one file
 - Self-hosted fonts and scripts: pages load nothing from other hosts (except the map's tiles)
 - Works under a sub-path, such as a GitHub Pages project site
@@ -63,7 +63,8 @@ All under `[params]` in your `hugo.toml`, all optional.
 | `[[params.social]]`                 | Header links: `name`, `url`, and `icon` (`x`, `linkedin`, `facebook`, `github`, `instagram`, `youtube`; default: the name)                                                                             |
 | `[params.colors]`                   | `primary`, `primary_dark`, `link`, `text`, `muted`, `background`, `surface`, `dark` (what each colors: see the demo's config)                                                                          |
 | `[params.colors_dark]`              | The same keys for the dark scheme                                                                                                                                                                      |
-| `dark_mode`, `dark_mode_toggle`     | Dark mode (default on) and its header button (default shown); `false` turns either off                                                                                                                 |
+| `color_scheme`                      | `auto` (default): follows the visitor's device; `light` or `dark`: always that scheme, with no button                                                                                                  |
+| `color_scheme_toggle`               | With `auto`, the header button that lets visitors pick automatic, light or dark (default shown); `false` leaves it out, and the site just follows the device                                           |
 | `logo_dark`                         | A logo for the dark scheme (optional)                                                                                                                                                                  |
 | `[params.contact]`                  | Contact page: `heading`, `title`, `address` (lines), `phones` (`label`, `number`, `icon` `phone` or `fax`), `email`, `hours` (lines)                                                                   |
 | `[params.map]`                      | Contact page map: `lat`, `lng`, `zoom`, `title`, `label`; optional `tiles`, `attribution`, `pin` (marker image under `assets/`), `snapshot` (picture of the map under `assets/`, shown until it loads) |
