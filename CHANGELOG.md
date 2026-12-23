@@ -4,6 +4,9 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Fixed: the map's credit links ("Leaflet", "OpenStreetMap", on the live map and on its snapshot) are underlined, so they don't stand out by color alone (WCAG 1.4.1).
+- `links_heading: ""` leaves out the heading over a page's front-matter `links`, for a page that's only a list of links; those links get the list's spacing (at least 24 px tall, WCAG 2.5.8), which links in a Markdown list don't.
+
 ## [0.3.2] - 2026-12-23
 
 - Fixed: the gallery's lightbox for screen readers. The viewer is now a named, modal dialog ("Photo viewer"); captions are plain text instead of `h4` headings (slides not loaded yet had empty ones); and the full-size photo gets the same alt text as its thumbnail (`data-alt`), instead of an empty alt plus a label, which axe reported as a conflict. Nothing changes on screen.
