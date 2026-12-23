@@ -4,6 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Fixed: the theme now works as a Hugo Module. Go leaves every `vendor/` folder out of a module's download, so the fonts, GLightbox and Leaflet were missing and the build failed. They now live in `assets/third-party/` and `static/third-party/`, mounted at `vendor/` as before, so URLs, templates and a site's own overrides under `vendor/` don't change. `npm run check` now fails on any tracked file a module download would leave out.
+
 ## [0.2.0] - 2026-12-22
 
 - `color_scheme` setting: `auto` (the default) follows the visitor's device, `light` or `dark` keeps the site in that scheme for everyone, with no header button. `color_scheme_toggle = false` drops the button from `auto`. A dark-only site was not possible before.

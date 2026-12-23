@@ -5,3 +5,30 @@
     # Image processing to WebP needs the extended edition.
     extended = true
     min = "0.146.0"
+
+  # The vendored libraries and fonts live in third-party/ folders, because Go
+  # leaves every vendor/ folder out of a module's download: as a Hugo Module,
+  # the theme would arrive without them. They're mounted back at vendor/, so
+  # templates, URLs and a site's own overrides use vendor/ paths as before.
+  # Listing any mount replaces Hugo's defaults, so the theme's own folders
+  # are listed too, each assets/ folder on its own (mounting all of assets/
+  # would also publish third-party/ under its own name). A new folder under
+  # assets/ needs its own mount here.
+  [[module.mounts]]
+    source = "archetypes"
+    target = "archetypes"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "assets/js"
+    target = "assets/js"
+  [[module.mounts]]
+    source = "assets/scss"
+    target = "assets/scss"
+  [[module.mounts]]
+    source = "assets/third-party"
+    target = "assets/vendor"
+  [[module.mounts]]
+    source = "static/third-party"
+    target = "static/vendor"

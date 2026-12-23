@@ -5,7 +5,7 @@ import globals from 'globals';
 
 export default [
   {
-    ignores: ['node_modules/**', '**/public/**', '**/resources/**', 'assets/vendor/**'],
+    ignores: ['node_modules/**', '**/public/**', '**/resources/**', 'assets/third-party/**'],
   },
   eslint.configs.recommended,
   {

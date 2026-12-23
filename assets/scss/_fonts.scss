@@ -1,4 +1,4 @@
-// The two web fonts, served from the site itself (assets/vendor/fonts/, SIL
+// The two web fonts, served from the site itself (assets/third-party/fonts/, SIL
 // Open Font License) rather than from a font CDN, so a page waits on no other
 // host before it renders. Each family comes in latin and latin-ext subsets
 // split by unicode-range, so a browser only fetches latin-ext when a page has
@@ -13,7 +13,7 @@
 @function font-url($name) {
   $url: map.get(meta.module-variables('hugo'), 'font-#{$name}');
   @if not $url {
-    @error 'No font file #{$name}.woff2 in assets/vendor/fonts/';
+    @error 'No font file #{$name}.woff2 in assets/third-party/fonts/';
   }
   @return $url;
 }
