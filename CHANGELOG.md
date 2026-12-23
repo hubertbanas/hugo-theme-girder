@@ -4,6 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-23
+
 - Charts: `charts` in a page's front matter draws bar, column and split (one whole cut into parts) charts when the site is built, as HTML text with a small SVG per mark: no JavaScript, no images to redraw when the numbers change. Every value is printed; screen readers hear the title and all the values; the numbers are also in a table under a "Data" toggle, closed by default; `table: open` shows it open and `table: none` leaves it out (per chart, or for the site in `[params.charts]`). Colors follow the color scheme: shades of the primary color by default, a categorical palette, or the site's own (`[params.charts]`), with the build checking their contrast. The `chart` shortcode places one in the text. The demo has a Charts page, under Elements.
 
 ## [0.3.3] - 2026-12-23
@@ -36,7 +38,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 - First version: boxed layout, hero carousel, three-level navigation, page, section, gallery and contact layouts, dark mode (automatic, with a light/dark/automatic button, and an optional dark-scheme logo and featured image), demo site published to GitHub Pages.
 
-[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.3.3...HEAD
+[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.3.3...v0.4.0
 [0.3.3]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.3.0...v0.3.1
