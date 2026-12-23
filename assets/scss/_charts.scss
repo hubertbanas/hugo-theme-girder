@@ -1,7 +1,8 @@
-// Charts drawn from front-matter data (layouts/_partials/chart.html): bar,
-// column and split (one whole cut into parts). The text (labels, values,
-// legend) is HTML; only the marks are small SVGs, sized by their width or
-// height attribute, so nothing needs inline styles or JavaScript.
+// Charts drawn from data (layouts/_partials/chart.html and chart/): bar,
+// column, line, split (one whole cut into parts) and stacked. The text
+// (labels, values, legend) is HTML where it can be; the marks are SVGs
+// sized and placed by their attributes, so nothing needs inline styles or
+// JavaScript.
 //
 // Colors come in palettes, as custom properties on the chart's <figure>
 // (--chart-1 … --chart-6, one per part), for the light and the dark scheme:
@@ -12,6 +13,8 @@
 //   categorical   six distinct hues, in an order that keeps neighbors apart
 //                 for color-blind visitors, for parts with no order.
 //   custom        the site's [params.charts] colors / colors_dark.
+// Items not highlighted (highlight) are grey: --chart-rest, the text color
+// mixed into the background.
 // Every mark has at least 2:1 contrast with the page background: the
 // primary palette's light end is kept there, and a site's own colors fail
 // the build below it (see check()). Every value is also printed as text, so
@@ -52,6 +55,16 @@ $ink-dark: #141414;
   $la: luminance($a);
   $lb: luminance($b);
   @return math.div(math.max($la, $lb) + 0.05, math.min($la, $lb) + 0.05);
+}
+
+// A color with whole rgb channels, written as #rrggbb.
+@function whole($color) {
+  $c: color.to-space($color, rgb);
+  @return rgb(
+    math.round(color.channel($c, 'red', $space: rgb)),
+    math.round(color.channel($c, 'green', $space: rgb)),
+    math.round(color.channel($c, 'blue', $space: rgb))
+  );
 }
 
 // An OKLCH color at lightness $l with $base's hue and (at most) chroma,
@@ -215,16 +228,39 @@ $vars: meta.module-variables('hugo');
   }
 }
 
+.chart__mark--rest {
+  fill: var(--chart-rest);
+}
+
+@for $i from 1 through $max-parts {
+  .chart__stroke--#{$i} {
+    stroke: var(--chart-#{$i});
+  }
+}
+
 .chart {
+  --chart-rest: #{check(
+      (whole(color.mix(hugo.$light-text, hugo.$light-background, 40%))),
+      hugo.$light-background,
+      'rest (light)'
+    )};
+
   width: 100%;
   margin: 5px 0;
+  color: $color-text;
+
+  @include dark {
+    --chart-rest: #{check(
+        (whole(color.mix(hugo.$dark-text, hugo.$dark-background, 35%))),
+        hugo.$dark-background,
+        'rest (dark)'
+      )};
+  }
 
   // Placed in the text with the shortcode.
   .page-content p + & {
     margin: 20px 0 25px;
   }
-
-  color: $color-text;
 
   &__title {
     margin-bottom: 15px;
@@ -244,6 +280,11 @@ $vars: meta.module-variables('hugo');
     white-space: nowrap;
   }
 
+  // A highlighted item's label and value.
+  &__strong {
+    font-weight: 700;
+  }
+
   svg {
     display: block;
     overflow: visible;
@@ -253,7 +294,8 @@ $vars: meta.module-variables('hugo');
 // Bar: a row per item, its label, then the bar with its value at the tip.
 // The track keeps room on its right for the value, so the longest bar's
 // value still fits; the bar's width is a percentage of what's left.
-.chart__plot--bar {
+.chart__plot--bar,
+.chart__rows {
   display: grid;
   grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
   gap: 10px 12px;
@@ -273,6 +315,11 @@ $vars: meta.module-variables('hugo');
 
   svg {
     flex: none;
+  }
+
+  // Stacked with percent: every bar full width, no total after it.
+  &--full {
+    padding-right: 0;
   }
 }
 
@@ -318,19 +365,93 @@ $vars: meta.module-variables('hugo');
     flex: 0 1 auto;
     min-width: 0;
   }
+}
 
+// Stacked: each bar's parts 2px apart, by a 1px edge of background color
+// around each part.
+.chart__part {
+  stroke: $color-background;
+  stroke-width: 2px;
+}
+
+.chart__split,
+.chart__stacked {
   text {
     font-size: 19px;
     font-weight: 700;
   }
 }
 
-// Too narrow for the values printed in the parts (chart.html sizes them for
-// a 375px screen).
+// Too narrow for the values printed in the parts (split.html and
+// stacked.html size them for a 375px screen).
 @media (max-width: 374px) {
-  .chart .chart__split text {
+  .chart .chart__split text,
+  .chart .chart__stacked text {
     display: none;
   }
+}
+
+// Line: three SVG layers over one plot area (line.html), the labels in a
+// row of equal columns under it, each point over the middle of its label.
+// With a scale, room on the left for its numbers.
+.chart__area {
+  position: relative;
+  height: 200px;
+}
+
+.chart__layer {
+  position: absolute;
+  inset: 0;
+}
+
+.chart__line--scale {
+  .chart__area,
+  .chart__axis {
+    margin-left: 4.5em;
+  }
+}
+
+.chart__axis {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  padding-top: 6px;
+  text-align: center;
+}
+
+.chart__grid {
+  stroke: $color-border;
+  stroke-width: 1px;
+}
+
+.chart__baseline {
+  stroke: $color-btn-border;
+  stroke-width: 1px;
+}
+
+.chart__tick {
+  fill: $color-muted;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart__point-value {
+  fill: $color-text;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+[class*='chart__stroke--'] {
+  fill: none;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+// A 2px ring of background color keeps each point clear of the lines.
+.chart__dot {
+  stroke: $color-background;
+  stroke-width: 2px;
 }
 
 .chart__legend {
@@ -340,6 +461,11 @@ $vars: meta.module-variables('hugo');
   margin: 12px 0 0;
   padding: 0;
   list-style: none;
+
+  // Above a line or stacked chart, naming its series.
+  &--top {
+    margin: 0 0 12px;
+  }
 
   li {
     display: flex;
@@ -375,7 +501,8 @@ $vars: meta.module-variables('hugo');
 }
 
 // Windows high contrast and other forced colors: the marks in the text color,
-// the split's parts told apart by the gaps and the printed values.
+// parts told apart by the gaps, series by the legend's order, and the
+// printed values.
 @media (forced-colors: active) {
   .chart [class*='chart__mark--'] {
     fill: CanvasText;
@@ -384,6 +511,15 @@ $vars: meta.module-variables('hugo');
   .chart [class*='chart__ink--'] {
     display: inline;
     fill: Canvas;
+  }
+
+  .chart [class*='chart__stroke--'] {
+    stroke: CanvasText;
+  }
+
+  .chart__part,
+  .chart__dot {
+    stroke: Canvas;
   }
 }
 

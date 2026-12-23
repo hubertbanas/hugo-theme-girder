@@ -87,7 +87,7 @@ Menus: `main` is the navigation (up to three levels, with `parent`), `footer` th
 - `image`: a photo beside the text; with `intro` (Markdown), the intro sits beside the photo and the content follows below
 - `facts` (Markdown lines, under `facts_heading`) and `links` (`title`, `link`, under `links_heading`; `links_heading: ""` for none), each link at least 24 px tall so it's easy to hit
 - `figures`: images (`src`, `alt`) in two columns below the text
-- `charts`: charts drawn from data when the site is built (no JavaScript), in the same two columns, after the figures; see [the demo's](exampleSite/content/charts.md). Each has a `title` and `data` (`label`, `value`), and optionally `type` (`bar`, the default; `column`; or `split`, one whole cut into 2 to 6 parts), `unit` (printed after each value, e.g. `%`), `max` (the value of a full-length bar), `palette`, `note` (Markdown under it), `table` (`closed`, the default; `open`; or `none`: the data table's toggle shown closed, open, or not at all), `label_heading` and `value_heading` (the data table's headings) and `id`. `{{< chart "id" >}}` places that chart in the text instead. Every value is printed, the numbers are also in a table under a "Data" toggle, and screen readers hear them all
+- `charts`: charts drawn from data when the site is built, in the same two columns, after the figures; see [Charts](#charts)
 - `logo_image`, `logo_link`, `logo_in_column`: a logo above the text
 - `justify`: `paragraphs` or `paragraphs-and-lists`
 - `list_pages: true` on a section: list its pages at the end
@@ -95,6 +95,30 @@ Menus: `main` is the navigation (up to three levels, with `parent`), `footer` th
 **Layouts**: `layout: gallery` on a page bundle shows its photos (captions from `resources` titles; see [Projects](exampleSite/content/projects/index.md)), as square thumbnails four to a row; or, with `gallery_rows` (photos per row, the last number repeating: `[4, 3]` is four, then threes), in rows that fill the width, each photo `gallery_height` px tall (default 400). `layout: contact` shows the map and contact details.
 
 Links in front matter and in Markdown may be page paths (`/services/`, `../history.md`): the theme turns them into the right URLs. Links to other sites open in a new tab, and say so to screen readers, wherever they're set: Markdown, menus, the header's social links and front matter.
+
+### Charts
+
+`charts` in a page's front matter is a list of charts, drawn when the site is built: HTML text and small SVGs, no JavaScript, no images to redraw when the numbers change. Every value is printed (where one can't be, it's in the data table), screen readers hear the title and all the values, and colors follow the color scheme. See [the demo's](exampleSite/content/charts/index.md) and its [page](https://hubertbanas.github.io/hugo-theme-girder/charts/).
+
+| Key                              | What it does                                                                                                                                                                                                |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`                          | Required: shown above the chart, and its name for screen readers                                                                                                                                            |
+| `type`                           | `bar` (default, horizontal), `column`, `line` (the items in order, e.g. years), `split` (one whole cut into 2 to 6 parts) or `stacked` (a bar per item, cut into its series)                                |
+| `data`                           | A list of `label` and `value`; with `series`, `label` and `values` (one per series). Numbers of 0 or more                                                                                                   |
+| `data_file`                      | Instead of `data`: a CSV, JSON or YAML file beside the page (in its bundle) or under `assets/`. A CSV has a header row, then label and value, or label and a value per series (the header names the series) |
+| `series`                         | `line` (optional: a line per series, with a scale and grid lines) and `stacked` (2 to 6): the series' names; default a CSV's header                                                                         |
+| `percent`                        | `stacked`: every bar full width, its parts as shares                                                                                                                                                        |
+| `highlight`                      | `bar` and `column`: a label, or a list, in the palette's first color; the rest go grey                                                                                                                      |
+| `prefix`, `unit`                 | Printed before and after each value: `$`, `%`, `" km"`                                                                                                                                                      |
+| `decimals`                       | Decimals to print (default: as many as the data has); thousands separators follow the site's language                                                                                                       |
+| `max`                            | `bar`, `column`, `line`: the value at full length (default: the largest)                                                                                                                                    |
+| `palette`                        | `primary` (default: shades of the primary color), `categorical` (six distinct hues) or `custom` (`[params.charts] colors`)                                                                                  |
+| `note`                           | Markdown under the chart, e.g. where the numbers come from                                                                                                                                                  |
+| `table`                          | The numbers as a table under a "Data" toggle: `closed` (default), `open` or `none`                                                                                                                          |
+| `label_heading`, `value_heading` | The table's column headings (default "Item" and "Value"); with series, the series' names follow the first                                                                                                   |
+| `id`                             | Lets `{{< chart "id" >}}` place the chart in the text instead                                                                                                                                               |
+
+The build fails on a chart it can't draw (no title or data, a value that isn't a number, an unknown `type`, `palette` or `table`, a `highlight` that isn't a label), and warns when a split's percentages don't add up to 100, or when a chart with `table: none` can't print all its values (crowded lines, narrow stacked parts).
 
 ## Customizing
 

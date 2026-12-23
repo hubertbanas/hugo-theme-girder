@@ -1,0 +1,102 @@
+{{/* Line chart marks (chart.html): the items spaced evenly left to right,
+     each at the middle of its label's column, joined by a 2px line per
+     series. One series prints the value above each point, or, where they
+     wouldn't fit side by side on a 375px-wide phone (345px, 6.6px a
+     character of 12px text), only above the first, the last, the highest
+     and the lowest (the build warns when that leaves some out and there's
+     no table). Several series get a legend, and a scale of four or five
+     round steps from 0 with hairline grid lines instead.
+
+     Three layers share the plot area: grid lines and the scale (SVG in px,
+     so the text keeps its size), the lines (a 0-100 viewBox stretched to
+     the area, strokes kept 2px by non-scaling-stroke) and the points and
+     values (SVG in px again, so the dots stay round). */}}
+{{ $multi := gt (len .series) 0 }}
+{{ $count := 1 }}
+{{ if $multi }}{{ $count = len .series }}{{ partial "chart/legend.html" .series }}{{ end }}
+{{ $n := len .items }}
+{{ $top := .scale }}
+{{ $pad := 14.0 }}
+{{ $ticks := slice }}
+{{ $tickDecimals := 0 }}
+{{ if $multi }}
+  {{ $pad = 4.0 }}
+  {{/* A round step: 1, 2, 2.5 or 5 times a power of ten, four or five to
+       the top. */}}
+  {{ $rough := div $top 4.0 }}
+  {{ $magnitude := math.Pow 10 (math.Floor (div (math.Log $rough) (math.Log 10))) }}
+  {{ $normal := div $rough $magnitude }}
+  {{ $step := mul $magnitude 10 }}
+  {{ if le $normal 1 }}{{ $step = $magnitude }}
+  {{ else if le $normal 2 }}{{ $step = mul $magnitude 2 }}
+  {{ else if le $normal 2.5 }}{{ $step = mul $magnitude 2.5 }}
+  {{ else if le $normal 5 }}{{ $step = mul $magnitude 5 }}
+  {{ end }}
+  {{ $top = mul $step (math.Ceil (sub (div $top $step) 0.000001)) }}
+  {{ if lt $step 1 }}{{ $tickDecimals = cond (lt (mul $step 10) 1) 2 1 }}{{ end }}
+  {{ if eq $step 2.5 }}{{ $tickDecimals = 1 }}{{ end }}
+  {{ range seq 0 (int (math.Round (div $top $step))) }}
+    {{ $ticks = $ticks | append (mul $step .) }}
+  {{ end }}
+{{ end }}
+{{/* Which points print their value (one series). */}}
+{{ $labeled := slice }}
+{{ if not $multi }}
+  {{ $longest := 0 }}
+  {{ $high := 0 }}
+  {{ $low := 0 }}
+  {{ range $i, $item := .items }}
+    {{ $longest = math.Max $longest (len (index .texts 0)) }}
+    {{ if gt (index .values 0) (index (index $.items $high).values 0) }}{{ $high = $i }}{{ end }}
+    {{ if lt (index .values 0) (index (index $.items $low).values 0) }}{{ $low = $i }}{{ end }}
+  {{ end }}
+  {{ if le (mul $n (add 8 (mul 6.6 $longest))) 345 }}
+    {{ $labeled = seq 0 (sub $n 1) }}
+  {{ else }}
+    {{ $labeled = uniq (slice 0 (sub $n 1) $high $low) }}
+    {{ if and (lt (len $labeled) $n) (eq .table "none") }}
+      {{ warnf "%s: only %d of %d points print their value, and with table: none the rest are shown nowhere but to screen readers; use table: closed" .where (len $labeled) $n }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ $x := slice }}
+{{ range seq 0 (sub $n 1) }}
+  {{ $x = $x | append (mul 100 (div (add . 0.5) $n)) }}
+{{ end }}
+
+<div class="chart__line{{ if $multi }} chart__line--scale{{ end }}">
+  <div class="chart__area">
+    <svg class="chart__layer" width="100%" height="100%" focusable="false">
+      {{- range $ticks -}}
+        {{- $y := add $pad (mul (sub 1 (div . $top)) (sub 100 $pad)) -}}
+        <line class="chart__grid" x1="0" x2="100%" y1="{{ printf "%.2f" $y }}%" y2="{{ printf "%.2f" $y }}%"></line>
+        <text class="chart__tick" x="-8" y="{{ printf "%.2f" $y }}%" dy="0.35em" text-anchor="end">{{ $.prefix }}{{ lang.FormatNumber $tickDecimals . }}{{ $.unit }}</text>
+      {{- end -}}
+      <line class="chart__baseline" x1="0" x2="100%" y1="100%" y2="100%"></line>
+    </svg>
+    <svg class="chart__layer" viewBox="0 0 100 100" preserveAspectRatio="none" width="100%" height="100%" focusable="false">
+      {{- range $k := seq 0 (sub $count 1) -}}
+        {{- $points := slice -}}
+        {{- range $i, $item := $.items -}}
+          {{- $y := add $pad (mul (sub 1 (div (index .values $k) $top)) (sub 100 $pad)) -}}
+          {{- $points = $points | append (printf "%.2f,%.2f" (index $x $i) $y) -}}
+        {{- end -}}
+        <polyline class="chart__stroke--{{ add $k 1 }}" points="{{ delimit $points ` ` }}" vector-effect="non-scaling-stroke"></polyline>
+      {{- end -}}
+    </svg>
+    <svg class="chart__layer" width="100%" height="100%" focusable="false">
+      {{- range $k := seq 0 (sub $count 1) -}}
+        {{- range $i, $item := $.items -}}
+          {{- $y := add $pad (mul (sub 1 (div (index .values $k) $top)) (sub 100 $pad)) -}}
+          <circle class="chart__mark--{{ add $k 1 }} chart__dot" cx="{{ printf "%.2f" (index $x $i) }}%" cy="{{ printf "%.2f" $y }}%" r="4"></circle>
+          {{- if in $labeled $i -}}
+            <text class="chart__point-value" x="{{ printf "%.2f" (index $x $i) }}%" y="{{ printf "%.2f" $y }}%" dy="-12" text-anchor="middle">{{ index .texts 0 }}</text>
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    </svg>
+  </div>
+  <div class="chart__axis">
+    {{ range .items }}<span class="chart__label">{{ .label }}</span>{{ end }}
+  </div>
+</div>

@@ -1,0 +1,30 @@
+{{/* Split chart marks (chart.html): the parts side by side in one bar, as
+     shares of their total, then a legend with every value. */}}
+<div class="chart__split">
+  {{ range $i, $item := .items }}
+    {{ $value := index .values 0 }}
+    {{ if gt $value 0 }}
+      {{ $share := mul 100 (div $value $.sum) }}
+      {{ $text := index .texts 0 }}
+      {{/* Print the value in the part only where it fits on a 375px-wide
+           phone: about 345px for the bar, 11.4px a character (19px bold),
+           8px either side. Narrower screens print none (_charts.scss); the
+           legend has them all. */}}
+      {{ $fits := ge (mul 3.45 $share) (add 16 (mul 11.4 (len $text))) }}
+      <svg width="{{ printf "%.2f" $share }}%" height="28" focusable="false">
+        <rect class="chart__mark--{{ add $i 1 }}" width="100%" height="28" rx="4"></rect>
+        {{- if $fits -}}
+          <text class="chart__ink--{{ add $i 1 }}" x="8" y="14" dominant-baseline="central">{{ $text }}</text>
+        {{- end -}}
+      </svg>
+    {{ end }}
+  {{ end }}
+</div>
+<ul class="chart__legend">
+  {{ range $i, $item := .items }}
+    <li>
+      <svg width="12" height="12" focusable="false"><rect class="chart__mark--{{ add $i 1 }}" width="12" height="12" rx="2"></rect></svg>
+      <span>{{ .label }} <span class="chart__value">{{ index .texts 0 }}</span></span>
+    </li>
+  {{ end }}
+</ul>

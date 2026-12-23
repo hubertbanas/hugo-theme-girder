@@ -1,0 +1,9 @@
+{{/* A legend of series names (line and stacked charts, chart.html). */}}
+<ul class="chart__legend chart__legend--top">
+  {{ range $k, $name := . }}
+    <li>
+      <svg width="12" height="12" focusable="false"><rect class="chart__mark--{{ add $k 1 }}" width="12" height="12" rx="2"></rect></svg>
+      <span>{{ $name }}</span>
+    </li>
+  {{ end }}
+</ul>
