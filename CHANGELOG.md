@@ -4,6 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-23
+
 - Fixed: the gallery's lightbox for screen readers. The viewer is now a named, modal dialog ("Photo viewer"); captions are plain text instead of `h4` headings (slides not loaded yet had empty ones); and the full-size photo gets the same alt text as its thumbnail (`data-alt`), instead of an empty alt plus a label, which axe reported as a conflict. Nothing changes on screen.
 
 ## [0.3.1] - 2026-12-23
@@ -27,7 +29,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 - First version: boxed layout, hero carousel, three-level navigation, page, section, gallery and contact layouts, dark mode (automatic, with a light/dark/automatic button, and an optional dark-scheme logo and featured image), demo site published to GitHub Pages.
 
-[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.3.2...HEAD
+[0.3.2]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.1.0...v0.2.0
