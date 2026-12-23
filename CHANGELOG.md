@@ -4,6 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-22
+
 - `color_scheme` setting: `auto` (the default) follows the visitor's device, `light` or `dark` keeps the site in that scheme for everyone, with no header button. `color_scheme_toggle = false` drops the button from `auto`. A dark-only site was not possible before.
 - With the button turned off, the color-scheme script isn't loaded, so a visitor's earlier pick no longer overrides their device.
 - Deprecated: `dark_mode` and `dark_mode_toggle` still work when `color_scheme` isn't set (`dark_mode = false` is `color_scheme = "light"`), with a build warning.
@@ -13,5 +15,6 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 - First version: boxed layout, hero carousel, three-level navigation, page, section, gallery and contact layouts, dark mode (automatic, with a light/dark/automatic button, and an optional dark-scheme logo and featured image), demo site published to GitHub Pages.
 
-[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/hubertbanas/hugo-theme-girder/releases/tag/v0.1.0
