@@ -4,6 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-23
+
 - `gallery_rows` and `gallery_height` on a gallery page: the photos in rows that fill the width (`[4, 3]`: four, then threes), each `gallery_height` px tall (default 400), instead of square thumbnails four to a row.
 - Fixed: the theme now works as a Hugo Module. Go leaves every `vendor/` folder out of a module's download, so the fonts, GLightbox and Leaflet were missing and the build failed. They now live in `assets/third-party/` and `static/third-party/`, mounted at `vendor/` as before, so URLs, templates and a site's own overrides under `vendor/` don't change. `npm run check` now fails on any tracked file a module download would leave out.
 - Fixed: links to other sites given in front matter (slides, buttons, `featured`, cards, `logos`, `links`, `logo_link`) now open in a new tab and say so to screen readers, as Markdown and menu links already did. Before, they opened in the same tab, unannounced. The new `anchor.html` partial renders them.
@@ -19,6 +21,7 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 - First version: boxed layout, hero carousel, three-level navigation, page, section, gallery and contact layouts, dark mode (automatic, with a light/dark/automatic button, and an optional dark-scheme logo and featured image), demo site published to GitHub Pages.
 
-[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/hubertbanas/hugo-theme-girder/releases/tag/v0.1.0
