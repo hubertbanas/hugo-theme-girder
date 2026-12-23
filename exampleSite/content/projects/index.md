@@ -2,6 +2,10 @@
 title: Projects
 description: A gallery of lorem ipsum projects.
 layout: gallery
+# Rows instead of square thumbnails: photos per row (the last number repeats)
+# and their height in px.
+# gallery_rows: [4, 3]
+# gallery_height: 400
 # Captions for the photos in this folder (the first match wins).
 resources:
   - src: 01-sea-bridge.jpg

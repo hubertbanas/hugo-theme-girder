@@ -4,6 +4,7 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- `gallery_rows` and `gallery_height` on a gallery page: the photos in rows that fill the width (`[4, 3]`: four, then threes), each `gallery_height` px tall (default 400), instead of square thumbnails four to a row.
 - Fixed: the theme now works as a Hugo Module. Go leaves every `vendor/` folder out of a module's download, so the fonts, GLightbox and Leaflet were missing and the build failed. They now live in `assets/third-party/` and `static/third-party/`, mounted at `vendor/` as before, so URLs, templates and a site's own overrides under `vendor/` don't change. `npm run check` now fails on any tracked file a module download would leave out.
 
 ## [0.2.0] - 2026-12-22
