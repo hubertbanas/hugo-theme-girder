@@ -3,9 +3,9 @@
      apart. Bars are as long as their totals (printed at the tip), or with
      percent all full width. A part prints its value where it fits on a
      375px-wide phone (the track about 185px there, 230px with percent; see
-     split.html); the build warns when some don't and there's no table. */}}
+     split.html), and none below 375px, so a stacked chart always has its
+     data table (chart.html). */}}
 {{ partial "chart/legend.html" .series }}
-{{ $hidden := 0 }}
 <div class="chart__rows">
   {{ range .items }}
     {{ $row := . }}
@@ -24,7 +24,6 @@
             {{- $w := mul 100 (div $v $row.total) -}}
             {{- $text := index $row.texts $k -}}
             {{- $fits := ge (mul $track (div (mul $length $w) 100)) (add 16 (mul 11.4 (len $text))) -}}
-            {{- if not $fits }}{{ $hidden = add $hidden 1 }}{{ end -}}
             <svg x="{{ printf "%.2f" $x }}%" width="{{ printf "%.2f" $w }}%" height="28">
               <rect class="chart__mark--{{ add $k 1 }} chart__part" width="100%" height="28" rx="4"></rect>
               {{- if $fits -}}
@@ -39,6 +38,3 @@
     </span>
   {{ end }}
 </div>
-{{ if and $hidden (eq $.table "none") }}
-  {{ warnf "%s: values don't fit in %d of the parts, and with table: none they're shown nowhere but to screen readers; use table: closed" $.where $hidden }}
-{{ end }}

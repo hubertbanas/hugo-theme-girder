@@ -1,11 +1,9 @@
 {{/* Line chart marks (chart.html): the items spaced evenly left to right,
      each at the middle of its label's column, joined by a 2px line per
-     series. One series prints the value above each point, or, where they
-     wouldn't fit side by side on a 375px-wide phone (345px, 6.6px a
-     character of 12px text), only above the first, the last, the highest
-     and the lowest (the build warns when that leaves some out and there's
-     no table). Several series get a legend, and a scale of four or five
-     round steps from 0 with hairline grid lines instead.
+     series. One series prints the value above the points chart.html picks
+     (labeled: all of them, or the first, last, highest and lowest when
+     they'd be crowded). Several series get a legend, and a scale of four
+     or five round steps from 0 with hairline grid lines instead.
 
      Three layers share the plot area: grid lines and the scale (SVG in px,
      so the text keeps its size), the lines (a 0-100 viewBox stretched to
@@ -39,26 +37,6 @@
     {{ $ticks = $ticks | append (mul $step .) }}
   {{ end }}
 {{ end }}
-{{/* Which points print their value (one series). */}}
-{{ $labeled := slice }}
-{{ if not $multi }}
-  {{ $longest := 0 }}
-  {{ $high := 0 }}
-  {{ $low := 0 }}
-  {{ range $i, $item := .items }}
-    {{ $longest = math.Max $longest (len (index .texts 0)) }}
-    {{ if gt (index .values 0) (index (index $.items $high).values 0) }}{{ $high = $i }}{{ end }}
-    {{ if lt (index .values 0) (index (index $.items $low).values 0) }}{{ $low = $i }}{{ end }}
-  {{ end }}
-  {{ if le (mul $n (add 8 (mul 6.6 $longest))) 345 }}
-    {{ $labeled = seq 0 (sub $n 1) }}
-  {{ else }}
-    {{ $labeled = uniq (slice 0 (sub $n 1) $high $low) }}
-    {{ if and (lt (len $labeled) $n) (eq .table "none") }}
-      {{ warnf "%s: only %d of %d points print their value, and with table: none the rest are shown nowhere but to screen readers; use table: closed" .where (len $labeled) $n }}
-    {{ end }}
-  {{ end }}
-{{ end }}
 {{ $x := slice }}
 {{ range seq 0 (sub $n 1) }}
   {{ $x = $x | append (mul 100 (div (add . 0.5) $n)) }}
@@ -89,7 +67,7 @@
         {{- range $i, $item := $.items -}}
           {{- $y := add $pad (mul (sub 1 (div (index .values $k) $top)) (sub 100 $pad)) -}}
           <circle class="chart__mark--{{ add $k 1 }} chart__dot" cx="{{ printf "%.2f" (index $x $i) }}%" cy="{{ printf "%.2f" $y }}%" r="4"></circle>
-          {{- if in $labeled $i -}}
+          {{- if in $.labeled $i -}}
             <text class="chart__point-value" x="{{ printf "%.2f" (index $x $i) }}%" y="{{ printf "%.2f" $y }}%" dy="-12" text-anchor="middle">{{ index .texts 0 }}</text>
           {{- end -}}
         {{- end -}}

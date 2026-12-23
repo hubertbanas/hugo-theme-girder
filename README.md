@@ -98,7 +98,7 @@ Links in front matter and in Markdown may be page paths (`/services/`, `../histo
 
 ### Charts
 
-`charts` in a page's front matter is a list of charts, drawn when the site is built: HTML text and small SVGs, no JavaScript, no images to redraw when the numbers change. Every value is printed (where one can't be, it's in the data table), screen readers hear the title and all the values, and colors follow the color scheme. See [the demo's](exampleSite/content/charts/index.md) and its [page](https://hubertbanas.github.io/hugo-theme-girder/charts/).
+`charts` in a page's front matter is a list of charts, drawn when the site is built: HTML text and small SVGs, no JavaScript, no images to redraw when the numbers change. Every value is printed or in the data table, screen readers hear the title and all the values, and colors follow the color scheme. See [the demo's](exampleSite/content/charts/index.md) and its [page](https://hubertbanas.github.io/hugo-theme-girder/charts/).
 
 | Key                              | What it does                                                                                                                                                                                                |
 | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -114,11 +114,13 @@ Links in front matter and in Markdown may be page paths (`/services/`, `../histo
 | `max`                            | `bar`, `column`, `line`: the value at full length (default: the largest)                                                                                                                                    |
 | `palette`                        | `primary` (default: shades of the primary color), `categorical` (six distinct hues) or `custom` (`[params.charts] colors`)                                                                                  |
 | `note`                           | Markdown under the chart, e.g. where the numbers come from                                                                                                                                                  |
-| `table`                          | The numbers as a table under a "Data" toggle: `closed` (default), `open` or `none`                                                                                                                          |
+| `table`                          | The numbers as a table under a "Data" toggle: `closed` (default), `open` or `none` (no table, where the chart shows every value: see below)                                                                 |
 | `label_heading`, `value_heading` | The table's column headings (default "Item" and "Value"); with series, the series' names follow the first                                                                                                   |
 | `id`                             | Lets `{{< chart "id" >}}` place the chart in the text instead                                                                                                                                               |
 
-The build fails on a chart it can't draw (no title or data, a value that isn't a number, an unknown `type`, `palette` or `table`, a `highlight` that isn't a label), and warns when a split's percentages don't add up to 100, or when a chart with `table: none` can't print all its values (crowded lines, narrow stacked parts).
+`table: none` leaves out the table only where the chart shows every value: bar, column and split charts, and one-series line charts whose values fit side by side on a phone. Stacked charts (a part too narrow prints no value), line charts with several series (a scale, no values) and crowded one-series lines (only the first, last, highest and lowest values are printed) keep a closed table even then, so no value is shown only to screen readers.
+
+The build fails on a chart it can't draw (no title or data, a value that isn't a number, an unknown `type`, `palette` or `table`, a `highlight` that isn't a label), and warns when a split's percentages don't add up to 100.
 
 ## Customizing
 

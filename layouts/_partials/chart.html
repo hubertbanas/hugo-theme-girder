@@ -41,7 +41,8 @@
                       from
        table          the numbers as a table under a "Data" toggle
                       ([params.charts] data_label): closed (the default),
-                      open (shown when the page loads) or none (no table);
+                      open (shown when the page loads) or none (no table
+                      when the chart shows every value; see below);
                       default [params.charts] table, or closed
        label_heading, value_heading
                       the data table's column headings (default "Item" and
@@ -50,10 +51,16 @@
        id             a name, to place the chart in the text with the chart
                       shortcode
 
-     Screen readers get the title and every value as the chart's name. The
-     build fails on a chart it can't draw, and warns when a split's
-     percentages don't add up to 100, or when a stacked chart without a
-     table can't print all its values. */}}
+     Screen readers get the title and every value as the chart's name. Bar,
+     column and split charts show every value; the others don't always, so
+     table: none still gives them a closed table there: stacked charts
+     (narrow parts print no value), lines with several series (a scale, no
+     values) and one-series lines whose values would be crowded on a phone
+     (only the first, last, highest and lowest are printed). So no value is
+     shown only to screen readers.
+
+     The build fails on a chart it can't draw, and warns when a split's
+     percentages don't add up to 100. */}}
 {{ $c := .chart }}
 {{ $page := .page }}
 {{ $file := $page.RelPermalink }}
@@ -217,13 +224,40 @@
   {{ errorf "%s: table %q; use closed, open or none" $where $table }}
 {{ end }}
 
+{{/* A one-series line's printed values: all of them, where they fit side
+     by side on a 375px-wide phone (345px, 6.6px a character of 12px text,
+     8px apart); else the first, last, highest and lowest. */}}
+{{ $labeled := slice }}
+{{ if and (eq $type "line") (not $multi) }}
+  {{ $n := len $items }}
+  {{ $longest := 0 }}
+  {{ $high := 0 }}
+  {{ $low := 0 }}
+  {{ range $i, $item := $items }}
+    {{ $longest = math.Max $longest (len (index .texts 0)) }}
+    {{ if gt (index .values 0) (index (index $items $high).values 0) }}{{ $high = $i }}{{ end }}
+    {{ if lt (index .values 0) (index (index $items $low).values 0) }}{{ $low = $i }}{{ end }}
+  {{ end }}
+  {{ if le (mul $n (add 8 (mul 6.6 $longest))) 345 }}
+    {{ $labeled = seq 0 (sub $n 1) }}
+  {{ else }}
+    {{ $labeled = uniq (slice 0 (sub $n 1) $high $low) }}
+  {{ end }}
+{{ end }}
+
+{{/* table: none only where every value is on the chart. */}}
+{{ if eq $table "none" }}
+  {{ $hides := or (eq $type "stacked") (and (eq $type "line") (or $multi (lt (len $labeled) (len $items)))) }}
+  {{ if $hides }}{{ $table = "closed" }}{{ end }}
+{{ end }}
+
 {{ $scale := float ($c.max | default $max) }}
 {{ if le $scale 0 }}{{ $scale = 1.0 }}{{ end }}
 
 {{ $ctx := dict
   "where" $where "items" $items "series" $series "scale" $scale "sum" $sum
   "decimals" $decimals "prefix" $prefix "unit" $unit "table" $table
-  "emphasis" (gt (len $highlight) 0) "percent" (eq $c.percent true)
+  "emphasis" (gt (len $highlight) 0) "percent" (eq $c.percent true) "labeled" $labeled
 }}
 
 <figure class="chart chart--{{ $type }} {{ $class }}">
