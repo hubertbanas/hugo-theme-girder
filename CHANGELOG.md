@@ -4,6 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Fixed: the gallery's lightbox for screen readers. The viewer is now a named, modal dialog ("Photo viewer"); captions are plain text instead of `h4` headings (slides not loaded yet had empty ones); and the full-size photo gets the same alt text as its thumbnail (`data-alt`), instead of an empty alt plus a label, which axe reported as a conflict. Nothing changes on screen.
+
 ## [0.3.1] - 2026-12-23
 
 - Fixed: the background patterns (the page's backdrop and the title band) are PNG tiles now, not SVG. WebKit (Safari) redraws an SVG tile for every copy of it: with several pages busy at once it could stop drawing the page altogether. The look doesn't change (light: same pixels; dark: within 1 of 255 per channel), except that over a site's own light `surface` the title band's lines are now a shade of that color, not a fixed grey. `scripts/make-patterns.mjs` makes the tiles, and `npm run check` fails if `_colors.scss` doesn't hold them.
