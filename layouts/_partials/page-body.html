@@ -8,6 +8,9 @@
        links          a list of {title, link}, under links_heading
        figures        a list of {src, alt}: images (charts, diagrams) in two
                       columns below the text
+       charts         charts drawn from data (chart.html), after the
+                      figures; one placed in the text with the chart
+                      shortcode isn't repeated
        list_pages     true: list this section's pages at the end */}}
 {{ with .Params.logo_image }}
   <div class="page-logo{{ if $.Params.logo_in_column }} page-logo--in-column{{ end }}">
@@ -35,10 +38,19 @@
   {{ $main }}
 {{ end }}
 
-{{ with .Params.figures }}
+{{ $charts := slice }}
+{{ range .Params.charts }}
+  {{ if not (and .id ($.Store.Get (printf "girder-chart-%s" .id))) }}
+    {{ $charts = $charts | append . }}
+  {{ end }}
+{{ end }}
+{{ if or .Params.figures $charts }}
   <div class="figure-row">
-    {{ range . }}
+    {{ range .Params.figures }}
       {{ partial "img.html" (dict "src" .src "alt" .alt "width" 400) }}
+    {{ end }}
+    {{ range $charts }}
+      {{ partial "chart.html" (dict "chart" . "page" $) }}
     {{ end }}
   </div>
 {{ end }}

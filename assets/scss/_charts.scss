@@ -1,0 +1,390 @@
+// Charts drawn from front-matter data (layouts/_partials/chart.html): bar,
+// column and split (one whole cut into parts). The text (labels, values,
+// legend) is HTML; only the marks are small SVGs, sized by their width or
+// height attribute, so nothing needs inline styles or JavaScript.
+//
+// Colors come in palettes, as custom properties on the chart's <figure>
+// (--chart-1 … --chart-6, one per part), for the light and the dark scheme:
+//   primary       the default: shades of the site's primary color, darkest
+//                 first (lightest first in the dark scheme), spread evenly
+//                 over a lightness band, so the parts read in order. A
+//                 one-color chart (bar, column) gets the primary color.
+//   categorical   six distinct hues, in an order that keeps neighbors apart
+//                 for color-blind visitors, for parts with no order.
+//   custom        the site's [params.charts] colors / colors_dark.
+// Every mark has at least 2:1 contrast with the page background: the
+// primary palette's light end is kept there, and a site's own colors fail
+// the build below it (see check()). Every value is also printed as text, so
+// no chart depends on color alone (WCAG 1.4.1).
+//
+// A value printed inside a split segment is large text (19px bold) in white
+// or near-black, whichever contrasts more with the segment; under 3:1 (WCAG
+// 1.4.3 for large text) it isn't printed there. The legend gives it anyway.
+@use 'sass:color';
+@use 'sass:list';
+@use 'sass:map';
+@use 'sass:math';
+@use 'sass:meta';
+@use 'sass:string';
+@use 'hugo:vars' as hugo;
+@use 'variables' as *;
+
+$max-parts: 6;
+$ink-light: #ffffff;
+$ink-dark: #141414;
+
+@function linear($channel) {
+  $c: math.div($channel, 255);
+  @if $c <= 0.04045 {
+    @return math.div($c, 12.92);
+  }
+  @return math.pow(math.div($c + 0.055, 1.055), 2.4);
+}
+
+@function luminance($color) {
+  $c: color.to-space($color, rgb);
+  @return 0.2126 * linear(color.channel($c, 'red', $space: rgb)) + 0.7152 *
+    linear(color.channel($c, 'green', $space: rgb)) + 0.0722 *
+    linear(color.channel($c, 'blue', $space: rgb));
+}
+
+@function contrast($a, $b) {
+  $la: luminance($a);
+  $lb: luminance($b);
+  @return math.div(math.max($la, $lb) + 0.05, math.min($la, $lb) + 0.05);
+}
+
+// An OKLCH color at lightness $l with $base's hue and (at most) chroma,
+// brought into sRGB and written as #rrggbb.
+@function shade($base, $l) {
+  $b: color.to-space($base, oklch);
+  $c: oklch($l math.min(color.channel($b, 'chroma'), 0.16) color.channel($b, 'hue'));
+  $rgb: color.to-gamut(color.to-space($c, rgb), $method: local-minde);
+  @return rgb(
+    math.round(color.channel($rgb, 'red', $space: rgb)),
+    math.round(color.channel($rgb, 'green', $space: rgb)),
+    math.round(color.channel($rgb, 'blue', $space: rgb))
+  );
+}
+
+// $n shades from lightness $from to $to (one: the base color itself).
+@function ramp($base, $n, $from, $to, $one) {
+  @if $n == 1 {
+    @return ($one);
+  }
+  $list: ();
+  @for $i from 0 to $n {
+    $list: list.append($list, shade($base, $from + math.div($i * ($to - $from), $n - 1)));
+  }
+  @return $list;
+}
+
+// The text color for a value inside a mark, or null when neither passes.
+@function ink($fill) {
+  $best: $ink-light;
+  @if contrast($ink-dark, $fill) > contrast($ink-light, $fill) {
+    $best: $ink-dark;
+  }
+  @if contrast($best, $fill) < 3 {
+    @return null;
+  }
+  @return $best;
+}
+
+// A palette's marks against the background: a site's own colors fail the
+// build under 2:1 and warn under 3:1; the theme's own (built for any site)
+// only warn, under 2:1. A scheme the site never shows ([params]
+// color_scheme "light" or "dark") isn't checked.
+@function check($colors, $background, $name, $own: false) {
+  $scheme: 'light';
+  @if string.index($name, '(dark)') {
+    $scheme: 'dark';
+  }
+  @if hugo.$color-scheme != 'auto' and hugo.$color-scheme != $scheme {
+    @return $colors;
+  }
+  @each $c in $colors {
+    $ratio: contrast($c, $background);
+    $say: '#{$name} color #{$c} has #{math.div(math.round($ratio * 100), 100)}:1 contrast with the background #{$background}';
+    @if $own and $ratio < 2 {
+      @error 'girder charts: #{$say}; marks need at least 2:1';
+    } @else if $ratio < 2 or ($own and $ratio < 3) {
+      @warn 'girder charts: #{$say} (the values are printed, so it can pass)';
+    }
+  }
+  @return $colors;
+}
+
+// The lightness band's end nearest the background, moved away from it until
+// that shade has at least 2:1 contrast with the background.
+@function band-end($base, $l, $background, $step) {
+  @while contrast(shade($base, $l), $background) < 2.1 and $l > 0.2 and $l < 0.95 {
+    $l: $l + $step;
+  }
+  @return $l;
+}
+
+@mixin slots($colors) {
+  @for $i from 1 through list.length($colors) {
+    $c: list.nth($colors, $i);
+    --chart-#{$i}: #{$c};
+    $ink: ink($c);
+    @if $ink {
+      --chart-ink-#{$i}: #{$ink};
+      --chart-ink-#{$i}-display: inline;
+    } @else {
+      --chart-ink-#{$i}-display: none;
+    }
+  }
+}
+
+@mixin palette($light, $dark) {
+  @include slots($light);
+  @include dark {
+    @include slots($dark);
+  }
+}
+
+// The primary palette, for 1 to $max-parts parts. The single color is the
+// primary color (light) or the dark scheme's link color, which is the
+// primary color lightened.
+$primary-light: hugo.$light-primary;
+$primary-dark: hugo.$dark-primary;
+$one-dark: shade($primary-dark, 0.72);
+@if hugo.$dark-link != auto {
+  $one-dark: hugo.$dark-link;
+}
+$light-end: band-end($primary-light, 0.75, hugo.$light-background, -0.01);
+$dark-end: band-end($primary-dark, 0.52, hugo.$dark-background, 0.01);
+@for $n from 1 through $max-parts {
+  .chart--primary-#{$n} {
+    @include palette(
+      check(
+        ramp($primary-light, $n, 0.38, $light-end, $primary-light),
+        hugo.$light-background,
+        'primary (light)'
+      ),
+      check(
+        ramp($primary-dark, $n, 0.86, $dark-end, $one-dark),
+        hugo.$dark-background,
+        'primary (dark)'
+      )
+    );
+  }
+}
+
+// Six distinct hues; the dark column is the same hues stepped for a dark
+// background.
+.chart--categorical {
+  @include palette(
+    (#257de0, #f47230, #00b894, #f2a600, #ee7fac, #008a17),
+    (#338ced, #e76624, #00a888, #d28e05, #e24d8b, #0aac23)
+  );
+}
+
+// The site's own colors ([params.charts] colors and colors_dark, handed in by
+// main-css.html as chart-light-1 … and chart-dark-1 …). The dark ones default
+// to the light ones.
+$custom-light: ();
+$custom-dark: ();
+$vars: meta.module-variables('hugo');
+@for $i from 1 through $max-parts {
+  $l: map.get($vars, 'chart-light-#{$i}');
+  @if $l {
+    $custom-light: list.append($custom-light, $l);
+    $custom-dark: list.append($custom-dark, map.get($vars, 'chart-dark-#{$i}') or $l);
+  }
+}
+@if list.length($custom-light) > 0 {
+  .chart--custom {
+    @include palette(
+      check($custom-light, hugo.$light-background, 'custom (light)', $own: true),
+      check($custom-dark, hugo.$dark-background, 'custom (dark)', $own: true)
+    );
+  }
+}
+
+@for $i from 1 through $max-parts {
+  .chart__mark--#{$i} {
+    fill: var(--chart-#{$i});
+  }
+
+  .chart__ink--#{$i} {
+    display: var(--chart-ink-#{$i}-display, none);
+    fill: var(--chart-ink-#{$i});
+  }
+}
+
+.chart {
+  width: 100%;
+  margin: 5px 0;
+
+  // Placed in the text with the shortcode.
+  .page-content p + & {
+    margin: 20px 0 25px;
+  }
+
+  color: $color-text;
+
+  &__title {
+    margin-bottom: 15px;
+    font-family: $font-heading;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  &__note {
+    margin: 10px 0 0;
+    color: $color-muted;
+    font-size: 13px;
+  }
+
+  &__value {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  svg {
+    display: block;
+    overflow: visible;
+  }
+}
+
+// Bar: a row per item, its label, then the bar with its value at the tip.
+// The track keeps room on its right for the value, so the longest bar's
+// value still fits; the bar's width is a percentage of what's left.
+.chart__plot--bar {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  gap: 10px 12px;
+  align-items: center;
+}
+
+.chart__label {
+  overflow-wrap: anywhere;
+}
+
+.chart__track {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 3.5em;
+  min-height: 24px;
+
+  svg {
+    flex: none;
+  }
+}
+
+// Column: a column per item, from a shared baseline; the value on the cap,
+// the label under the baseline.
+.chart__plot--column {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+}
+
+.chart__column {
+  display: grid;
+  grid-template-rows: 180px auto;
+  text-align: center;
+}
+
+.chart__stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  // Room above the tallest column for its value.
+  padding-top: 1.6em;
+  border-bottom: 1px solid $color-btn-border;
+
+  svg {
+    flex: none;
+  }
+}
+
+.chart__column .chart__label {
+  padding-top: 6px;
+}
+
+// Split: the parts side by side in one bar, 2px apart, then a legend.
+.chart__split {
+  display: flex;
+  gap: 2px;
+
+  svg {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  text {
+    font-size: 19px;
+    font-weight: 700;
+  }
+}
+
+// Too narrow for the values printed in the parts (chart.html sizes them for
+// a 375px screen).
+@media (max-width: 374px) {
+  .chart .chart__split text {
+    display: none;
+  }
+}
+
+.chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+}
+
+// The numbers as a table, folded away under the chart.
+.chart__data {
+  margin-top: 12px;
+  font-size: 13px;
+
+  summary {
+    cursor: pointer;
+    color: $color-link;
+    text-decoration: underline;
+
+    &:hover {
+      color: $color-link-hover;
+    }
+  }
+
+  table {
+    width: auto;
+    margin: 8px 0 0;
+  }
+
+  td {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// Windows high contrast and other forced colors: the marks in the text color,
+// the split's parts told apart by the gaps and the printed values.
+@media (forced-colors: active) {
+  .chart [class*='chart__mark--'] {
+    fill: CanvasText;
+  }
+
+  .chart [class*='chart__ink--'] {
+    display: inline;
+    fill: Canvas;
+  }
+}
+
+// Printing always uses the light colors: nothing to do here.

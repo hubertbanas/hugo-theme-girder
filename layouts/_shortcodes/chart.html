@@ -1,0 +1,10 @@
+{{/* Places one of the page's front-matter charts in the text:
+     {{< chart "experience" >}} shows the chart with id: experience, which
+     then isn't repeated below the text (page-body.html). */}}
+{{ $id := .Get 0 }}
+{{ if not $id }}{{ errorf "%s: the chart shortcode needs a chart id: {{< chart \"id\" >}}" .Position }}{{ end }}
+{{ $chart := false }}
+{{ with where (.Page.Params.charts | default slice) "id" $id }}{{ $chart = index . 0 }}{{ end }}
+{{ if not $chart }}{{ errorf "%s: no chart with id %q in this page's charts" .Position $id }}{{ end }}
+{{ .Page.Store.Set (printf "girder-chart-%s" $id) true }}
+{{ partial "chart.html" (dict "chart" $chart "page" .Page) }}

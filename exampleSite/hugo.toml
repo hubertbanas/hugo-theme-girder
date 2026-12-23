@@ -173,9 +173,15 @@ disableKinds = ["taxonomy", "term", "rss"]
     weight = 2
 
   [[menus.main]]
+    identifier = "elements"
     name = "Elements"
     pageRef = "/elements"
     weight = 50
+  [[menus.main]]
+    name = "Charts"
+    pageRef = "/charts"
+    parent = "elements"
+    weight = 1
 
   [[menus.main]]
     name = "Contact"

@@ -1,0 +1,191 @@
+{{/* A chart drawn at build time from front-matter data: HTML for the text,
+     a small SVG per mark, colors from _charts.scss. No JavaScript.
+     Params: chart (one entry of a page's charts), page.
+
+     A chart:
+       title          required: shown above the chart, and its name for
+                      screen readers
+       type           bar (the default): a horizontal bar per item; column:
+                      a vertical one; split: one whole, cut into its parts,
+                      side by side in one bar
+       data           required: a list of {label, value}, values numbers
+                      of 0 or more; a split has 2 to 6 parts, which it
+                      draws as shares of their total
+       unit           printed after each value, e.g. "%" (or " km")
+       max            bar and column: the value of a full-length bar
+                      (default: the largest value)
+       palette        primary, categorical or custom (_charts.scss); default
+                      [params.charts] palette, or primary
+       note           Markdown under the chart, e.g. where the numbers come
+                      from
+       table          the numbers as a table under a "Data" toggle
+                      ([params.charts] data_label): closed (the default),
+                      open (shown when the page loads) or none (no table);
+                      default [params.charts] table, or closed
+       label_heading, value_heading
+                      the headings of the data table's two columns (default
+                      "Item" and "Value")
+       id             a name, to place the chart in the text with the chart
+                      shortcode
+
+     Every value is printed. Screen readers get the title and every value as
+     the chart's name, and (unless table is none) everyone gets the numbers
+     as a table under a "Data" toggle. The build fails on a chart
+     it can't draw, and warns when a split's percentages don't add up to
+     100. */}}
+{{ $c := .chart }}
+{{ $page := .page }}
+{{ $file := $page.RelPermalink }}
+{{ with $page.File }}{{ $file = .Path }}{{ end }}
+{{ $where := printf "%s: chart %q" $file ($c.title | default "") }}
+{{ $type := $c.type | default "bar" }}
+{{ if not (in (slice "bar" "column" "split") $type) }}
+  {{ errorf "%s: type %q; use bar, column or split" $where $type }}
+{{ end }}
+{{ if not $c.title }}{{ errorf "%s: no title" $where }}{{ end }}
+{{ $data := $c.data }}
+{{ if not $data }}{{ errorf "%s: no data" $where }}{{ end }}
+{{ $unit := $c.unit | default "" }}
+
+{{ $max := 0.0 }}
+{{ $sum := 0.0 }}
+{{ $values := slice }}
+{{ $spoken := slice }}
+{{ range $data }}
+  {{ if not .label }}{{ errorf "%s: an item with no label" $where }}{{ end }}
+  {{ if not (in (slice "int" "int64" "uint64" "float64") (printf "%T" .value)) }}
+    {{ errorf "%s: %q has the value %v, not a number" $where .label .value }}
+  {{ end }}
+  {{ if lt .value 0 }}{{ errorf "%s: %q is negative" $where .label }}{{ end }}
+  {{ $max = math.Max $max .value }}
+  {{ $sum = add $sum .value }}
+  {{ $v := printf "%v%s" .value $unit }}
+  {{ $values = $values | append $v }}
+  {{ $spoken = $spoken | append (printf "%s: %s" .label $v) }}
+{{ end }}
+
+{{ $parts := 1 }}
+{{ if eq $type "split" }}
+  {{ $parts = len $data }}
+  {{ if or (lt $parts 2) (gt $parts 6) }}
+    {{ errorf "%s: a split needs 2 to 6 parts, not %d" $where $parts }}
+  {{ end }}
+  {{ if le $sum 0 }}{{ errorf "%s: the parts add up to 0" $where }}{{ end }}
+  {{ if and (eq $unit "%") (gt (math.Abs (sub $sum 100)) 0.5) }}
+    {{ warnf "%s: the parts add up to %v%%, not 100%%" $where $sum }}
+  {{ end }}
+{{ end }}
+
+{{ $settings := site.Params.charts | default dict }}
+{{ $palette := $c.palette | default ($settings.palette | default "primary") }}
+{{ $class := "" }}
+{{ if eq $palette "primary" }}
+  {{ $class = printf "chart--primary-%d" $parts }}
+{{ else if eq $palette "categorical" }}
+  {{ $class = "chart--categorical" }}
+{{ else if eq $palette "custom" }}
+  {{ $colors := len ($settings.colors | default slice) }}
+  {{ if lt $colors $parts }}
+    {{ errorf "%s: the custom palette needs %d colors; [params.charts] colors has %d" $where $parts $colors }}
+  {{ end }}
+  {{ $class = "chart--custom" }}
+{{ else }}
+  {{ errorf "%s: palette %q; use primary, categorical or custom" $where $palette }}
+{{ end }}
+
+{{ $table := $c.table | default ($settings.table | default "closed") }}
+{{ if not (in (slice "closed" "open" "none") $table) }}
+  {{ errorf "%s: table %q; use closed, open or none" $where $table }}
+{{ end }}
+
+{{ $scale := float ($c.max | default $max) }}
+{{ if le $scale 0 }}{{ $scale = 1.0 }}{{ end }}
+
+<figure class="chart chart--{{ $type }} {{ $class }}">
+  <figcaption class="chart__title">{{ $c.title }}</figcaption>
+  <div class="chart__plot chart__plot--{{ $type }}" role="img" aria-label="{{ $c.title }}. {{ delimit $spoken `; ` }}">
+    {{ if eq $type "bar" }}
+      {{ range $i, $d := $data }}
+        {{ $w := math.Min 100 (mul 100 (div (float .value) $scale)) }}
+        <span class="chart__label">{{ .label }}</span>
+        <span class="chart__track">
+          <svg class="chart__bar" width="{{ printf "%.2f" $w }}%" height="20" focusable="false">
+            {{- if gt .value 0 -}}
+              <rect class="chart__mark--1" width="100%" height="20" rx="4"></rect>
+              <rect class="chart__mark--1" width="50%" height="20"></rect>
+            {{- end -}}
+          </svg>
+          <span class="chart__value">{{ index $values $i }}</span>
+        </span>
+      {{ end }}
+    {{ else if eq $type "column" }}
+      {{ range $i, $d := $data }}
+        {{ $h := math.Min 100 (mul 100 (div (float .value) $scale)) }}
+        <div class="chart__column">
+          <div class="chart__stack">
+            <span class="chart__value">{{ index $values $i }}</span>
+            <svg width="24" height="{{ printf "%.2f" $h }}%" focusable="false">
+              {{- if gt .value 0 -}}
+                <rect class="chart__mark--1" width="24" height="100%" rx="4"></rect>
+                <rect class="chart__mark--1" y="50%" width="24" height="50%"></rect>
+              {{- end -}}
+            </svg>
+          </div>
+          <span class="chart__label">{{ .label }}</span>
+        </div>
+      {{ end }}
+    {{ else }}
+      <div class="chart__split">
+        {{ range $i, $d := $data }}
+          {{ if gt .value 0 }}
+            {{ $share := mul 100 (div (float .value) $sum) }}
+            {{ $v := index $values $i }}
+            {{/* Print the value in the part only where it fits on a
+                 375px-wide phone: about 345px for the bar, 11.4px a
+                 character (19px bold), 8px either side. Narrower screens
+                 print none (_charts.scss); the legend has them all. */}}
+            {{ $fits := ge (mul 3.45 $share) (add 16 (mul 11.4 (len $v))) }}
+            <svg width="{{ printf "%.2f" $share }}%" height="28" focusable="false">
+              <rect class="chart__mark--{{ add $i 1 }}" width="100%" height="28" rx="4"></rect>
+              {{- if $fits -}}
+                <text class="chart__ink--{{ add $i 1 }}" x="8" y="14" dominant-baseline="central">{{ $v }}</text>
+              {{- end -}}
+            </svg>
+          {{ end }}
+        {{ end }}
+      </div>
+      <ul class="chart__legend">
+        {{ range $i, $d := $data }}
+          <li>
+            <svg width="12" height="12" focusable="false"><rect class="chart__mark--{{ add $i 1 }}" width="12" height="12" rx="2"></rect></svg>
+            <span>{{ .label }} <span class="chart__value">{{ index $values $i }}</span></span>
+          </li>
+        {{ end }}
+      </ul>
+    {{ end }}
+  </div>
+  {{ with $c.note }}
+    <p class="chart__note">{{ . | $page.RenderString }}</p>
+  {{ end }}
+  {{ if ne $table "none" }}
+  <details class="chart__data"{{ if eq $table "open" }} open{{ end }}>
+    <summary>{{ $settings.data_label | default "Data" }}</summary>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ $c.label_heading | default "Item" }}</th>
+          <th scope="col">{{ $c.value_heading | default "Value" }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ range $i, $d := $data }}
+          <tr>
+            <th scope="row">{{ .label }}</th>
+            <td>{{ index $values $i }}</td>
+          </tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </details>
+  {{ end }}
+</figure>

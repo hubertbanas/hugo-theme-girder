@@ -15,6 +15,9 @@
      (asset.html), so their URLs go in as hugo:vars too (font-<file name>,
      see _fonts.scss).
 
+     Chart colors: [params.charts] colors and colors_dark, up to six each, as
+     chart-light-1 … and chart-dark-1 … (_charts.scss's custom palette).
+
      The hero's shape: hero-ratio, its height over its width (the same as
      hero-carousel.html's crop), to centre the carousel controls on the photo. */}}
 {{ $light := dict
@@ -49,6 +52,14 @@
 {{ end }}
 {{ range $key, $value := $dark }}
   {{ $vars = merge $vars (dict (printf "dark-%s" $key) $value) }}
+{{ end }}
+{{ with site.Params.charts }}
+  {{ range $i, $c := first 6 (.colors | default slice) }}
+    {{ $vars = merge $vars (dict (printf "chart-light-%d" (add $i 1)) $c) }}
+  {{ end }}
+  {{ range $i, $c := first 6 (.colors_dark | default slice) }}
+    {{ $vars = merge $vars (dict (printf "chart-dark-%d" (add $i 1)) $c) }}
+  {{ end }}
 {{ end }}
 {{ $vars = merge $vars (dict "hero-ratio" (div (float (site.Params.hero_height | default 580)) (site.Params.hero_width | default 1920))) }}
 {{ range resources.Match "vendor/fonts/*/*.woff2" }}
