@@ -13,9 +13,12 @@
 // the page from drawing at all.
 //
 //   node scripts/make-patterns.mjs          print the URLs
-//   node scripts/make-patterns.mjs --check  fail if _colors.scss doesn't hold them
+//   node scripts/make-patterns.mjs --check  fail if _colors.scss's tiles differ
+//
+// The check compares the tiles' pixels, not their bytes: zlib builds (Node
+// versions) compress the same pixels differently.
 import { readFileSync } from 'node:fs';
-import { deflateSync } from 'node:zlib';
+import { deflateSync, inflateSync } from 'node:zlib';
 
 // The opaque pixels, as [x, y].
 const narrow = Array.from({ length: 8 }, (_, i) => [7 - i, i]);
@@ -57,9 +60,12 @@ function chunk(type, data) {
   return Buffer.concat([head, data, crc]);
 }
 
-// An 8-bit grey + alpha PNG: every pixel is the same grey, see-through
-// except the given ones.
-export function png({ size, pixels, rgb, alpha }) {
+const SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+// An 8-bit grey + alpha image: its header, and its rows (each after a 0,
+// "no filter"). Every pixel is the same grey, see-through except the given
+// ones.
+function image({ size, pixels, rgb, alpha }) {
   const rows = Buffer.alloc(size * (1 + size * 2));
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) rows[y * (1 + size * 2) + 1 + x * 2] = rgb;
@@ -70,29 +76,65 @@ export function png({ size, pixels, rgb, alpha }) {
   header.writeUInt32BE(size, 4);
   header[8] = 8; // bit depth
   header[9] = 4; // grey + alpha
+  return { header, rows };
+}
+
+export function png(tile) {
+  const { header, rows } = image(tile);
   return Buffer.concat([
-    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    SIGNATURE,
     chunk('IHDR', header),
     chunk('IDAT', deflateSync(rows, { level: 9 })),
     chunk('IEND', Buffer.alloc(0)),
   ]);
 }
 
-const urls = Object.entries(PATTERNS).map(([name, tile]) => [
-  name,
-  `data:image/png;base64,${png(tile).toString('base64')}`,
-]);
+// A PNG's header and its rows, uncompressed.
+function decode(bytes) {
+  if (!bytes.subarray(0, 8).equals(SIGNATURE)) throw new Error('not a PNG');
+  let header = Buffer.alloc(0);
+  const data = [];
+  for (let at = 8; at < bytes.length;) {
+    const length = bytes.readUInt32BE(at);
+    const type = bytes.toString('ascii', at + 4, at + 8);
+    const body = bytes.subarray(at + 8, at + 8 + length);
+    if (type === 'IHDR') header = body;
+    if (type === 'IDAT') data.push(body);
+    at += 12 + length;
+  }
+  return { header, rows: inflateSync(Buffer.concat(data)) };
+}
+
+// Whether _colors.scss's $<name> holds this tile: same size and pixels.
+function holds(scss, name, tile) {
+  const found = new RegExp(String.raw`\$${name}: url\('data:image/png;base64,([^']+)'\)`).exec(
+    scss,
+  );
+  if (!found) return false;
+  const want = image(tile);
+  let got;
+  try {
+    got = decode(Buffer.from(found[1], 'base64'));
+  } catch {
+    return false; // not a PNG, or its data is broken
+  }
+  return got.header.equals(want.header) && got.rows.equals(want.rows);
+}
 
 if (process.argv.includes('--check')) {
   const scss = readFileSync(new URL('../assets/scss/_colors.scss', import.meta.url), 'utf8');
-  const missing = urls.filter(([, url]) => !scss.includes(url)).map(([name]) => name);
-  if (missing.length) {
+  const wrong = Object.entries(PATTERNS)
+    .filter(([name, tile]) => !holds(scss, name, tile))
+    .map(([name]) => `$${name}`);
+  if (wrong.length) {
     console.error(
-      `assets/scss/_colors.scss doesn't hold the current ${missing.join(', ')} tile: run node scripts/make-patterns.mjs and paste its URLs in.`,
+      `assets/scss/_colors.scss: ${wrong.join(', ')} missing or not the right tile: run node scripts/make-patterns.mjs and paste its URLs in.`,
     );
     process.exit(1);
   }
-  console.log(`check-patterns: ${urls.length} tiles match _colors.scss`);
+  console.log(`check-patterns: ${Object.keys(PATTERNS).length} tiles match _colors.scss`);
 } else {
-  for (const [name, url] of urls) console.log(`${name}: ${url}`);
+  for (const [name, tile] of Object.entries(PATTERNS)) {
+    console.log(`${name}: data:image/png;base64,${png(tile).toString('base64')}`);
+  }
 }
