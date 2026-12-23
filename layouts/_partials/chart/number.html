@@ -1,0 +1,17 @@
+{{/* One chart value, from front matter (a number) or a data file (text,
+     which may have thousands separators: "12,500"). Returns a dict: ok
+     (whether it's a number of 0 or more), n (as a float) and decimals (how
+     many it was written with). */}}
+{{ $out := dict "ok" false "n" 0.0 "decimals" 0 }}
+{{ $s := "" }}
+{{ if in (slice "int" "int64" "uint64" "float64") (printf "%T" .) }}
+  {{ $s = printf "%v" . }}
+{{ else if eq (printf "%T" .) "string" }}
+  {{ $s = replace (replace (trim . " ") "," "") " " "" }}
+{{ end }}
+{{ if findRE `^[0-9]+(\.[0-9]+)?$` $s 1 }}
+  {{ $decimals := 0 }}
+  {{ if in $s "." }}{{ $decimals = len (index (split $s ".") 1) }}{{ end }}
+  {{ $out = dict "ok" true "n" (float $s) "decimals" $decimals }}
+{{ end }}
+{{ return $out }}

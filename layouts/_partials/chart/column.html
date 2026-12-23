@@ -1,0 +1,20 @@
+{{/* Column chart marks (chart.html): a column per item from a shared
+     baseline, the value on its cap, the label under the baseline. With
+     highlight, the other columns are grey. */}}
+{{ range .items }}
+  {{ $h := math.Min 100 (mul 100 (div (index .values 0) $.scale)) }}
+  {{ $mark := "chart__mark--1" }}
+  {{ if and $.emphasis (not .highlight) }}{{ $mark = "chart__mark--rest" }}{{ end }}
+  <div class="chart__column">
+    <div class="chart__stack">
+      <span class="chart__value{{ if .highlight }} chart__strong{{ end }}">{{ index .texts 0 }}</span>
+      <svg width="24" height="{{ printf "%.2f" $h }}%" focusable="false">
+        {{- if gt (index .values 0) 0 -}}
+          <rect class="{{ $mark }}" width="24" height="100%" rx="4"></rect>
+          <rect class="{{ $mark }}" y="50%" width="24" height="50%"></rect>
+        {{- end -}}
+      </svg>
+    </div>
+    <span class="chart__label{{ if .highlight }} chart__strong{{ end }}">{{ .label }}</span>
+  </div>
+{{ end }}

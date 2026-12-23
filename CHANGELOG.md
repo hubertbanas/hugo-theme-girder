@@ -4,6 +4,12 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Charts: two new types. `line` draws the items in order (e.g. years), one series with the value at each point, or several (`series`) with a legend, a scale of round steps and grid lines. `stacked` draws a bar per item cut into its series (2 to 6), as long as its total or, with `percent`, full width.
+- Charts: `data_file` reads the data from a CSV, JSON or YAML file beside the page or under `assets/`, instead of front matter; a CSV's header names the series.
+- Charts: `highlight` on a bar or column chart draws the named items in the palette's first color and the rest grey.
+- Charts: values get thousands separators in the site's language; `decimals` sets how many decimals print (default: as many as the data has), and `prefix` goes before each value (`$`), as `unit` goes after.
+- The demo's Charts page shows every type, a highlight and two charts read from CSV files.
+
 ## [0.4.0] - 2026-12-23
 
 - Charts: `charts` in a page's front matter draws bar, column and split (one whole cut into parts) charts when the site is built, as HTML text with a small SVG per mark: no JavaScript, no images to redraw when the numbers change. Every value is printed; screen readers hear the title and all the values; the numbers are also in a table under a "Data" toggle, closed by default; `table: open` shows it open and `table: none` leaves it out (per chart, or for the site in `[params.charts]`). Colors follow the color scheme: shades of the primary color by default, a categorical palette, or the site's own (`[params.charts]`), with the build checking their contrast. The `chart` shortcode places one in the text. The demo has a Charts page, under Elements.

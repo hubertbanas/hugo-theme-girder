@@ -1,0 +1,17 @@
+{{/* Bar chart marks (chart.html): a row per item, its label, then the bar
+     with its value at the tip. With highlight, the other bars are grey. */}}
+{{ range .items }}
+  {{ $w := math.Min 100 (mul 100 (div (index .values 0) $.scale)) }}
+  {{ $mark := "chart__mark--1" }}
+  {{ if and $.emphasis (not .highlight) }}{{ $mark = "chart__mark--rest" }}{{ end }}
+  <span class="chart__label{{ if .highlight }} chart__strong{{ end }}">{{ .label }}</span>
+  <span class="chart__track">
+    <svg class="chart__bar" width="{{ printf "%.2f" $w }}%" height="20" focusable="false">
+      {{- if gt (index .values 0) 0 -}}
+        <rect class="{{ $mark }}" width="100%" height="20" rx="4"></rect>
+        <rect class="{{ $mark }}" width="50%" height="20"></rect>
+      {{- end -}}
+    </svg>
+    <span class="chart__value{{ if .highlight }} chart__strong{{ end }}">{{ index .texts 0 }}</span>
+  </span>
+{{ end }}
