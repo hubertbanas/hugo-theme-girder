@@ -46,7 +46,7 @@
             {{ with .image }}
               <div class="home-widget">
                 {{ $alt := $.Params.featured.alt | default "" }}
-                {{ $dark := and $.Params.featured.image_dark (not (eq site.Params.dark_mode false)) }}
+                {{ $dark := and $.Params.featured.image_dark (ne (partialCached "color-scheme.html" $ "color-scheme").scheme "light") }}
                 {{ $img := partial "img.html" (dict "src" . "alt" $alt "class" (cond $dark "home-widget__img home-widget__img--light" "home-widget__img") "width" 360) }}
                 {{ if $dark }}
                   {{ $img = printf "%s%s" $img (partial "img.html" (dict "src" $.Params.featured.image_dark "alt" $alt "class" "home-widget__img home-widget__img--dark" "width" 360)) | safeHTML }}

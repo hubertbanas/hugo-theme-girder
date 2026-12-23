@@ -45,10 +45,16 @@ $breakpoint-mobile: 991px;
 // The hero photo's height over its width ([params] hero_height/hero_width).
 $hero-ratio: hugo.$hero-ratio;
 
-// Rules for the dark scheme only: on a device set to dark (unless the visitor
-// picked light), or when the visitor picked dark. Use inside a selector.
+// Rules for the dark scheme only: with [params] color_scheme = "auto", on a
+// device set to dark (unless the visitor picked light) or when the visitor
+// picked dark; with "dark", always on screen; with "light", never. Use
+// inside a selector.
 @mixin dark {
-  @if hugo.$dark-mode == 1 {
+  @if hugo.$color-scheme == 'dark' {
+    @media screen {
+      @content;
+    }
+  } @else if hugo.$color-scheme == 'auto' {
     @media screen and (prefers-color-scheme: dark) {
       :root:not([data-color-scheme='light']) & {
         @content;

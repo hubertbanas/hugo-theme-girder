@@ -4,6 +4,9 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- `color_scheme` setting: `auto` (the default) follows the visitor's device, `light` or `dark` keeps the site in that scheme for everyone, with no header button. `color_scheme_toggle = false` drops the button from `auto`. A dark-only site was not possible before.
+- With the button turned off, the color-scheme script isn't loaded, so a visitor's earlier pick no longer overrides their device.
+- Deprecated: `dark_mode` and `dark_mode_toggle` still work when `color_scheme` isn't set (`dark_mode = false` is `color_scheme = "light"`), with a build warning.
 - US spelling throughout: the color-scheme button's label and status now read "Color scheme: …", and the docs, comments and demo config say "color".
 
 ## [0.1.0] - 2026-11-25

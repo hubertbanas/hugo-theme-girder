@@ -22,12 +22,18 @@
   {{ end }}
 {{ end }}
 
-{{/* Dark mode ([params] dark_mode, on unless false): the browser may draw
-     its own parts (scroll bars, the blank page while loading) dark too, and
-     color-scheme.js applies a scheme the visitor picked before the page is
-     drawn, so it loads here, not deferred. */}}
-{{ if not (eq site.Params.dark_mode false) }}
+{{/* The color scheme ([params] color_scheme, color-scheme.html): the
+     browser draws its own parts (scroll bars, the blank page while loading)
+     in the same scheme. With the header's button, color-scheme.js applies a
+     scheme the visitor picked before the page is drawn, so it loads here,
+     not deferred; without the button there's nothing to pick, so no script. */}}
+{{ $cs := partialCached "color-scheme.html" . "color-scheme" }}
+{{ if eq $cs.scheme "auto" }}
 <meta name="color-scheme" content="light dark">
+{{ else if eq $cs.scheme "dark" }}
+<meta name="color-scheme" content="dark">
+{{ end }}
+{{ if $cs.toggle }}
 {{ $scheme := resources.Get "js/color-scheme.js" | resources.Minify | resources.Fingerprint }}
 <script src="{{ $scheme.RelPermalink }}" integrity="{{ $scheme.Data.Integrity }}"></script>
 {{ end }}
