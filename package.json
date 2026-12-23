@@ -14,11 +14,12 @@
     "lint:fix": "eslint . --fix",
     "lint:md": "markdownlint-cli2 \"**/*.md\"",
     "spell": "cspell --no-progress --gitignore .",
-    "check": "npm run format:check && npm run lint && npm run lint:md && npm run spell && npm run check:module",
+    "check": "npm run format:check && npm run lint && npm run lint:md && npm run spell && npm run check:module && npm run check:patterns",
     "check:build": "node scripts/check-build.mjs",
     "check:module": "node scripts/check-module.mjs",
     "check:private": "node scripts/check-private-terms.mjs",
-    "check:publish": "scripts/publish-check.sh"
+    "check:publish": "scripts/publish-check.sh",
+    "check:patterns": "node scripts/make-patterns.mjs --check"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
