@@ -4,6 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Charts: `charts` in a page's front matter draws bar, column and split (one whole cut into parts) charts when the site is built, as HTML text with a small SVG per mark: no JavaScript, no images to redraw when the numbers change. Every value is printed; screen readers hear the title and all the values; the numbers are also in a table under a "Data" toggle, closed by default; `table: open` shows it open and `table: none` leaves it out (per chart, or for the site in `[params.charts]`). Colors follow the color scheme: shades of the primary color by default, a categorical palette, or the site's own (`[params.charts]`), with the build checking their contrast. The `chart` shortcode places one in the text. The demo has a Charts page, under Elements.
+
 ## [0.3.3] - 2026-12-23
 
 - Fixed: the map's credit links ("Leaflet", "OpenStreetMap", on the live map and on its snapshot) are underlined, so they don't stand out by color alone (WCAG 1.4.1).
