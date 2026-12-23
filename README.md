@@ -84,7 +84,7 @@ Menus: `main` is the navigation (up to three levels, with `parent`), `footer` th
 **Pages and sections**, all optional:
 
 - `image`: a photo beside the text; with `intro` (Markdown), the intro sits beside the photo and the content follows below
-- `facts` (Markdown lines, under `facts_heading`) and `links` (`title`, `link`, under `links_heading`)
+- `facts` (Markdown lines, under `facts_heading`) and `links` (`title`, `link`, under `links_heading`; `links_heading: ""` for none), each link at least 24 px tall so it's easy to hit
 - `figures`: images (`src`, `alt`) in two columns below the text
 - `logo_image`, `logo_link`, `logo_in_column`: a logo above the text
 - `justify`: `paragraphs` or `paragraphs-and-lists`

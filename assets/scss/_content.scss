@@ -173,13 +173,16 @@
 
     a {
       color: #005a80;
-      text-decoration: none;
+      text-decoration: underline;
     }
   }
 
-  // Leaflet's own attribution links, darkened to read at 4.5:1.
+  // Leaflet's own attribution links, darkened to read at 4.5:1 and
+  // underlined, so they don't rely on color (WCAG 1.4.1). Leaflet's
+  // stylesheet takes the underline off.
   .leaflet-control-attribution a {
     color: #005a80;
+    text-decoration: underline;
   }
 
   &--live &__snapshot,

@@ -9,7 +9,14 @@
   </ul>
 {{ end }}
 {{ with .Params.links }}
-  <h2>{{ $.Params.links_heading | default "Learn more" }}</h2>
+  {{/* links_heading: "" leaves the heading out (a page that's only links). */}}
+  {{ $heading := "Learn more" }}
+  {{ if isset $.Params "links_heading" }}
+    {{ $heading = $.Params.links_heading }}
+  {{ end }}
+  {{ with $heading }}
+    <h2>{{ . }}</h2>
+  {{ end }}
   <ul class="link-list">
     {{ range . }}
       <li>{{ partial "anchor.html" (dict "dest" .link "content" .title) }}</li>
