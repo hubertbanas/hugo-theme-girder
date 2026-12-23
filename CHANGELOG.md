@@ -4,6 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Fixed: the background patterns (the page's backdrop and the title band) are PNG tiles now, not SVG. WebKit (Safari) redraws an SVG tile for every copy of it: with several pages busy at once it could stop drawing the page altogether. The look doesn't change (light: same pixels; dark: within 1 of 255 per channel), except that over a site's own light `surface` the title band's lines are now a shade of that color, not a fixed grey. `scripts/make-patterns.mjs` makes the tiles, and `npm run check` fails if `_colors.scss` doesn't hold them.
+
 ## [0.3.0] - 2026-12-23
 
 - `gallery_rows` and `gallery_height` on a gallery page: the photos in rows that fill the width (`[4, 3]`: four, then threes), each `gallery_height` px tall (default 400), instead of square thumbnails four to a row.
