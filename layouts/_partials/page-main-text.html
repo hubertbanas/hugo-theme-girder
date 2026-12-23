@@ -12,7 +12,7 @@
   <h2>{{ $.Params.links_heading | default "Learn more" }}</h2>
   <ul class="link-list">
     {{ range . }}
-      <li><a href="{{ partial "link.html" .link }}">{{ .title }}</a></li>
+      <li>{{ partial "anchor.html" (dict "dest" .link "content" .title) }}</li>
     {{ end }}
   </ul>
 {{ end }}

@@ -13,7 +13,7 @@
   <div class="page-logo{{ if $.Params.logo_in_column }} page-logo--in-column{{ end }}">
     {{ $logo := partial "img.html" (dict "src" . "alt" (or $.Params.logo_alt $.Title) "width" 300 "class" "page-logo__img") }}
     {{ with $.Params.logo_link }}
-      <a href="{{ partial "link.html" . }}">{{ $logo }}</a>
+      {{ partial "anchor.html" (dict "dest" . "content" $logo) }}
     {{ else }}
       {{ $logo }}
     {{ end }}

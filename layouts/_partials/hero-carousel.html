@@ -24,7 +24,7 @@
             <div class="carousel__caption">
               {{ with $slide.kicker }}<div class="carousel__kicker">{{ . }}</div>{{ end }}
               <h2 class="carousel__heading">
-                {{- with $slide.link }}<a href="{{ partial "link.html" . }}">{{ $slide.heading }}</a>{{ else }}{{ $slide.heading }}{{ end -}}
+                {{- with $slide.link }}{{ partial "anchor.html" (dict "dest" . "content" $slide.heading) }}{{ else }}{{ $slide.heading }}{{ end -}}
               </h2>
             </div>
           </div>

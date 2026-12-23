@@ -23,7 +23,7 @@
       {{ with $.Params.buttons }}
         <div class="tagline-band__ctas">
           {{ range . }}
-            <a class="btn btn-{{ .style | default "primary" }}" href="{{ partial "link.html" .link }}">{{ .label }}</a>
+            {{ partial "anchor.html" (dict "dest" .link "content" .label "class" (printf "btn btn-%s" (.style | default "primary"))) }}
           {{ end }}
         </div>
       {{ end }}
@@ -51,7 +51,7 @@
                 {{ if $dark }}
                   {{ $img = printf "%s%s" $img (partial "img.html" (dict "src" $.Params.featured.image_dark "alt" $alt "class" "home-widget__img home-widget__img--dark" "width" 360)) | safeHTML }}
                 {{ end }}
-                {{ with $.Params.featured.link }}<a href="{{ partial "link.html" . }}">{{ $img }}</a>{{ else }}{{ $img }}{{ end }}
+                {{ with $.Params.featured.link }}{{ partial "anchor.html" (dict "dest" . "content" $img) }}{{ else }}{{ $img }}{{ end }}
               </div>
             {{ end }}
           </div>
@@ -84,7 +84,7 @@
           {{ if strings.HasSuffix .image ".svg" }}{{ $opts = merge $opts (dict "height" .height) }}{{ end }}
           {{ $img := partial "img.html" $opts }}
           <div class="home-widget">
-            {{ with .link }}<a href="{{ partial "link.html" . }}">{{ $img }}</a>{{ else }}{{ $img }}{{ end }}
+            {{ with .link }}{{ partial "anchor.html" (dict "dest" . "content" $img) }}{{ else }}{{ $img }}{{ end }}
           </div>
         {{ end }}
       </div>
