@@ -92,7 +92,7 @@ Menus: `main` is the navigation (up to three levels, with `parent`), `footer` th
 
 **Layouts**: `layout: gallery` on a page bundle shows its photos (captions from `resources` titles; see [Projects](exampleSite/content/projects/index.md)), as square thumbnails four to a row; or, with `gallery_rows` (photos per row, the last number repeating: `[4, 3]` is four, then threes), in rows that fill the width, each photo `gallery_height` px tall (default 400). `layout: contact` shows the map and contact details.
 
-Links in front matter and in Markdown may be page paths (`/services/`, `../history.md`): the theme turns them into the right URLs.
+Links in front matter and in Markdown may be page paths (`/services/`, `../history.md`): the theme turns them into the right URLs. Links to other sites open in a new tab, and say so to screen readers, wherever they're set: Markdown, menus, the header's social links and front matter.
 
 ## Customizing
 
