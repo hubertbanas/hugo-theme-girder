@@ -34,8 +34,8 @@
     "**/node_modules": true,
     "**/public": true,
     "**/resources": true,
-    "assets/vendor": true,
-    "static/vendor": true,
+    "assets/third-party": true,
+    "static/third-party": true,
     "package-lock.json": true
   }
 }

@@ -10,5 +10,5 @@ layouts
 *.toml
 
 # Vendored third-party files: never reformat code we didn't write.
-assets/vendor
-static/vendor
+assets/third-party
+static/third-party
