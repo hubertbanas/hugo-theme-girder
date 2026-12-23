@@ -8,6 +8,7 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 - Charts: `data_file` reads the data from a CSV, JSON or YAML file beside the page or under `assets/`, instead of front matter; a CSV's header names the series.
 - Charts: `highlight` on a bar or column chart draws the named items in the palette's first color and the rest grey.
 - Charts: values get thousands separators in the site's language; `decimals` sets how many decimals print (default: as many as the data has), and `prefix` goes before each value (`$`), as `unit` goes after.
+- Charts: `table: none` (for one chart, or for the site in `[params.charts]`) now leaves out the table only where the chart shows every value. Stacked charts, line charts with several series, and one-series lines too crowded to print every value keep a closed table, so no value is shown only to screen readers.
 - The demo's Charts page shows every type, a highlight and two charts read from CSV files.
 
 ## [0.4.0] - 2026-12-23
