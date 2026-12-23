@@ -4,6 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-23
+
 - Fixed: the map's credit links ("Leaflet", "OpenStreetMap", on the live map and on its snapshot) are underlined, so they don't stand out by color alone (WCAG 1.4.1).
 - `links_heading: ""` leaves out the heading over a page's front-matter `links`, for a page that's only a list of links; those links get the list's spacing (at least 24 px tall, WCAG 2.5.8), which links in a Markdown list don't.
 
@@ -32,7 +34,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 - First version: boxed layout, hero carousel, three-level navigation, page, section, gallery and contact layouts, dark mode (automatic, with a light/dark/automatic button, and an optional dark-scheme logo and featured image), demo site published to GitHub Pages.
 
-[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.3.2...HEAD
+[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.3.3...HEAD
+[0.3.3]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.2.0...v0.3.0
