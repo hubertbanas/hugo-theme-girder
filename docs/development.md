@@ -34,10 +34,15 @@ A site that uses the theme can be checked the same way with `scripts/compare-bui
 
 ## Vendored libraries
 
-Leaflet, GLightbox and Bootstrap Icons are copied into `assets/third-party/` (and their licenses into `static/third-party/`), so a site needs no npm and loads nothing from other hosts. Their versions are listed in `assets/third-party/versions.json`, which Renovate watches: a new release gets its own pull request that changes the version there and nothing else. `npm run check:third-party` (part of `npm run check`) then fails on it until the update is done, so it can't be merged half done:
+Leaflet, GLightbox and Bootstrap Icons are copied into `assets/third-party/` (and their licenses into `static/third-party/`), so a site needs no npm and loads nothing from other hosts. `assets/third-party/versions.json` lists, for each, its version, its npm package, every file it has here with the file in the release it's copied from (`files`), and the places that state the version (`mentions`). Renovate watches it: a new release gets its own pull request that changes the version there and nothing else. Two checks then fail on it until the update is done, so it can't be merged half done:
 
-1. Replace the library's files under `assets/third-party/<library>/` (and `static/third-party/<library>/`: its license, and Leaflet's marker images) with the new release's, under the same names. `npm pack <package>@<version>` downloads the release (the package names are in `versions.json`); its files are under `package/`: `dist/` for Leaflet and GLightbox, `bootstrap-icons.svg` for Bootstrap Icons.
-2. Update each place `versions.json`'s `mentions` names (the library's row in `CREDITS.md`, a comment in a template), and anything else the release notes call for, such as a renamed option or a changed icon.
+- `npm run check:third-party` (part of `npm run check`): every file in the library's folders is in `files`, and every place in `mentions` states the version.
+- `npm run check:vendored` (CI and `./site.sh check` run it; it needs the network): the same, then it downloads each release from the npm registry, checks it against the registry's integrity hash, and fails unless every file in `files` is the release's file, byte for byte. A file that wasn't replaced fails, even one that doesn't state its version, such as Bootstrap Icons' sprite. When a release didn't change a file (Bootstrap Icons 1.13.2's sprite is 1.13.1's), there's nothing to replace and it passes.
+
+To update one:
+
+1. Copy each file in its `files` from the new release (`npm pack <package>@<version>` downloads it; its files are under `package/`). If the release adds, moves or drops a file the theme uses, change `files` to match.
+2. Update each place in its `mentions` (the library's row in `CREDITS.md`, a comment in a template), and anything else the release notes call for, such as a renamed option or a changed icon.
 3. `./site.sh check`, and try the part that uses it in the preview: the contact page's map, the gallery's photo viewer, or the icons.
 
 The fonts aren't watched: they rarely change.

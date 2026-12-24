@@ -4,6 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Development: `npm run check:vendored`, in CI and `./site.sh check`, downloads each vendored library's release from the npm registry and fails unless every vendored file is the release's own, byte for byte (`versions.json` now lists each file and the file in the release it comes from). `npm run check:third-party` only checked that the version was written everywhere, so an update that left a file unreplaced, such as Bootstrap Icons' sprite, which doesn't state its version, would have passed.
+
 ## [0.14.0] - 2026-12-24
 
 - **Breaking for sites that override a partial:** `girder/projects/project-image.html`, which picks a project's or a post's picture for its card, is now `girder/helpers/card-image.html`; copy an override to the new path. The header's info boxes are drawn by the inline partial `inline/girder-header-info-box.html` (was `inline/header-info-box.html`), so a site's own inline partial of the old name can't replace it.
