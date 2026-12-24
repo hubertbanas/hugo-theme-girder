@@ -1,7 +1,7 @@
 {{- /* One block: <div class="block block--<type>"> around
-       block/<type>.html. Params: block (one entry of a page's blocks),
-       page, inline (true: placed in the text by the block shortcode). The
-       build fails on a block it can't draw. */ -}}
+       girder/blocks/types/<type>.html. Params: block (one entry of a
+       page's blocks), page, inline (true: placed in the text by the block
+       shortcode). The build fails on a block it can't draw. */ -}}
 {{- $types := partial "girder/blocks/block-types.html" -}}
 {{- $type := .block.type | default "" -}}
 {{- if not (in $types $type) -}}

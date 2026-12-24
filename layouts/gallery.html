@@ -17,9 +17,7 @@
       {{ .Content }}
     </div>
     <div class="prose-with-photo__photo">
-      <a href="{{ ($first | resources.Fingerprint).RelPermalink }}" class="glightbox" data-gallery="gallery" data-title="{{ $first.Title }}" data-alt="{{ $first.Title }}">
-        {{ partial "girder/helpers/img.html" (dict "image" $first "alt" $first.Title "width" 450) }}
-      </a>
+      {{ partial "girder/gallery/gallery-link.html" (dict "image" $first "img" (dict "width" 450)) }}
     </div>
   </div>
   {{ partial "girder/gallery/gallery-grid.html" (dict "images" (after 1 $images) "rows" .Params.gallery_rows "height" .Params.gallery_height) }}
