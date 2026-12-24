@@ -2,9 +2,5 @@
      taxonomies): its pages as post cards, as on a blog. */}}
 {{ define "main" }}
 {{ partial "page-title.html" . }}
-<div class="page-content">
-  <div class="container">
-    {{ partial "blog-posts.html" . }}
-  </div>
-</div>
+{{ partial "girder/content.html" (dict "page" . "body" (partial "blog-posts.html" .)) }}
 {{ end }}

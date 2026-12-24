@@ -1,31 +1,31 @@
 {{ define "main" }}
 {{ partial "page-title.html" . }}
-<div class="page-content{{ with .Params.justify }} page-content--justify-{{ . }}{{ end }}">
-  <div class="container">
-    {{/* The page bundle's photos, in file name order. Each one's caption
-         and alt text (in the lightbox too, data-alt) are its title (front
-         matter resources: title). The first sits beside
-         the text, the rest go in the grid below (gallery_rows and
-         gallery_height lay it out in rows instead, see gallery-grid.html). */}}
-    {{ $images := .Resources.ByType "image" }}
-    {{ if $images }}
-      {{ $first := index $images 0 }}
-      <div class="prose-with-photo">
-        <div class="prose-with-photo__text">
-          {{ .Content }}
-        </div>
-        <div class="prose-with-photo__photo">
-          <a href="{{ ($first | resources.Fingerprint).RelPermalink }}" class="glightbox" data-gallery="gallery" data-title="{{ $first.Title }}" data-alt="{{ $first.Title }}">
-            {{ partial "img.html" (dict "image" $first "alt" $first.Title "width" 450) }}
-          </a>
-        </div>
-      </div>
-      {{ partial "gallery-grid.html" (dict "images" (after 1 $images) "rows" .Params.gallery_rows "height" .Params.gallery_height) }}
-    {{ else }}
+{{ partial "girder/content.html" (dict "page" . "body" (partial "inline/girder-gallery.html" .)) }}
+{{ end }}
+
+{{ define "_partials/inline/girder-gallery.html" }}
+{{/* The page bundle's photos, in file name order. Each one's caption
+     and alt text (in the lightbox too, data-alt) are its title (front
+     matter resources: title). The first sits beside
+     the text, the rest go in the grid below (gallery_rows and
+     gallery_height lay it out in rows instead, see gallery-grid.html). */}}
+{{ $images := .Resources.ByType "image" }}
+{{ if $images }}
+  {{ $first := index $images 0 }}
+  <div class="prose-with-photo">
+    <div class="prose-with-photo__text">
       {{ .Content }}
-    {{ end }}
+    </div>
+    <div class="prose-with-photo__photo">
+      <a href="{{ ($first | resources.Fingerprint).RelPermalink }}" class="glightbox" data-gallery="gallery" data-title="{{ $first.Title }}" data-alt="{{ $first.Title }}">
+        {{ partial "img.html" (dict "image" $first "alt" $first.Title "width" 450) }}
+      </a>
+    </div>
   </div>
-</div>
+  {{ partial "gallery-grid.html" (dict "images" (after 1 $images) "rows" .Params.gallery_rows "height" .Params.gallery_height) }}
+{{ else }}
+  {{ .Content }}
+{{ end }}
 {{ end }}
 
 {{ define "scripts" }}

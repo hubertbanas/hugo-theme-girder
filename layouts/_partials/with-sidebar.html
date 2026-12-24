@@ -1,5 +1,5 @@
 {{- /* The page's body beside a sidebar, from front matter:
-       sidebar         left or right (the default)
+       sidebar         left or right (the default); false: none
        sidebar_blocks  what's in it, in order (default: section_nav), each
                        a type:
          section_nav   the pages of this page's section, this one marked
@@ -11,10 +11,10 @@
          terms         heading, taxonomy (default categories): its terms
          search        heading: the search box (needs a search page)
      On phones and tablets the sidebar follows the body. A section's
-     cascade can set these for all its pages. Called by page.html and
-     list.html when either is set, with the page; or with a dict of page
-     and body (the HTML beside the sidebar instead of page-body.html), by
-     the blog's layouts. */ -}}
+     cascade can set these for all its pages. Called by girder/content.html
+     when either is set, with a dict of page and body (the layout's HTML
+     beside the sidebar; when empty, page-body.html); or with the page
+     alone, for page-body.html. */ -}}
 {{- $page := . -}}
 {{- $body := "" -}}
 {{- if reflect.IsMap . }}{{ $page = .page }}{{ $body = .body }}{{ end -}}

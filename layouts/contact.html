@@ -27,30 +27,30 @@
     </div>
   </div>
 {{ end }}
-<div class="page-content">
-  <div class="container">
-    <div class="contact-section">
-      {{ with site.Params.contact }}
-        <h2 class="contact-section__title">{{ .heading | default (T "contact_heading") }}</h2>
-        <p class="contact-details">
-          {{- with .address }}
-            <span class="contact-details__icon">{{ partial "icon.html" "home" }}</span>{{ with site.Params.contact.title }}<b>{{ . }}</b><br>{{ end }}
-            {{ range $i, $line := . }}{{ if $i }}<br>{{ end }}{{ $line }}{{ end }}<br><br>
-          {{- end }}
-          {{- range .phones }}
-            <span class="contact-details__icon">{{ partial "icon.html" (.icon | default "phone") }}</span><span class="sr-only">{{ .label }}: </span><b{{ if (partial "language.html" site.Language).rtl }} dir="ltr"{{ end }}>{{ .number }}</b><br>
-          {{- end }}
-          {{- with .email }}
-            <span class="contact-details__icon">{{ partial "icon.html" "envelope" }}</span><span class="sr-only">{{ T "contact_email" }}: </span><a href="mailto:{{ . }}">{{ . }}</a><br>
-          {{- end }}
-          {{- with .hours }}
-            <br><span class="contact-details__icon">{{ partial "icon.html" "clock" }}</span><span class="sr-only">{{ T "contact_hours" }}: </span>{{ range $i, $line := . }}{{ if $i }}<br>{{ end }}{{ if eq $i 0 }}<b>{{ $line }}</b>{{ else }}{{ $line }}{{ end }}{{ end }}
-          {{- end }}
-        </p>
-      {{ end }}
-      {{ .Content }}
-    </div>
-  </div>
+{{ partial "girder/content.html" (dict "page" . "body" (partial "inline/girder-contact.html" .)) }}
+{{ end }}
+
+{{ define "_partials/inline/girder-contact.html" }}
+<div class="contact-section">
+  {{ with site.Params.contact }}
+    <h2 class="contact-section__title">{{ .heading | default (T "contact_heading") }}</h2>
+    <p class="contact-details">
+      {{- with .address }}
+        <span class="contact-details__icon">{{ partial "icon.html" "home" }}</span>{{ with site.Params.contact.title }}<b>{{ . }}</b><br>{{ end }}
+        {{ range $i, $line := . }}{{ if $i }}<br>{{ end }}{{ $line }}{{ end }}<br><br>
+      {{- end }}
+      {{- range .phones }}
+        <span class="contact-details__icon">{{ partial "icon.html" (.icon | default "phone") }}</span><span class="sr-only">{{ .label }}: </span><b{{ if (partial "language.html" site.Language).rtl }} dir="ltr"{{ end }}>{{ .number }}</b><br>
+      {{- end }}
+      {{- with .email }}
+        <span class="contact-details__icon">{{ partial "icon.html" "envelope" }}</span><span class="sr-only">{{ T "contact_email" }}: </span><a href="mailto:{{ . }}">{{ . }}</a><br>
+      {{- end }}
+      {{- with .hours }}
+        <br><span class="contact-details__icon">{{ partial "icon.html" "clock" }}</span><span class="sr-only">{{ T "contact_hours" }}: </span>{{ range $i, $line := . }}{{ if $i }}<br>{{ end }}{{ if eq $i 0 }}<b>{{ $line }}</b>{{ else }}{{ $line }}{{ end }}{{ end }}
+      {{- end }}
+    </p>
+  {{ end }}
+  {{ .Content }}
 </div>
 {{ end }}
 

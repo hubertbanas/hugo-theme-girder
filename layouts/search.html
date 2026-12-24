@@ -5,17 +5,17 @@
      Without scripts it says that search needs them. */}}
 {{ define "main" }}
 {{ partial "page-title.html" . }}
+{{ partial "girder/content.html" (dict "page" . "body" (partial "inline/girder-search.html" .)) }}
+{{ end }}
+
+{{ define "_partials/inline/girder-search.html" }}
 {{ $index := partial "search-index.html" . }}
-<div class="page-content">
-  <div class="container">
-    <div class="search-page" data-search-index="{{ $index.RelPermalink }}">
-      {{ .Content }}
-      {{ partial "search-form.html" (dict "search" . "id" "search-page-query") }}
-      <p class="search-page__status" role="status" data-search-status></p>
-      <ol class="search-results" data-search-results hidden></ol>
-      <noscript><p>{{ T "search_noscript" }}</p></noscript>
-    </div>
-  </div>
+<div class="search-page" data-search-index="{{ $index.RelPermalink }}">
+  {{ .Content }}
+  {{ partial "search-form.html" (dict "search" . "id" "search-page-query") }}
+  <p class="search-page__status" role="status" data-search-status></p>
+  <ol class="search-results" data-search-results hidden></ol>
+  <noscript><p>{{ T "search_noscript" }}</p></noscript>
 </div>
 {{ end }}
 

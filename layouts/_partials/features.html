@@ -72,8 +72,8 @@
   {{- with .Params.title_band }}{{ $bands = $bands | append . }}{{ end -}}
   {{- with .Params.title_image }}{{ $titleImage = true }}{{ end -}}
   {{- with .Params.subtitle }}{{ $subtitle = true }}{{ end -}}
-  {{- if or .Params.sidebar .Params.sidebar_blocks }}{{ $sidebar = true }}{{ end -}}
-  {{- range .Params.sidebar_blocks }}{{ if eq .type "download" }}{{ $sidebarDownload = true }}{{ end }}{{ if in (slice "recent_posts" "terms") .type }}{{ $sidebarPosts = true }}{{ end }}{{ end -}}
+  {{- $hasSidebar := partial "girder/has-sidebar.html" . }}{{ if $hasSidebar }}{{ $sidebar = true }}{{ end -}}
+  {{- range (cond $hasSidebar .Params.sidebar_blocks (slice)) }}{{ if eq .type "download" }}{{ $sidebarDownload = true }}{{ end }}{{ if in (slice "recent_posts" "terms") .type }}{{ $sidebarPosts = true }}{{ end }}{{ end -}}
   {{- /* A taxonomy's page only when it has terms: Hugo makes /categories/
          and /tags/ on every site that doesn't turn them off. */ -}}
   {{- if or (in (slice "blog" "post") .Layout) (eq .Kind "term") (and (eq .Kind "taxonomy") .Data.Terms) }}{{ $blog = true }}{{ end -}}
