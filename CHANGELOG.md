@@ -4,12 +4,12 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-24
+
 - Every text the theme prints is in `i18n/en.yaml`, so a site can change any of them, or translate the theme, with its own `i18n/<language>.yaml`; the scripts' texts too (the slides' pause button, the color-scheme button, the photo viewer). A multilingual site gets each script once per language. English output doesn't change.
 - Icons: wherever a setting takes an `icon` (social links, contact phones), any of the 2,078 Bootstrap Icons by name, or the site's own SVG file under `assets/`. Only the icons a page uses are in it. An unknown name now warns and draws nothing; a missing file stops the build.
 - `[params.share]`: Open Graph and X card tags for the preview a shared page gets, with a picture cropped to 1200 x 630 (the page's `share_image`, its `image` or first slide, or the site's `image`). Off unless `enabled = true`.
 - Hooks: `layouts/_partials/hooks/head-end.html` and `body-end.html` in a site add its own HTML at the end of every page's `<head>` and `<body>` (analytics, a script), without copying `baseof.html`.
-- Fixed: a home page without `slides` failed the build.
-- Fixed: a page that opens with text beside a photo (`image`) started 30px below the breadcrumb bar, where other pages start 60px below; it now starts 60px below too.
 - `[params.topbar]`: a bar above the logo with a line of text and the links of a `topbar` menu.
 - `[[params.header_info]]`: boxes beside the logo, each an icon, a title, a line of text and an optional link (a phone number, opening hours, the address).
 - `sticky_nav = true`: the menu bar stays at the top of the window as the page scrolls, at desktop widths. A small script sets it up; without scripts the header scrolls away as before. The sides of the menu bar are filled only while it's held at the top, so at rest the hero and the title band still tuck up under the bar.
@@ -19,6 +19,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 - Shortcodes: `button`, `icon` (sized to the text) and `download`.
 - Slides: each can have `text` and `buttons` under its heading; `slides_autoplay: false` starts the carousel paused.
 - The stylesheet carries the rules for these parts only when the site uses them.
+- Fixed: a home page without `slides` failed the build.
+- Fixed: a page that opens with text beside a photo (`image`) started 30px below the breadcrumb bar, where other pages start 60px below; it now starts 60px below too.
 
 ## [0.5.0] - 2026-12-23
 
@@ -64,7 +66,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 - First version: boxed layout, hero carousel, three-level navigation, page, section, gallery and contact layouts, dark mode (automatic, with a light/dark/automatic button, and an optional dark-scheme logo and featured image), demo site published to GitHub Pages.
 
-[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.3.3...v0.4.0
 [0.3.3]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.3.2...v0.3.3
