@@ -3,7 +3,7 @@
        For the footer's columns and the sidebar's contact block. */ -}}
 {{- with site.Params.contact }}
   {{- with .address }}
-<p>{{ delimit . "<br>" | safeHTML }}</p>
+<p>{{ range $i, $line := . }}{{ if $i }}<br>{{ end }}{{ $line }}{{ end }}</p>
   {{- end }}
   {{- with .phones }}
 <p>
@@ -14,6 +14,6 @@
 <p><span class="sr-only">{{ T "contact_email" }}: </span><a href="mailto:{{ . }}">{{ . }}</a></p>
   {{- end }}
   {{- with .hours }}
-<p><span class="sr-only">{{ T "contact_hours" }}: </span>{{ delimit . "<br>" | safeHTML }}</p>
+<p><span class="sr-only">{{ T "contact_hours" }}: </span>{{ range $i, $line := . }}{{ if $i }}<br>{{ end }}{{ $line }}{{ end }}</p>
   {{- end }}
 {{- end -}}

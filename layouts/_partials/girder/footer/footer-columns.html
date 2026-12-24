@@ -34,7 +34,7 @@
       {{- if .social }}
       <ul class="footer-columns__links">
         {{- range site.Params.social }}
-        <li><a class="footer-columns__icon-link" href="{{ .url }}" target="_blank" rel="noopener">{{ partial "girder/helpers/icon.html" (.icon | default .name) }}<span>{{ .name }}</span><span class="sr-only"> ({{ T "new_tab" }})</span></a></li>
+        <li>{{ partial "girder/contact/social-link.html" (dict "link" . "named" true "class" "footer-columns__icon-link") }}</li>
         {{- end }}
       </ul>
       {{- end }}

@@ -77,7 +77,6 @@
     "assets/third-party",
     "static/third-party",
     "exampleSite/content/**",
-    "layouts/_partials/icon.html",
     "exampleSite/assets/images/**/*.svg"
   ],
   "ignoreRegExpList": ["/[\\u0600-\\u06FF]+/gu"],
