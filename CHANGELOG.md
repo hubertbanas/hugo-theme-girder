@@ -5,6 +5,10 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 ## [Unreleased]
 
 - Contact page: its heading, when `[params.contact]` has no `heading`, is now the `contact_heading` text ("Contact us"), so a site can change or translate it like the theme's other texts.
+- Faster builds on big sites: the check for which optional parts a site uses (so the stylesheet only carries their rules) looks through the pages once, and asks Hugo which shortcodes a page uses instead of searching every page's text joined into one. A site of 2,000 posts builds in 0.9 s instead of 4 s.
+- A site without a blog no longer gets the blog's styles just because Hugo makes its empty categories and tags pages.
+- A multilingual site gets one copy of each script that has no texts (the menu, the sticky menu, the map, the countdown) instead of one per language.
+- Slides with `text` or `buttons` on a home page in any language, not only the first one built, bring their styles.
 - Templates: code that several templates repeated is now in shared partials under `layouts/_partials/girder/` (`script-tag.html`, `lightbox.html`, `logo.html`, `resource.html`, `title-image.html`, `is-external.html`), a folder of their own so that a site's own partial with a common name doesn't replace one; `prev-next.html` finds the neighbors itself, and `icon.html` takes its built-in icons from the Bootstrap Icons set instead of its own copies of them. The pages come out the same. `search-page.html` is now `girder/layout-page.html`, which finds the first page with any layout; a site that overrides `search-page.html` should move its copy.
 
 ## [0.10.1] - 2026-12-24
