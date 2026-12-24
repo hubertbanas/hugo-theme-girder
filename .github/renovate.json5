@@ -9,6 +9,27 @@
   lockFileMaintenance: { enabled: true, schedule: ['on friday and saturday'] },
   prConcurrentLimit: 5,
   assignees: ['hubertbanas'],
+  customManagers: [
+    {
+      // The vendored libraries (assets/third-party/versions.json): a new
+      // release gets a pull request that changes the version there, and
+      // its check fails until the files are replaced (see the rule below).
+      customType: 'regex',
+      description: 'Vendored libraries',
+      managerFilePatterns: ['/^assets/third-party/versions\\.json$/'],
+      matchStrings: [
+        '"datasource": "(?<datasource>[^"]+)",\\s*"package": "(?<depName>[^"]+)",\\s*"version": "(?<currentValue>[^"]+)"',
+      ],
+    },
+    {
+      // The secrets scanner's image in scripts/publish-check.sh.
+      customType: 'regex',
+      description: 'gitleaks image',
+      managerFilePatterns: ['/^scripts/publish-check\\.sh$/'],
+      matchStrings: ['gitleaks_image=(?<depName>[^:\\s]+):(?<currentValue>v[0-9.]+)'],
+      datasourceTemplate: 'docker',
+    },
+  ],
   packageRules: [
     {
       matchUpdateTypes: ['minor', 'patch'],
@@ -20,6 +41,20 @@
       // with; its own PR, so a Hugo change is easy to test on its own.
       matchPackageNames: ['ghcr.io/gohugoio/hugo'],
       groupName: 'Hugo',
+    },
+    {
+      // A vendored library's own PR, not in the non-major group: it needs
+      // its files replaced by hand before it can pass.
+      matchFileNames: ['assets/third-party/versions.json'],
+      groupName: null,
+      prBodyNotes: [
+        'This only changes the version in `assets/third-party/versions.json`: the check fails until the library\'s files are replaced with this release\'s, and its other mentions updated. docs/development.md, "Vendored libraries", has the steps.',
+      ],
+    },
+    {
+      // Written as a tag only: there's no digest in the line to keep up to date.
+      matchDepNames: ['ghcr.io/gitleaks/gitleaks'],
+      pinDigests: false,
     },
   ],
 }
