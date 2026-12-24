@@ -131,19 +131,19 @@ table {
   @include side(padding-left, 15px);
 }
 
-@media (min-width: 768px) {
+@media (min-width: $breakpoint-tablet) {
   .container {
     width: 750px;
   }
 }
 
-@media (min-width: 992px) {
+@media (min-width: #{$breakpoint-mobile + 1}) {
   .container {
     width: 970px;
   }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: $breakpoint-wide) {
   .container {
     width: 1170px;
   }

@@ -1,3 +1,5 @@
+@use 'hugo:vars' as hugo;
+@use 'bands' as *;
 @use 'variables' as *;
 
 .site-header {
@@ -375,7 +377,7 @@
   }
 }
 
-@media (min-width: #{$breakpoint-mobile + 1}) and (max-width: 1199px) {
+@media (min-width: #{$breakpoint-mobile + 1}) and (max-width: #{$breakpoint-wide - 1}) {
   // Stacked header: logo centred, social icons centred below it, then the
   // navigation with narrower links.
   .site-header__top-inner {
@@ -393,7 +395,7 @@
   }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: $breakpoint-wide) {
   .navbar__inner {
     width: 1140px;
   }
@@ -568,18 +570,283 @@
 
 // Between 768px and the desktop navigation, the header lines up with the
 // 750px container.
-@media (min-width: 768px) and (max-width: $breakpoint-mobile) {
+@media (min-width: $breakpoint-tablet) and (max-width: $breakpoint-mobile) {
   .site-header {
     padding: 0 calc((100% - 750px) / 2 + 15px);
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: #{$breakpoint-tablet - 1}) {
   .navbar__toggle {
     margin-top: 10px;
   }
 
   .navbar__brand {
     min-height: 0;
+  }
+}
+
+// Optional parts of the header. Each is in the stylesheet only when the
+// site uses it (main-css.html's feature-* flags), so a site pays only for
+// what it turns on: the top bar ([params.topbar] text, a "topbar" menu,
+// the language links), the info boxes ([[params.header_info]]), the
+// sticky menu ([params] sticky_nav, assets/js/sticky-nav.js), and the
+// menu bar's own color ([params.colors] nav, _bands.scss).
+
+// The top bar: a line of text, and the "topbar" menu, above the logo.
+@if hugo.$feature-topbar == 'true' {
+  .topbar {
+    background: var(--band-background);
+    color: var(--band-text);
+    font-size: 14px;
+    line-height: 20px;
+    @include band('topbar');
+    @include band-links;
+
+    &__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0 24px;
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+
+    &__text {
+      margin: 0;
+      padding: 2px 0;
+    }
+
+    &__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 20px;
+      @include sides(margin, 0, 0, 0, auto);
+      padding: 0;
+      list-style: none;
+      @include link-list;
+    }
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    // The header is a row of its parts on phones (_header.scss), 15px in
+    // from the sides: the top bar goes first, full width.
+    .topbar {
+      order: 0;
+      width: calc(100% + 30px);
+      margin: 0 -15px;
+    }
+
+    .topbar__inner {
+      justify-content: center;
+      text-align: center;
+    }
+
+    .topbar__links {
+      justify-content: center;
+      @include side(margin-left, 0);
+    }
+  }
+}
+
+// The top bar's links to the site's other languages, after its menu: the
+// current one in bold (and aria-current for screen readers).
+@if hugo.$feature-language-switcher == 'true' {
+  // The menu and the language links together at the end of the bar.
+  .topbar__nav,
+  .language-switcher {
+    @include side(margin-left, auto);
+  }
+
+  .topbar__nav + .language-switcher {
+    @include side(margin-left, 0);
+    @include side(padding-left, 20px);
+    @include side(border-left, 1px solid currentColor);
+  }
+
+  .language-switcher__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    @include link-list;
+
+    a[aria-current='page'] {
+      font-weight: 700;
+    }
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    .language-switcher,
+    .topbar__nav + .language-switcher {
+      @include side(margin-left, 0);
+      @include side(padding-left, 0);
+      @include side(border-left, 0);
+    }
+
+    .language-switcher__list {
+      justify-content: center;
+    }
+  }
+}
+
+// The header's info boxes: an icon, a title and a line of text each (a
+// phone number, opening hours), between the logo and the social links.
+@if hugo.$feature-header-info == 'true' {
+  .header-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &__item {
+      display: flex;
+    }
+
+    &__box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: $color-text;
+      @include text-align(left);
+      text-decoration: none;
+    }
+
+    // In right-to-left pages each line takes its direction from its own
+    // first letter, so a phone number or a time stays left to right.
+    &__title,
+    &__text {
+      @include rtl {
+        unicode-bidi: plaintext;
+      }
+    }
+
+    a.header-info__box:hover {
+      color: $color-text;
+      text-decoration: none;
+
+      .header-info__title {
+        text-decoration: underline;
+      }
+    }
+
+    &__icon {
+      color: $color-link;
+
+      svg {
+        display: block;
+        width: 28px;
+        height: 28px;
+        fill: currentColor;
+      }
+    }
+
+    &__title {
+      display: block;
+      font-family: $font-heading;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 20px;
+    }
+
+    &__text {
+      display: block;
+      color: $color-muted;
+      font-size: 14px;
+      line-height: 20px;
+    }
+  }
+
+  @media (min-width: #{$breakpoint-mobile + 1}) {
+    .header-info {
+      justify-content: flex-end;
+      @include side(margin-left, auto);
+    }
+
+    .header-info + .social-icons {
+      @include side(margin-left, 24px);
+    }
+  }
+
+  @media (min-width: #{$breakpoint-mobile + 1}) and (max-width: #{$breakpoint-wide - 1}) {
+    // The stacked header (_header.scss): the boxes centred under the logo.
+    .header-info {
+      justify-content: center;
+      @include side(margin-left, 0);
+      padding-top: 20px;
+    }
+
+    .header-info + .social-icons {
+      @include side(margin-left, 0);
+    }
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    .header-info {
+      order: 5;
+      width: 100%;
+      padding-bottom: 22px;
+    }
+  }
+}
+
+// The sticky menu, desktop only: sticky-nav.js sets the header's top to
+// minus everything above the menu, so only the menu stays in view, and
+// adds is-sticky, and is-stuck while it's held at that top. Without
+// scripts the header just scrolls away.
+@if hugo.$feature-sticky-nav == 'true' {
+  @media (min-width: #{$breakpoint-mobile + 1}) {
+    .site-header.is-sticky {
+      position: sticky;
+    }
+
+    // The menu bar is narrower than the box: while it's stuck, fill the
+    // sides, so the page scrolling under it doesn't show through. At rest
+    // they stay clear: the hero tucks up under the bar.
+    .site-header.is-stuck .navbar {
+      background: $color-background;
+    }
+  }
+}
+
+// The menu bar's own color, desktop only (on phones the menu opens on the
+// page's background).
+$nav-light: pick('light', 'nav');
+$nav-dark: pick('dark', 'nav');
+
+@mixin nav-band($background, $text, $table) {
+  $ink: band-text($background, $text, 'nav', $table);
+  --color-focus: #{$ink};
+  background: $background;
+
+  .navbar__link,
+  .navbar__link:hover,
+  .navbar__item--dropdown:hover > .navbar__link,
+  .navbar__item--dropdown:focus-within > .navbar__link,
+  .navbar__caret {
+    color: $ink;
+  }
+}
+
+@if $nav-light != auto or $nav-dark != auto {
+  @media (min-width: #{$breakpoint-mobile + 1}) {
+    .navbar__inner {
+      @if $nav-light != auto {
+        @include nav-band($nav-light, pick('light', 'nav-text'), 'colors');
+      }
+      @if $nav-dark != auto and
+        ($nav-dark != $nav-light or pick('dark', 'nav-text') != pick('light', 'nav-text'))
+      {
+        @include dark {
+          @include nav-band($nav-dark, pick('dark', 'nav-text'), 'colors_dark');
+        }
+      }
+    }
   }
 }

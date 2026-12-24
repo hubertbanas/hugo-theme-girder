@@ -1,0 +1,24 @@
+// The shortcodes' own styles (layouts/_shortcodes/), each in the stylesheet
+// only when a page uses it (main-css.html's feature-* flags).
+@use 'hugo:vars' as hugo;
+@use 'variables' as *;
+
+// The button shortcode: running text underlines its links, but not a
+// button.
+@if hugo.$feature-shortcode-button == 'true' {
+  .page-content .btn {
+    @include sides(margin, 5px, 5px, 5px, 0);
+    text-decoration: none;
+  }
+}
+
+// The icon shortcode: an icon the size of the text around it.
+@if hugo.$feature-shortcode-icon == 'true' {
+  .icon-inline svg {
+    display: inline-block;
+    width: 1.1em;
+    height: 1.1em;
+    vertical-align: -0.15em;
+    fill: currentColor;
+  }
+}

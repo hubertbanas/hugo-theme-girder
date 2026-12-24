@@ -26,7 +26,7 @@
 
      The bands' colors (topbar, nav, footer, each with a *-text): "auto"
      unless the site sets them; the dark palette's follow the light ones
-     unless set. _options.scss draws them.
+     unless set. _bands.scss works out their text colors.
 
      Optional parts: feature-<name>, "true" when the site uses that part
      (features.html), so the stylesheet only carries the rules for the
@@ -88,7 +88,7 @@
   {{ $vars = merge $vars (dict (printf "feature-%s" $key) (cond $on "true" "false")) }}
 {{ end }}
 {{/* [params] background: a picture under assets/ behind the page's box,
-     as background-image (_layout.scss), at most 1920px wide. */}}
+     as background-image (_page-box.scss), at most 1920px wide. */}}
 {{ $background := site.Params.background | default "pattern" }}
 {{ if not (in (slice "pattern" "none") $background) }}
   {{ $img := resources.Get $background }}

@@ -80,7 +80,7 @@
   }
 }
 
-@media (min-width: 768px) {
+@media (min-width: $breakpoint-tablet) {
   .home-grid {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -120,7 +120,7 @@
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: #{$breakpoint-tablet - 1}) {
   .home-grid--logos {
     display: flow-root;
   }

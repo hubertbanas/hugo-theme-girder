@@ -1,0 +1,24 @@
+// [params] width = "wide" and background = "none" or a picture, each in
+// the stylesheet only when the site sets it (main-css.html's feature-*
+// flags).
+@use 'hugo:vars' as hugo;
+@use 'variables' as *;
+
+// The page's box as wide as the window, without its shadow.
+@if hugo.$feature-wide == 'true' {
+  .boxed-container {
+    width: auto;
+    box-shadow: none;
+  }
+}
+
+// Behind the page's box: the plain backdrop color, or a picture.
+@if hugo.$feature-background-none == 'true' {
+  body {
+    background-image: none;
+  }
+} @else if hugo.$feature-background-image == 'true' {
+  body {
+    background: $color-backdrop url(hugo.$background-image) center / cover no-repeat fixed;
+  }
+}

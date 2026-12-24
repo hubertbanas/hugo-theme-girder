@@ -2,23 +2,25 @@
        their rules (main-css.html hands each to Sass as feature-<name>).
        Called through partialCached; returns a dict of booleans:
          topbar, header-info, sticky-nav, footer-columns, footer-credit
-                         the header's and footer's options (_options.scss)
+                         the header's and footer's options (_header.scss,
+                         _footer.scss)
          blocks          any page's front matter has blocks
          block-<type>    a block of that type, in front matter or through
                          the block shortcode (_blocks.scss)
          shortcode-<name>  a page uses that shortcode (button, icon,
-                         download)
+                         download; _shortcodes.scss)
          slide-extras    a home page slide (in any language) has text or
-                         buttons
+                         buttons (_carousel.scss)
          title-band-small, title-band-none, title-image, subtitle
-                         a page's title band options (page-title.html)
+                         a page's title band options (page-title.html,
+                         _title-band.scss)
          sidebar, sidebar-download
-                         a page has a sidebar (with-sidebar.html), and one
-                         with a download block
+                         a page has a sidebar (with-sidebar.html,
+                         _sidebar.scss), and one with a download block
          wide, background-none, background-image
-                         [params] width and background
+                         [params] width and background (_page-box.scss)
          blank, countdown  a page with layout: blank, and one with a
-                         countdown (blank.html)
+                         countdown (blank.html, _blank.scss)
          projects, project  a page with layout: projects or layout:
                          project (_projects.scss)
          blog            a page with layout: blog or post, a term's page,

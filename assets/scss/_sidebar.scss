@@ -1,0 +1,92 @@
+// The sidebar beside a page's body (with-sidebar.html, sidebar-block.html),
+// in the stylesheet only when a page has one (main-css.html's
+// feature-sidebar flag).
+@use 'hugo:vars' as hugo;
+@use 'variables' as *;
+
+// The page's body beside a sidebar: side by side on desktop (the sidebar
+// 270px wide), the sidebar below the body on smaller screens.
+@if hugo.$feature-sidebar == 'true' {
+  .with-sidebar {
+    display: grid;
+    gap: 60px 30px;
+
+    @media (min-width: #{$breakpoint-mobile + 1}) {
+      grid-template-columns: minmax(0, 1fr) 270px;
+      grid-template-areas: 'main side';
+
+      &--left {
+        grid-template-columns: 270px minmax(0, 1fr);
+        grid-template-areas: 'side main';
+      }
+
+      // Named areas only here: below this width there are none, and the
+      // two would share one cell.
+      .with-sidebar__main {
+        grid-area: main;
+      }
+
+      .sidebar {
+        grid-area: side;
+      }
+    }
+
+    &__main {
+      min-width: 0;
+
+      > :first-child,
+      > .prose-with-photo:first-child {
+        margin-top: 0;
+      }
+    }
+  }
+
+  .page-content > .container > .with-sidebar:first-child {
+    margin-top: 60px;
+  }
+
+  .sidebar {
+    min-width: 0;
+  }
+
+  .sidebar-block + .sidebar-block {
+    margin-top: 40px;
+  }
+
+  .page-content .sidebar-block__heading {
+    margin-top: 0;
+    font-size: 16px;
+  }
+
+  // A list of links, one to a row, the current page marked by a bar in the
+  // primary color and bold text (not color alone).
+  .page-content .sidebar-nav {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li + li {
+      border-top: 1px solid $color-border;
+    }
+
+    a {
+      display: block;
+      @include sides(padding, 8px, 0, 8px, 12px);
+      @include side(border-left, 3px solid transparent);
+      color: $color-text;
+      font-size: 14px;
+      line-height: 20px;
+      text-decoration: none;
+
+      &:hover {
+        color: $color-link;
+        text-decoration: underline;
+      }
+
+      &[aria-current='page'] {
+        @include side(border-left-color, $color-primary);
+        font-weight: 700;
+      }
+    }
+  }
+}
