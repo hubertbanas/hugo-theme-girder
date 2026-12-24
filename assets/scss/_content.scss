@@ -29,13 +29,13 @@
   margin-top: 60px;
 }
 
-@media (max-width: 767px) {
+@media (max-width: #{$breakpoint-tablet - 1}) {
   .prose-with-photo {
     row-gap: 60px;
   }
 }
 
-@media (min-width: 768px) {
+@media (min-width: $breakpoint-tablet) {
   .prose-with-photo {
     grid-template-columns: 1fr 1fr;
   }
@@ -113,7 +113,7 @@
   }
 }
 
-@media (max-width: 479px) {
+@media (max-width: #{$breakpoint-phone - 1}) {
   .breadcrumb {
     ol {
       font-size: 10px;
@@ -252,7 +252,7 @@
   }
 }
 
-@media (min-width: 768px) {
+@media (min-width: $breakpoint-tablet) {
   .figure-row {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -271,7 +271,7 @@
   }
 }
 
-@media (min-width: 768px) {
+@media (min-width: $breakpoint-tablet) {
   .page-logo--in-column {
     max-width: calc((100% - 60px) / 3);
     @include side(margin-left, auto);

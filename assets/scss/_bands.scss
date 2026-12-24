@@ -1,0 +1,154 @@
+// Colored bands and photos behind text, for the parts drawn on them (the
+// top bar, the menu bar, the footer's columns, a call to action, a
+// slide's caption, a title band or blank page on a photo). Functions and
+// mixins only: this file adds no rules of its own.
+//
+// The bands' colors come from [params.colors] / [params.colors_dark]
+// topbar, nav and footer, each with a *_text. A band's color defaults to
+// the palette's dark color; its text to white or near-black, whichever
+// contrasts more. A site's own text color under 4.5:1 fails the build.
+@use 'sass:map';
+@use 'sass:meta';
+@use 'hugo:vars' as hugo;
+@use 'contrast' as *;
+@use 'variables' as *;
+
+// A palette's value from main-css.html: pick('light', 'topbar-text').
+@function pick($scheme, $key) {
+  @return map.get(meta.module-variables('hugo'), '#{$scheme}-#{$key}');
+}
+
+// The text color on a band's $background: the site's own $text, which must
+// reach 4.5:1 there, or (auto) white or near-black.
+@function band-text($background, $text, $name, $table) {
+  @if $text == auto {
+    @if contrast($color-ink-dark, $background) > contrast($color-white, $background) {
+      @return $color-ink-dark;
+    }
+    @return $color-white;
+  }
+  @if contrast($text, $background) < 4.5 {
+    @error 'girder: [params.#{$table}] #{$name}_text #{$text} has #{ratio($text, $background)}:1 contrast with #{$name} #{$background}; text needs at least 4.5:1';
+  }
+  @return $text;
+}
+
+// A band's colors as custom properties on it, for both schemes:
+// --band-background, --band-text, and the focus outline in the text color
+// (the page's own outline would vanish on a dark band).
+@mixin band($name) {
+  $background: pick('light', $name);
+  @if $background == auto {
+    $background: hugo.$light-dark;
+  }
+  $text: band-text($background, pick('light', '#{$name}-text'), $name, 'colors');
+  --band-background: #{$background};
+  --band-text: #{$text};
+  --color-focus: #{$text};
+
+  @include dark {
+    $dark-background: pick('dark', $name);
+    @if $dark-background == auto {
+      $dark-background: hugo.$dark-dark;
+    }
+    $dark-text: band-text($dark-background, pick('dark', '#{$name}-text'), $name, 'colors_dark');
+    --band-background: #{$dark-background};
+    --band-text: #{$dark-text};
+    --color-focus: #{$dark-text};
+  }
+}
+
+// Links in a band: the band's text color. Links in running text are
+// underlined (WCAG 1.4.1); links in a list are underlined on hover, and at
+// least 24px tall (WCAG 2.5.8).
+@mixin band-links {
+  a {
+    color: inherit;
+    text-decoration: underline;
+
+    &:hover {
+      color: inherit;
+    }
+  }
+}
+
+@mixin link-list {
+  a {
+    display: inline-block;
+    padding: 2px 0;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// Buttons on a colored band (a call to action, a slide's caption): a light
+// button, and an outlined one in the band's text color.
+@mixin band-buttons {
+  .btn-band-primary {
+    background: $color-white;
+    border-color: $color-white;
+    color: $color-ink-dark;
+
+    &:hover,
+    &:focus,
+    &:active {
+      background: transparent;
+      color: $color-white;
+      text-decoration: none;
+    }
+  }
+
+  .btn-band-default {
+    background: transparent;
+    border-color: $color-white;
+    color: $color-white;
+
+    &:hover,
+    &:focus,
+    &:active {
+      background: $color-white;
+      color: $color-ink-dark;
+      text-decoration: none;
+    }
+  }
+}
+
+// A row of buttons: wraps on narrow screens, 10px apart.
+@mixin button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+// Text on a darkened photo.
+$on-photo: #ffffff;
+$on-photo-muted: $color-on-dark-muted;
+$photo-shade: rgb(0 0 0 / 55%);
+
+// A photo filling its box behind the text, darkened so white text reads on
+// it: the box gets position: relative, the photo and the shade sit under
+// everything else.
+@mixin photo-behind($image-class) {
+  position: relative;
+  overflow: hidden;
+  background-color: $color-dark;
+
+  .#{$image-class} {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: $photo-shade;
+  }
+}

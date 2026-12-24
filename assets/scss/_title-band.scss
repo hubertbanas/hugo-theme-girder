@@ -1,0 +1,94 @@
+// The title band's options (page-title.html), each in the stylesheet only
+// when a page uses it (main-css.html's feature-* flags): title_band small
+// or none, title_image and subtitle.
+@use 'hugo:vars' as hugo;
+@use 'bands' as *;
+@use 'variables' as *;
+
+// A smaller title band: less room above and below, a smaller title.
+@if hugo.$feature-title-band-small == 'true' {
+  .page-header--small {
+    padding: 52px 0 16px;
+
+    h1 {
+      font-size: 24px;
+      line-height: 28px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+      padding: 14px 0 15px;
+    }
+  }
+}
+
+// A line under the title.
+@if hugo.$feature-subtitle == 'true' {
+  .page-header__subtitle,
+  .page-title__subtitle {
+    margin: 8px 0 0;
+    color: $color-muted;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .page-header__subtitle {
+    text-align: center;
+  }
+}
+
+// A photo behind the title band.
+@if hugo.$feature-title-image == 'true' {
+  .page-header--image {
+    @include photo-behind('page-header__image');
+
+    .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      color: $on-photo;
+    }
+
+    .page-header__subtitle {
+      color: $on-photo-muted;
+    }
+  }
+}
+
+// No title band: the breadcrumb bar tucks up under the menu bar in its
+// place, and the title opens the content.
+@if hugo.$feature-title-band-none == 'true' {
+  @media (min-width: #{$breakpoint-mobile + 1}) {
+    .breadcrumb-bar--top {
+      position: relative;
+      z-index: 1;
+      margin-top: -37px;
+      padding-top: 37px;
+    }
+  }
+
+  .page-title {
+    padding-top: 60px;
+
+    @media (max-width: $breakpoint-mobile) {
+      padding-top: 30px;
+    }
+  }
+
+  .page-title__heading {
+    margin: 0;
+    font-size: 30px;
+    line-height: 33px;
+  }
+
+  // The content follows the title 30px below it, not 60px below the
+  // breadcrumb bar.
+  .page-title + .page-content > .container > p:first-child,
+  .page-title + .page-content > .container > ul:first-child,
+  .page-title + .page-content > .container > h2:first-child,
+  .page-title + .page-content > .container > .prose-with-photo:first-child,
+  .page-title + .page-content > .container > .with-sidebar:first-child {
+    margin-top: 30px;
+  }
+}

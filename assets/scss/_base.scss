@@ -16,19 +16,19 @@ body {
   box-shadow: 0 0 20px $color-box-shadow;
 }
 
-@media (min-width: 768px) {
+@media (min-width: $breakpoint-tablet) {
   .boxed-container {
     width: 810px;
   }
 }
 
-@media (min-width: 992px) {
+@media (min-width: #{$breakpoint-mobile + 1}) {
   .boxed-container {
     width: 1030px;
   }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: $breakpoint-wide) {
   .boxed-container {
     width: 1230px;
   }

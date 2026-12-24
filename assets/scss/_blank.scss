@@ -1,0 +1,164 @@
+// layout: blank (blank.html) and its countdown, each in the stylesheet only
+// when a page uses it (main-css.html's feature-* flags).
+@use 'hugo:vars' as hugo;
+@use 'bands' as *;
+@use 'variables' as *;
+
+// A page on its own (layout: blank): its content centred in the window,
+// on a darkened photo if it has one.
+@if hugo.$feature-blank == 'true' {
+  .blank-page {
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    padding: 60px 0;
+    text-align: center;
+
+    &__inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    &__brand {
+      margin: 0 0 40px;
+      font-family: $font-heading;
+      font-size: 24px;
+      font-weight: 700;
+
+      a {
+        display: inline-block;
+        color: $color-text;
+        text-decoration: none;
+      }
+    }
+
+    &__logo {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    // logo and logo_dark, each in its scheme.
+    &__logo--dark {
+      display: none;
+
+      @include dark {
+        display: block;
+      }
+    }
+
+    &__logo--light {
+      @include dark {
+        display: none;
+      }
+    }
+
+    &__title {
+      margin: 0;
+      font-size: 36px;
+      line-height: 1.2;
+    }
+
+    &__subtitle {
+      margin: 12px 0 0;
+      color: $color-muted;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    &__content {
+      max-width: 640px;
+      margin: 30px auto 0;
+      color: $color-muted;
+
+      a {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .blank-page--image {
+    @include photo-behind('blank-page__image');
+
+    --color-focus: #{$on-photo};
+    color: $on-photo;
+
+    .blank-page__title,
+    .blank-page__brand a {
+      color: $on-photo;
+    }
+
+    .blank-page__subtitle,
+    .blank-page__content {
+      color: $on-photo-muted;
+    }
+
+    .blank-page__content a {
+      color: $on-photo;
+    }
+  }
+}
+
+// The countdown on a blank page: the date, and boxes for the days, hours,
+// minutes and seconds left (assets/js/countdown.js).
+@if hugo.$feature-countdown == 'true' {
+  .countdown {
+    margin-top: 30px;
+
+    &__date {
+      margin: 0;
+      font-weight: 700;
+    }
+
+    &__units {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
+
+      &[hidden] {
+        display: none;
+      }
+    }
+
+    &__unit {
+      min-width: 80px;
+      padding: 12px 8px;
+      border: 1px solid $color-border;
+      border-radius: 2px;
+      background: $color-surface;
+    }
+
+    &__value {
+      display: block;
+      color: $color-text;
+      font-family: $font-heading;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    &__label {
+      display: block;
+      color: $color-muted;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .blank-page--image & {
+      &__unit {
+        border-color: rgb(255 255 255 / 25%);
+        background: rgb(0 0 0 / 35%);
+      }
+
+      &__value,
+      &__label {
+        color: $on-photo;
+      }
+    }
+  }
+}

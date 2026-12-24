@@ -1,3 +1,5 @@
+@use 'hugo:vars' as hugo;
+@use 'bands' as *;
 @use 'variables' as *;
 
 // Footer bar: copyright and links centred one above the other on phones and
@@ -34,7 +36,7 @@
 
       &:hover,
       &:focus {
-        color: #e0e0e0;
+        color: $color-on-dark-hover;
       }
     }
   }
@@ -46,5 +48,102 @@
     justify-content: space-between;
     @include text-align(left);
     padding: 19px 0;
+  }
+}
+
+// Optional parts of the footer, each in the stylesheet only when the site
+// uses it (main-css.html's feature-* flags): [params.footer] columns and
+// credit.
+
+// The footer's columns: a heading and a text, a menu, the contact details
+// or the social links each, above the copyright bar.
+@if hugo.$feature-footer-columns == 'true' {
+  .footer-columns {
+    background: var(--band-background);
+    color: var(--band-text);
+    font-size: 15px;
+    line-height: 1.6;
+    @include text-align(left);
+    @include band('footer');
+    @include band-links;
+
+    &__inner {
+      display: grid;
+      gap: 30px;
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+
+    &__heading {
+      margin: 0 0 12px;
+      color: inherit;
+      font-size: 16px;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    p {
+      margin: 0 0 10px;
+    }
+
+    &__links {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      @include link-list;
+
+      li + li {
+        margin-top: 2px;
+      }
+    }
+
+    // A social link: its icon, then its name (more specific than the
+    // list's links, which are inline-block).
+    &__links &__icon-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+
+      svg {
+        display: block;
+        width: 18px;
+        height: 18px;
+        fill: currentColor;
+      }
+    }
+  }
+
+  @media (min-width: $breakpoint-tablet) {
+    .footer-columns__inner {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-columns--1 .footer-columns__inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (min-width: #{$breakpoint-mobile + 1}) {
+    @for $n from 3 through 4 {
+      .footer-columns--#{$n} .footer-columns__inner {
+        grid-template-columns: repeat($n, minmax(0, 1fr));
+      }
+    }
+  }
+}
+
+// A second line of text in the copyright bar.
+@if hugo.$feature-footer-credit == 'true' {
+  .site-footer__credit {
+    margin: 0;
+
+    a {
+      color: $color-white;
+      text-decoration: underline;
+
+      &:hover {
+        color: $color-on-dark-hover;
+      }
+    }
   }
 }

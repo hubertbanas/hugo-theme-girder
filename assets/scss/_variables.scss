@@ -31,8 +31,12 @@ $color-btn-border-hover: var(--color-btn-border-hover);
 $color-focus: var(--color-focus);
 
 // Text on the primary color, and on the carousel's dark caption box, is
-// white in both schemes.
+// white in both schemes; near-black for text on a light band or button.
 $color-white: #ffffff;
+$color-ink-dark: #1a1a1a;
+// On a dark photo or band: secondary text, and a link under the pointer.
+$color-on-dark-muted: #e8e8e8;
+$color-on-dark-hover: #e0e0e0;
 
 // The primary color lightened, for small text on the dark caption box (at
 // least 4.5:1 there, even over a white photo).
@@ -117,8 +121,16 @@ $-site: meta.module-variables('hugo');
 $font-body: map.get($-site, 'font-body') or ('Source Sans Pro', Helvetica, Arial, sans-serif);
 $font-heading: map.get($-site, 'font-heading') or ('Montserrat', Helvetica, Arial, sans-serif);
 
-// Below this width the header turns into the phone layout (MENU button).
+// Screen widths. Below $breakpoint-tablet, phones: most rows stack into
+// one column. From it, the container is 750px wide; from
+// $breakpoint-mobile + 1, 970px and the desktop header; from
+// $breakpoint-wide, 1170px. Below $breakpoint-phone, the smallest phones.
+// Below $breakpoint-mobile + 1 the header turns into the phone layout
+// (MENU button).
+$breakpoint-phone: 480px;
+$breakpoint-tablet: 768px;
 $breakpoint-mobile: 991px;
+$breakpoint-wide: 1200px;
 
 // The hero photo's height over its width ([params] hero_height/hero_width).
 $hero-ratio: hugo.$hero-ratio;

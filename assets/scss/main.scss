@@ -12,9 +12,12 @@
 @use 'gallery';
 @use 'charts';
 @use 'footer';
-@use 'options';
 @use 'blocks';
-@use 'layout';
+@use 'shortcodes';
+@use 'title-band';
+@use 'sidebar';
+@use 'page-box';
+@use 'blank';
 @use 'projects';
 @use 'blog';
 @use 'search';

@@ -1,6 +1,6 @@
 // Contrast between two colors, as WCAG 2 defines it (1 to 21), and the
 // helpers that pick or check a text color by it. Used by the charts and by
-// the optional bands' colors (_options.scss).
+// the optional bands' colors (_bands.scss).
 @use 'sass:color';
 @use 'sass:math';
 

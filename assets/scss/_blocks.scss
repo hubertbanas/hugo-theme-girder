@@ -1,51 +1,11 @@
-// Content blocks (front matter blocks, layouts/_partials/block/) and the
-// shortcodes. Each part is in the stylesheet only when a page uses it
-// (main-css.html's feature-* flags), so a site that uses none gets the
-// same stylesheet as before they existed. The home page's tagline, cards,
-// banner and logos keep their styles in _home.scss.
+// Content blocks (front matter blocks, layouts/_partials/block/). Each
+// part is in the stylesheet only when a page uses it (main-css.html's
+// feature-* flags), so a site that uses none gets the same stylesheet as
+// before they existed. The home page's tagline, cards, banner and logos
+// keep their styles in _home.scss.
 @use 'hugo:vars' as hugo;
+@use 'bands' as *;
 @use 'variables' as *;
-
-$ink-dark: #1a1a1a;
-
-// Buttons on a colored band (a call to action, a slide's caption): a light
-// button, and an outlined one in the band's text color.
-@mixin band-buttons {
-  .btn-band-primary {
-    background: $color-white;
-    border-color: $color-white;
-    color: $ink-dark;
-
-    &:hover,
-    &:focus,
-    &:active {
-      background: transparent;
-      color: $color-white;
-      text-decoration: none;
-    }
-  }
-
-  .btn-band-default {
-    background: transparent;
-    border-color: $color-white;
-    color: $color-white;
-
-    &:hover,
-    &:focus,
-    &:active {
-      background: $color-white;
-      color: $ink-dark;
-      text-decoration: none;
-    }
-  }
-}
-
-// A row of buttons: wraps on narrow screens, 10px apart.
-@mixin button-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
 
 // Pictures and box-like blocks share this frame.
 @mixin boxed-item {
@@ -145,7 +105,7 @@ $ink-dark: #1a1a1a;
     padding: 0;
     list-style: none;
 
-    @media (min-width: 768px) {
+    @media (min-width: $breakpoint-tablet) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -226,7 +186,7 @@ $ink-dark: #1a1a1a;
     padding: 0;
     list-style: none;
 
-    @media (min-width: 768px) {
+    @media (min-width: $breakpoint-tablet) {
       &--2,
       &--3 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -435,7 +395,7 @@ $ink-dark: #1a1a1a;
     padding: 0;
     list-style: none;
 
-    @media (min-width: 768px) {
+    @media (min-width: $breakpoint-tablet) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -485,52 +445,5 @@ $ink-dark: #1a1a1a;
       font-size: 14px;
       line-height: 21px;
     }
-  }
-}
-
-// The button shortcode: running text underlines its links, but not a
-// button.
-@if hugo.$feature-shortcode-button == 'true' {
-  .page-content .btn {
-    @include sides(margin, 5px, 5px, 5px, 0);
-    text-decoration: none;
-  }
-}
-
-// The icon shortcode: an icon the size of the text around it.
-@if hugo.$feature-shortcode-icon == 'true' {
-  .icon-inline svg {
-    display: inline-block;
-    width: 1.1em;
-    height: 1.1em;
-    vertical-align: -0.15em;
-    fill: currentColor;
-  }
-}
-
-// A slide's text and buttons, under its heading.
-@if hugo.$feature-slide-extras == 'true' {
-  .carousel__text {
-    margin: 0 0 15px;
-    color: #e8e8e8;
-    font-size: 15px;
-    line-height: 1.5;
-    text-align: center;
-
-    p {
-      margin: 0 0 8px;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: underline;
-    }
-  }
-
-  .carousel__buttons {
-    --color-focus: #{$color-white};
-    @include button-row;
-    justify-content: center;
-    @include band-buttons;
   }
 }
