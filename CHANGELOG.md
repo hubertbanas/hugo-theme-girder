@@ -4,6 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-24
+
 - Fonts: `[params.fonts]` `heading` and `body` replace the font stacks, `system = true` uses the device's fonts, and `[[params.fonts.files]]` serves a site's own font files (with `preload`). Montserrat and Source Sans Pro are only loaded while a stack still uses them.
 - Languages: a site with more than one language gets links to the others in the top bar (`language_switcher = false` leaves them out) and `hreflang` links on translated pages.
 - Right-to-left languages (`direction = "rtl"`): `<html dir="rtl">` and a mirrored layout, including the menu, sidebar, breadcrumb, carousel and contact details. A site with only left-to-right languages gets the same stylesheet as before.
@@ -91,7 +93,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 - First version: boxed layout, hero carousel, three-level navigation, page, section, gallery and contact layouts, dark mode (automatic, with a light/dark/automatic button, and an optional dark-scheme logo and featured image), demo site published to GitHub Pages.
 
-[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.6.0...v0.7.0
