@@ -30,32 +30,12 @@
 @use 'sass:meta';
 @use 'sass:string';
 @use 'hugo:vars' as hugo;
+@use 'contrast' as *;
 @use 'variables' as *;
 
 $max-parts: 6;
 $ink-light: #ffffff;
 $ink-dark: #141414;
-
-@function linear($channel) {
-  $c: math.div($channel, 255);
-  @if $c <= 0.04045 {
-    @return math.div($c, 12.92);
-  }
-  @return math.pow(math.div($c + 0.055, 1.055), 2.4);
-}
-
-@function luminance($color) {
-  $c: color.to-space($color, rgb);
-  @return 0.2126 * linear(color.channel($c, 'red', $space: rgb)) + 0.7152 *
-    linear(color.channel($c, 'green', $space: rgb)) + 0.0722 *
-    linear(color.channel($c, 'blue', $space: rgb));
-}
-
-@function contrast($a, $b) {
-  $la: luminance($a);
-  $lb: luminance($b);
-  @return math.div(math.max($la, $lb) + 0.05, math.min($la, $lb) + 0.05);
-}
 
 // A color with whole rgb channels, written as #rrggbb.
 @function whole($color) {

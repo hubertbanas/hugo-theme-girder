@@ -1,0 +1,31 @@
+// Contrast between two colors, as WCAG 2 defines it (1 to 21), and the
+// helpers that pick or check a text color by it. Used by the charts and by
+// the optional bands' colors (_options.scss).
+@use 'sass:color';
+@use 'sass:math';
+
+@function linear($channel) {
+  $c: math.div($channel, 255);
+  @if $c <= 0.04045 {
+    @return math.div($c, 12.92);
+  }
+  @return math.pow(math.div($c + 0.055, 1.055), 2.4);
+}
+
+@function luminance($color) {
+  $c: color.to-space($color, rgb);
+  @return 0.2126 * linear(color.channel($c, 'red', $space: rgb)) + 0.7152 *
+    linear(color.channel($c, 'green', $space: rgb)) + 0.0722 *
+    linear(color.channel($c, 'blue', $space: rgb));
+}
+
+@function contrast($a, $b) {
+  $la: luminance($a);
+  $lb: luminance($b);
+  @return math.div(math.max($la, $lb) + 0.05, math.min($la, $lb) + 0.05);
+}
+
+// A ratio for messages: 4.48 for 4.4812….
+@function ratio($a, $b) {
+  @return math.div(math.round(contrast($a, $b) * 100), 100);
+}
