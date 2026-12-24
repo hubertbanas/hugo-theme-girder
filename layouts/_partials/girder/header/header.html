@@ -19,7 +19,7 @@
         {{ if or site.Params.social $toggle }}
           <div class="social-icons">
             {{ range site.Params.social }}
-              <a href="{{ .url }}" target="_blank" rel="noopener"><span class="sr-only">{{ .name }} ({{ T "new_tab" }})</span>{{ partial "girder/helpers/icon.html" (.icon | default .name) }}</a>
+              {{ partial "girder/contact/social-link.html" (dict "link" .) }}
             {{ end }}
             {{ if $toggle }}
               <button type="button" class="scheme-toggle" aria-label="{{ T "color_scheme" (dict "scheme" (T "color_scheme_auto")) }}" hidden>

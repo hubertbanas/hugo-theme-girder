@@ -4,6 +4,10 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Fixed: the contact details in the footer's columns and the sidebar show `&`, `<` and `>` in an address, a phone number or the hours as written, as the contact page did; `1 <Main> St` lost a word. HTML in them is no longer passed through.
+- Fixed: a phone number with an extension at its end (`555 0100 ext. 2`, `x2` or `#2`) links to the number and its extension (`tel:5550100;ext=2`), instead of adding the extension's digits to the number.
+- Fixed: a `mailto:` or `tel:` address in `[[params.social]]` no longer opens a new tab or says it does.
+- A missing map `pin`, and a `justify` that isn't `paragraphs` or `paragraphs-and-lists`, stop the build, as other wrong settings do, instead of being ignored.
 - Bootstrap Icons 1.13.2. Its sprite, the only file of it the theme uses, is the same as 1.13.1's (the release changed the icon font), so the icons are as before.
 - Development: `npm run check:vendored`, in CI and `./site.sh check`, downloads each vendored library's release from the npm registry and fails unless every vendored file is the release's own, byte for byte (`versions.json` now lists each file and the file in the release it comes from). `npm run check:third-party` only checked that the version was written everywhere, so an update that left a file unreplaced, such as Bootstrap Icons' sprite, which doesn't state its version, would have passed.
 

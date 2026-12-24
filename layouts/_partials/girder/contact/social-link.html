@@ -1,0 +1,12 @@
+{{- /* A social link ([[params.social]]: name, url, icon). Params: link, that
+       entry; named, true: the icon, then the name (the footer's columns),
+       else the icon alone, with the name for screen readers (the header);
+       class (optional). A link to another site opens in a new tab and says
+       so; mailto: and the like don't. */ -}}
+{{- $external := partial "girder/helpers/is-external.html" .link.url -}}
+{{- $icon := partial "girder/helpers/icon.html" (.link.icon | default .link.name) -}}
+<a{{ with .class }} class="{{ . }}"{{ end }} href="{{ partial "girder/helpers/link.html" .link.url }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}>
+{{- if .named }}{{ $icon }}<span>{{ .link.name }}</span>{{ if $external }}<span class="sr-only"> ({{ T "new_tab" }})</span>{{ end }}
+{{- else }}<span class="sr-only">{{ .link.name }}{{ if $external }} ({{ T "new_tab" }}){{ end }}</span>{{ $icon }}{{ end -}}
+</a>
+{{- /* chomp trailing newline */ -}}

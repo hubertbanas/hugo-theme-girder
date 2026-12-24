@@ -11,7 +11,7 @@
     <div class="contact-map" id="contact-map" role="region" aria-label="{{ .label | default (T "map_label") }}"
          data-lat="{{ .lat }}" data-lng="{{ .lng }}" data-zoom="{{ .zoom | default 15 }}"
          data-tiles="{{ $tiles }}" data-attribution="{{ $attribution }}" data-title="{{ .title | default site.Title }}"
-         {{- with .pin }}{{ with resources.Get . }} data-pin="{{ (. | resources.Fingerprint).RelPermalink }}" data-pin-width="{{ .Width }}" data-pin-height="{{ .Height }}"{{ end }}{{ end }}
+         {{- with .pin }}{{ with partial "girder/helpers/resource.html" (dict "page" $ "path" . "key" "pin" "where" "[params.map]") }} data-pin="{{ (. | resources.Fingerprint).RelPermalink }}" data-pin-width="{{ .Width }}" data-pin-height="{{ .Height }}"{{ end }}{{ end }}
          data-leaflet-css="{{ $leafletCss.RelPermalink }}" data-leaflet-css-integrity="{{ $leafletCss.Data.Integrity }}"
          data-leaflet-js="{{ $leafletJs.RelPermalink }}" data-leaflet-js-integrity="{{ $leafletJs.Data.Integrity }}">
       {{/* An optional picture of the map ([params.map] snapshot), shown at

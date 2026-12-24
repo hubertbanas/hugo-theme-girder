@@ -12,12 +12,10 @@
          search        heading: the search box (needs a search page)
      On phones and tablets the sidebar follows the body. A section's
      cascade can set these for all its pages. Called by girder/page/content.html
-     when either is set, with a dict of page and body (the layout's HTML
-     beside the sidebar; when empty, page-body.html); or with the page
-     alone, for page-body.html. */ -}}
-{{- $page := . -}}
-{{- $body := "" -}}
-{{- if reflect.IsMap . }}{{ $page = .page }}{{ $body = .body }}{{ end -}}
+     when either is set. Params: page, and body (the layout's HTML beside the
+     sidebar; when empty, page-body.html). */ -}}
+{{- $page := .page -}}
+{{- $body := .body -}}
 {{- $side := $page.Params.sidebar | default "right" -}}
 {{- if not (in (slice "left" "right") $side) }}{{ errorf "%s: sidebar is left or right, not %q" $page.Path $side }}{{ end -}}
 {{- $blocks := $page.Params.sidebar_blocks | default (slice (dict "type" "section_nav")) -}}

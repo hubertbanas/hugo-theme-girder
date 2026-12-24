@@ -2,12 +2,14 @@
        the home page and blank. Params: page, and body (the layout's HTML;
        default: page-body.html). From the page's front matter, whatever its
        layout:
-         justify                  paragraphs or paragraphs-and-lists
+         justify                  paragraphs or paragraphs-and-lists (false: neither,
+                                  where a cascade sets one)
          sidebar, sidebar_blocks  a sidebar beside the body (with-sidebar.html);
                                   sidebar: false for none
          blocks                   blocks after it (blocks.html) */ -}}
 {{- $page := .page -}}
 {{- $body := .body -}}
+{{- with $page.Params.justify }}{{ if not (in (slice "paragraphs" "paragraphs-and-lists") .) }}{{ errorf "%s: justify is paragraphs or paragraphs-and-lists, not %q" $page.Path (string .) }}{{ end }}{{ end -}}
 <div class="page-content{{ with $page.Params.justify }} page-content--justify-{{ . }}{{ end }}">
   <div class="container">
     {{ if partial "girder/sidebar/has-sidebar.html" $page }}{{ partial "girder/sidebar/with-sidebar.html" (dict "page" $page "body" $body) }}{{ else }}{{ with $body }}{{ . }}{{ else }}{{ partial "girder/page/page-body.html" $page }}{{ end }}{{ end }}
