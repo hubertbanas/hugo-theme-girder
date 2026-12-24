@@ -4,6 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-24
+
 - Contact page: its phone numbers are `tel:` links, so a phone can call them with a tap, as they already were in the footer and the sidebar. A fax number (`icon = "fax"`) is plain text everywhere now, the footer and sidebar too, since nobody can call it. Both places write a number the same way (`girder/phone.html`).
 - Printing: the carousel's arrows and pause button, the map's zoom buttons, the top bar's links and language links, and the project filter's buttons are left off the page. The print stylesheet hid the carousel's controls under a class name it no longer has, so they printed.
 - `justify`, `blocks` and `sidebar` (with `sidebar_blocks`) now work on a page of any layout: gallery, contact, projects, project, blog, search, and the categories and tags pages, which left out some or all of them before. **A site that sets them in a `cascade` sees them on more pages**: a sidebar in the home page's `cascade`, say, now also shows on the contact, search, gallery and project pages and on every category and tag page. To keep a page out, set `sidebar: false` (new), `blocks: []` or `justify: false` on it, or limit the cascade with Hugo's `target`. Beside a sidebar, the contact page's details fill the column instead of their centered one. Every layout draws its body through one new partial, `girder/content.html`, and keeps its own part in the layout file. A site that sets none of these, on a page or in a cascade, sees no change.
@@ -115,7 +117,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 - First version: boxed layout, hero carousel, three-level navigation, page, section, gallery and contact layouts, dark mode (automatic, with a light/dark/automatic button, and an optional dark-scheme logo and featured image), demo site published to GitHub Pages.
 
-[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.11.0...HEAD
+[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.10.1...v0.11.0
 [0.10.1]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.9.0...v0.10.0
