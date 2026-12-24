@@ -1,0 +1,533 @@
+// Content blocks (front matter blocks, layouts/_partials/block/) and the
+// shortcodes. Each part is in the stylesheet only when a page uses it
+// (main-css.html's feature-* flags), so a site that uses none gets the
+// same stylesheet as before they existed. The home page's tagline, cards,
+// banner and logos keep their styles in _home.scss.
+@use 'hugo:vars' as hugo;
+@use 'variables' as *;
+
+$ink-dark: #1a1a1a;
+
+// Buttons on a colored band (a call to action, a slide's caption): a light
+// button, and an outlined one in the band's text color.
+@mixin band-buttons {
+  .btn-band-primary {
+    background: $color-white;
+    border-color: $color-white;
+    color: $ink-dark;
+
+    &:hover,
+    &:focus,
+    &:active {
+      background: transparent;
+      color: $color-white;
+      text-decoration: none;
+    }
+  }
+
+  .btn-band-default {
+    background: transparent;
+    border-color: $color-white;
+    color: $color-white;
+
+    &:hover,
+    &:focus,
+    &:active {
+      background: $color-white;
+      color: $ink-dark;
+      text-decoration: none;
+    }
+  }
+}
+
+// A row of buttons: wraps on narrow screens, 10px apart.
+@mixin button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+// Pictures and box-like blocks share this frame.
+@mixin boxed-item {
+  padding: 25px;
+  border: 1px solid $color-border;
+  border-radius: 2px;
+  background: $color-background;
+}
+
+@if hugo.$feature-blocks == 'true' {
+  // Blocks follow one another 30px apart. On the home page they start under
+  // the hero (a tagline band sits flush against it) and end 60px above the
+  // footer; on other pages they follow the text inside page-content, which
+  // already ends 60px above the footer.
+  .blocks {
+    padding-bottom: 60px;
+
+    @media (max-width: $breakpoint-mobile) {
+      padding-bottom: 30px;
+    }
+
+    .page-content & {
+      padding-bottom: 0;
+    }
+  }
+
+  .block {
+    padding-top: 30px;
+  }
+
+  .block--tagline {
+    padding-top: 0;
+  }
+
+  // The parts' own outer margins are the blocks' gaps now.
+  .block .home-grid,
+  .block .banner-band {
+    margin-bottom: 0;
+  }
+
+  .block > .page-content {
+    padding-bottom: 0;
+
+    > .container > p:first-child,
+    > .container > ul:first-child,
+    > .container > h2:first-child {
+      margin-top: 0;
+    }
+  }
+
+  // Inside a page's content, the text styles would otherwise reach them.
+  .page-content .block .banner-band__text,
+  .page-content .block .tagline-band__text {
+    margin: 0;
+  }
+
+  .page-content .block .block__heading,
+  .block__heading {
+    margin-top: 0;
+  }
+
+  // A block placed in the text (the block shortcode) is as wide as the
+  // text, with a gap above and below.
+  .block--inline {
+    margin: 30px 0;
+    padding-top: 0;
+
+    .container {
+      width: auto;
+      padding-right: 0;
+      padding-left: 0;
+    }
+
+    .banner-band .container,
+    .tagline-band .container,
+    .cta-band .container {
+      padding-right: 20px;
+      padding-left: 20px;
+    }
+  }
+
+  // A block's heading, when the block isn't inside a page's content.
+  .block__heading {
+    margin-bottom: 20px;
+    font-size: 18px;
+    line-height: 1.3;
+  }
+}
+
+// Icon boxes: an icon beside a title and a line or two, two to four to a
+// row from tablet width up.
+@if hugo.$feature-block-features == 'true' {
+  .features {
+    display: grid;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (min-width: #{$breakpoint-mobile + 1}) {
+      &--3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      &--4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    &__item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-content: start;
+      column-gap: 15px;
+    }
+
+    &__icon {
+      grid-row: span 2;
+      color: $color-link;
+
+      svg {
+        display: block;
+        width: 36px;
+        height: 36px;
+        fill: currentColor;
+      }
+    }
+
+    // As .page-box__title (the home page cards).
+    .features__title {
+      grid-column: 2;
+      margin: 4px 0 8px;
+      padding: 0;
+      border: 0;
+      font-size: 14px;
+      line-height: 1.3;
+      text-transform: uppercase;
+
+      &::after {
+        content: none;
+      }
+
+      a {
+        color: $color-text;
+        text-decoration: none;
+
+        &:hover {
+          color: $color-link;
+          text-decoration: underline;
+        }
+      }
+    }
+
+    &__text {
+      grid-column: 2;
+      color: $color-muted;
+      font-size: 14px;
+      line-height: 21px;
+
+      p:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+// Quotes from customers: up to three to a row from tablet width up, each
+// with an optional star rating.
+@if hugo.$feature-block-testimonials == 'true' {
+  .testimonials {
+    display: grid;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (min-width: 768px) {
+      &--2,
+      &--3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: #{$breakpoint-mobile + 1}) {
+      &--3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    &__item {
+      display: flex;
+    }
+  }
+
+  .testimonial {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0;
+    @include boxed-item;
+    border-top: 3px solid $color-primary;
+
+    &__rating {
+      display: flex;
+      gap: 3px;
+      margin: 0 0 12px;
+      color: $color-link;
+    }
+
+    &__star svg {
+      display: block;
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    // An empty star: the same shape, outlined, so the rating doesn't rely
+    // on color alone.
+    &__star--empty svg {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1px;
+    }
+
+    .testimonial__quote {
+      flex: 1;
+      margin: 0 0 15px;
+      padding: 0;
+      border: 0;
+      color: $color-text;
+      font-size: 15px;
+      font-style: italic;
+      line-height: 1.6;
+
+      p:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    &__source {
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    &__name {
+      display: block;
+      color: $color-text;
+      font-family: $font-heading;
+      font-weight: 700;
+    }
+
+    &__role {
+      display: block;
+      color: $color-muted;
+    }
+  }
+}
+
+// A call to action: a heading and a line of text beside buttons, in a band
+// of the primary color (as the banner).
+@if hugo.$feature-block-cta == 'true' {
+  .cta-band {
+    --color-focus: #{$color-white};
+    padding: 30px 0;
+    background: $color-primary;
+    color: $color-white;
+    @include band-buttons;
+
+    &__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px 30px;
+    }
+
+    &__text {
+      flex: 1 1 400px;
+
+      p {
+        margin: 0;
+        color: inherit;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: underline;
+      }
+    }
+
+    .cta-band__heading {
+      margin: 0 0 6px;
+      padding: 0;
+      border: 0;
+      color: inherit;
+      font-size: 20px;
+      line-height: 1.3;
+
+      &::after {
+        content: none;
+      }
+    }
+
+    &__buttons {
+      @include button-row;
+    }
+  }
+}
+
+// A file to download: an icon for its type, the link, and its type and
+// size (the download block and shortcode).
+@if hugo.$feature-block-download == 'true' or hugo.$feature-shortcode-download == 'true' {
+  .download {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    max-width: 560px;
+    margin: 0 0 20px;
+    @include boxed-item;
+    padding: 15px 20px;
+
+    &__icon {
+      flex: none;
+      color: $color-link;
+
+      svg {
+        display: block;
+        width: 32px;
+        height: 32px;
+        fill: currentColor;
+      }
+    }
+
+    &__body {
+      min-width: 0;
+    }
+
+    .download__title {
+      margin: 0;
+      font-family: $font-heading;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+
+      a {
+        text-decoration: underline;
+      }
+    }
+
+    &__text {
+      margin-top: 4px;
+      color: $color-muted;
+      font-size: 14px;
+      line-height: 21px;
+
+      p {
+        margin: 0;
+      }
+    }
+
+    .download__meta {
+      margin: 4px 0 0;
+      color: $color-muted;
+      font-size: 13px;
+      line-height: 18px;
+    }
+  }
+}
+
+// Other pages as cards: a picture, the title and the description, three to
+// a row on desktop.
+@if hugo.$feature-block-featured-pages == 'true' {
+  .featured-pages {
+    display: grid;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (min-width: #{$breakpoint-mobile + 1}) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    &__picture {
+      display: block;
+      margin-bottom: 15px;
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 360 / 203;
+        object-fit: cover;
+      }
+    }
+
+    .featured-pages__title {
+      margin: 0 0 8px;
+      padding: 0;
+      border: 0;
+      font-size: 14px;
+      line-height: 1.3;
+      text-transform: uppercase;
+
+      &::after {
+        content: none;
+      }
+
+      a {
+        color: $color-text;
+        text-decoration: none;
+
+        &:hover {
+          color: $color-link;
+          text-decoration: underline;
+        }
+      }
+    }
+
+    p {
+      margin: 0;
+      color: $color-muted;
+      font-size: 14px;
+      line-height: 21px;
+    }
+  }
+}
+
+// The button shortcode: running text underlines its links, but not a
+// button.
+@if hugo.$feature-shortcode-button == 'true' {
+  .page-content .btn {
+    margin: 5px 5px 5px 0;
+    text-decoration: none;
+  }
+}
+
+// The icon shortcode: an icon the size of the text around it.
+@if hugo.$feature-shortcode-icon == 'true' {
+  .icon-inline svg {
+    display: inline-block;
+    width: 1.1em;
+    height: 1.1em;
+    vertical-align: -0.15em;
+    fill: currentColor;
+  }
+}
+
+// A slide's text and buttons, under its heading.
+@if hugo.$feature-slide-extras == 'true' {
+  .carousel__text {
+    margin: 0 0 15px;
+    color: #e8e8e8;
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: center;
+
+    p {
+      margin: 0 0 8px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+    }
+  }
+
+  .carousel__buttons {
+    --color-focus: #{$color-white};
+    @include button-row;
+    justify-content: center;
+    @include band-buttons;
+  }
+}

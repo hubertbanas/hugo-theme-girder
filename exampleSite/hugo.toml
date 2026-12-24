@@ -235,6 +235,11 @@ disableKinds = ["taxonomy", "term", "rss"]
     pageRef = "/charts"
     parent = "elements"
     weight = 1
+  [[menus.main]]
+    name = "Blocks"
+    pageRef = "/blocks"
+    parent = "elements"
+    weight = 2
 
   [[menus.main]]
     name = "Contact"

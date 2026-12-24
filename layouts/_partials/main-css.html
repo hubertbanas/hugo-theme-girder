@@ -25,11 +25,11 @@
      unless the site sets them; the dark palette's follow the light ones
      unless set. _options.scss draws them.
 
-     Optional parts: feature-<name>, "true" when the site uses that part, so
-     the stylesheet only carries the rules for the parts in use (and a site
-     that uses none gets the same stylesheet as before they existed). As
-     strings: Sass gets them unquoted (== 'true' matches), while a Go
-     boolean in hugo:vars breaks the build. */}}
+     Optional parts: feature-<name>, "true" when the site uses that part
+     (features.html), so the stylesheet only carries the rules for the
+     parts in use (and a site that uses none gets the same stylesheet as
+     before they existed). As strings: Sass gets them unquoted (== 'true'
+     matches), while a Go boolean in hugo:vars breaks the build. */}}
 {{ $light := dict
   "primary" "#2f6b3a"
   "primary-dark" "#265830"
@@ -80,14 +80,7 @@
     {{ $vars = merge $vars (dict (printf "chart-dark-%d" (add $i 1)) $c) }}
   {{ end }}
 {{ end }}
-{{ $footer := site.Params.footer | default dict }}
-{{ $features := dict
-  "topbar" (partialCached "topbar-used.html" . "topbar-used")
-  "header-info" (gt (len (site.Params.header_info | default slice)) 0)
-  "sticky-nav" (eq site.Params.sticky_nav true)
-  "footer-columns" (gt (len ($footer.columns | default slice)) 0)
-  "footer-credit" (ne ($footer.credit | default "") "")
-}}
+{{ $features := partialCached "features.html" . "features" }}
 {{ range $key, $on := $features }}
   {{ $vars = merge $vars (dict (printf "feature-%s" $key) (cond $on "true" "false")) }}
 {{ end }}

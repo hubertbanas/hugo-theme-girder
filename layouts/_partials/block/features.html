@@ -1,0 +1,34 @@
+{{- /* A grid of short items, each an icon, a title and a line or two:
+       heading (optional), columns (2, 3 or 4; default 3), items [{icon,
+       title, text (Markdown), link}]. Without a heading, the items' titles
+       are h2s, else h3s. Params: block, page. */ -}}
+{{- $page := .page -}}
+{{- with .block -}}
+{{- $columns := .columns | default 3 -}}
+{{- if not (in (slice 2 3 4) $columns) }}{{ errorf "%s: features block: columns is 2, 3 or 4, not %v" $page.Path $columns }}{{ end -}}
+{{- $level := cond (ne (.heading | default "") "") 3 2 -}}
+<div class="container">
+  {{- with .heading }}
+  <h2 class="block__heading">{{ . }}</h2>
+  {{- end }}
+  <ul class="features features--{{ $columns }}">
+    {{- range .items }}
+    <li class="features__item">
+      {{- with .icon }}
+      <span class="features__icon">{{ partial "icon.html" . }}</span>
+      {{- end }}
+      {{- $title := .title }}
+      {{- with .link }}{{ $title = partial "anchor.html" (dict "dest" . "content" $title) }}{{ end }}
+      {{- if eq $level 2 }}
+      <h2 class="features__title">{{ $title }}</h2>
+      {{- else }}
+      <h3 class="features__title">{{ $title }}</h3>
+      {{- end }}
+      {{- with .text }}
+      <div class="features__text">{{ $page.RenderString (dict "display" "block") . }}</div>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ul>
+</div>
+{{- end -}}

@@ -1,0 +1,17 @@
+{{- /* A page's blocks (its front matter's blocks), in order, each through
+       block.html. Params: page, blocks. On the home page the page's own
+       content follows them unless a block of type content places it. A
+       block with an id that the block shortcode already placed in the
+       text is left out here. */ -}}
+{{- $page := .page -}}
+{{- $_ := $page.Content -}}
+{{- $blocks := .blocks -}}
+{{- if and $page.IsHome (not (where $blocks "type" "content")) }}{{ $blocks = $blocks | append (dict "type" "content") }}{{ end -}}
+<div class="blocks">
+  {{- range $blocks }}
+    {{- if not (and .id ($page.Store.Get (printf "girder-block-%v" .id))) }}
+  {{ partial "block.html" (dict "block" . "page" $page "inline" false) }}
+    {{- end }}
+  {{- end }}
+</div>
+{{- /* chomp trailing newline */ -}}

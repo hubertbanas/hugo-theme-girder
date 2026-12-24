@@ -1,0 +1,14 @@
+{{- /* A heading and Markdown text: heading, text. Params: block, page,
+       inline. */ -}}
+{{- /* On the home page it brings the text styles of a page's content
+       (page-content) with it; elsewhere blocks are already inside one. */ -}}
+{{- $page := .page -}}
+{{- $own := and $page.IsHome (not .inline) -}}
+{{- with .block -}}
+{{ if $own }}<div class="page-content">{{ end }}<div class="container block-text">
+  {{- with .heading }}
+  <h2 class="block__heading">{{ . }}</h2>
+  {{- end }}
+  {{ with .text }}{{ $page.RenderString (dict "display" "block") . }}{{ end }}
+</div>{{ if $own }}</div>{{ end }}
+{{- end -}}

@@ -1,0 +1,8 @@
+{{- /* A file to download, such as a brochure: file (in the page's bundle,
+       under assets/, or a path or URL), title, text (Markdown). See
+       download-box.html. Params: block, page. */ -}}
+{{- with .block -}}
+<div class="container">
+  {{ partial "download-box.html" (dict "page" $.page "file" .file "title" .title "text" .text) }}
+</div>
+{{- end -}}

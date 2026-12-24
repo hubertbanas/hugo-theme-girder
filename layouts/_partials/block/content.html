@@ -1,0 +1,8 @@
+{{- /* The page's own content (home page only: elsewhere it's already in
+       the page). Without a content block, it follows the blocks. Params:
+       block, page. */ -}}
+{{- with .page.Content -}}
+<div class="page-content">
+      <div class="container">{{ . }}</div>
+    </div>
+{{- end -}}

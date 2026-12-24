@@ -1,0 +1,9 @@
+{{- /* A line of text in a full-width band of the primary color: text.
+       Params: block, page. */ -}}
+{{- with .block -}}
+<div class="banner-band">
+      <div class="container">
+        <p class="banner-band__text">{{ .text }}</p>
+      </div>
+    </div>
+{{- end -}}

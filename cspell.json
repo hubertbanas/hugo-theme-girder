@@ -3,6 +3,7 @@
   "language": "en",
   "words": [
     "Agafonkin",
+    "autoplay",
     "Banas",
     "baseof",
     "Bfcache",
@@ -74,5 +75,11 @@
     "exampleSite/content/**",
     "layouts/_partials/icon.html",
     "exampleSite/assets/images/**/*.svg"
+  ],
+  "overrides": [
+    {
+      "filename": "layouts/**/*.html",
+      "languageId": "html"
+    }
   ]
 }

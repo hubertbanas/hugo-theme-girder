@@ -14,6 +14,9 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 - `sticky_nav = true`: the menu bar stays at the top of the window as the page scrolls, at desktop widths. A small script sets it up; without scripts the header scrolls away as before.
 - `[params.footer]`: 1 to 4 `columns` above the copyright bar, each with a heading and any of a Markdown text, a menu's links, the contact details and the social links; and `credit`, a second line of text in the copyright bar.
 - `[params.colors]` / `[params.colors_dark]`: `topbar`, `nav` and `footer` colors, each with a `*_text`. The text defaults to white or near-black, whichever reads better; a text color under 4.5:1 on its band stops the build.
+- `blocks` on any page: a list of parts drawn in order after the text, each a `type`: `text`, `features` (icon boxes), `testimonials` (quotes with an optional star rating), `cta` (a call to action with buttons), `download` (a file with its type and size), `featured_pages` (other pages as cards), and the home page's `tagline`, `cards`, `banner` and `logos`. On the home page, `blocks` replaces the fixed order of those keys, and a `content` block places the page's own content. A block with an `id` goes in the text with `{{< block "id" >}}`. The build fails on a block it can't draw.
+- Shortcodes: `button`, `icon` (sized to the text) and `download`.
+- Slides: each can have `text` and `buttons` under its heading; `slides_autoplay: false` starts the carousel paused.
 - The stylesheet carries the rules for these parts only when the site uses them.
 
 ## [0.5.0] - 2026-12-23
