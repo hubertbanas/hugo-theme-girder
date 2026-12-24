@@ -4,6 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-24
+
 - Menu: the bar of the primary color over a menu item with a submenu now stays, and the item's text stays dark, while the pointer or the keyboard focus is in its submenu. They went away as soon as the pointer left the item's own link.
 - Search: Arabic and Hebrew words match with or without their vowel marks (and Arabic's stretching line), and the results now mark the words found where the text has accents or marks the search left out (`cafe` marks `café`).
 - Demo: an Arabic search page.
@@ -98,7 +100,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 - First version: boxed layout, hero carousel, three-level navigation, page, section, gallery and contact layouts, dark mode (automatic, with a light/dark/automatic button, and an optional dark-scheme logo and featured image), demo site published to GitHub Pages.
 
-[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.10.1...HEAD
+[0.10.1]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.7.0...v0.8.0
