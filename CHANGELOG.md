@@ -4,7 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
-- `justify`, `blocks` and `sidebar` (with `sidebar_blocks`) now work on a page of any layout: gallery, contact, projects, project, blog, search, and the categories and tags pages, which left out some or all of them before. Beside a sidebar, the contact page's details fill the column instead of their centered one. Every layout draws its body through one new partial, `girder/content.html`, and keeps its own part in the layout file. Pages that don't set these come out the same.
+- `justify`, `blocks` and `sidebar` (with `sidebar_blocks`) now work on a page of any layout: gallery, contact, projects, project, blog, search, and the categories and tags pages, which left out some or all of them before. **A site that sets them in a `cascade` sees them on more pages**: a sidebar in the home page's `cascade`, say, now also shows on the contact, search, gallery and project pages and on every category and tag page. To keep a page out, set `sidebar: false` (new), `blocks: []` or `justify: false` on it, or limit the cascade with Hugo's `target`. Beside a sidebar, the contact page's details fill the column instead of their centered one. Every layout draws its body through one new partial, `girder/content.html`, and keeps its own part in the layout file. A site that sets none of these, on a page or in a cascade, sees no change.
+- `sidebar: false` turns off the sidebar a section's `cascade` gives a page; it stopped the build before.
 
 ## [0.11.0] - 2026-12-24
 

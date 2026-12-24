@@ -3,13 +3,14 @@
        default: page-body.html). From the page's front matter, whatever its
        layout:
          justify                  paragraphs or paragraphs-and-lists
-         sidebar, sidebar_blocks  a sidebar beside the body (with-sidebar.html)
+         sidebar, sidebar_blocks  a sidebar beside the body (with-sidebar.html);
+                                  sidebar: false for none
          blocks                   blocks after it (blocks.html) */ -}}
 {{- $page := .page -}}
 {{- $body := .body -}}
 <div class="page-content{{ with $page.Params.justify }} page-content--justify-{{ . }}{{ end }}">
   <div class="container">
-    {{ if or $page.Params.sidebar $page.Params.sidebar_blocks }}{{ partial "with-sidebar.html" (dict "page" $page "body" $body) }}{{ else }}{{ with $body }}{{ . }}{{ else }}{{ partial "page-body.html" $page }}{{ end }}{{ end }}
+    {{ if partial "girder/has-sidebar.html" $page }}{{ partial "with-sidebar.html" (dict "page" $page "body" $body) }}{{ else }}{{ with $body }}{{ . }}{{ else }}{{ partial "page-body.html" $page }}{{ end }}{{ end }}
   </div>{{ with $page.Params.blocks }}{{ partial "blocks.html" (dict "page" $page "blocks" .) }}{{ end }}
 </div>
 {{- /* chomp trailing newline */ -}}
