@@ -1,0 +1,12 @@
+{{- /* A phone number from [params.contact] phones ({label, number, icon}),
+       for contact.html and contact-details.html: a tel: link, except a fax
+       (icon "fax"), which nobody can call; on a right-to-left page it stays
+       left to right. Returns HTML. */ -}}
+{{- $dir := cond (partial "language.html" site.Language).rtl ` dir="ltr"` "" -}}
+{{- $html := "" -}}
+{{- if eq .icon "fax" -}}
+  {{- $html = cond (ne $dir "") (printf `<span%s>%s</span>` $dir .number) (.number | htmlEscape) -}}
+{{- else -}}
+  {{- $html = printf `<a href="tel:%s"%s>%s</a>` (replaceRE `[^0-9+]` `` .number) $dir .number -}}
+{{- end -}}
+{{- return safeHTML $html -}}
