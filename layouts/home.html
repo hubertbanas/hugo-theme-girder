@@ -44,7 +44,6 @@
 
 {{ define "scripts" }}
 {{ if gt (len (.Params.slides | default slice)) 1 }}
-  {{ $carousel := partial "script.html" "carousel" }}
-<script src="{{ $carousel.RelPermalink }}" integrity="{{ $carousel.Data.Integrity }}"></script>
+  {{ partial "script-tag.html" "carousel" }}
 {{ end }}
 {{ end }}

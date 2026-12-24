@@ -19,8 +19,7 @@
 {{- end -}}
 {{- $picture := "" -}}
 {{- with $image -}}
-  {{- $file := or ($.Resources.Get .) (resources.Get .) -}}
-  {{- if not $file }}{{ errorf "share: no image %q under assets/ (or in the page's bundle)" . }}{{ end -}}
+  {{- $file := partial "resource.html" (dict "page" $ "path" . "key" "share image") -}}
   {{- if in (slice "jpeg" "png" "webp") $file.MediaType.SubType -}}
     {{- $picture = $file.Fill "1200x630 jpg q85" -}}
   {{- end -}}

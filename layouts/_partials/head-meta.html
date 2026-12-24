@@ -37,8 +37,7 @@
 <meta name="color-scheme" content="dark">
 {{ end }}
 {{ if $cs.toggle }}
-{{ $scheme := partial "script.html" "color-scheme" }}
-<script src="{{ $scheme.RelPermalink }}" integrity="{{ $scheme.Data.Integrity }}"></script>
+{{ partial "script-tag.html" "color-scheme" }}
 {{ end }}
 {{ with partialCached "main-css.html" "main-css" }}
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">

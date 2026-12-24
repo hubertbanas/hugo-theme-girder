@@ -6,7 +6,7 @@
 </div>
 <div class="page-content">
   <div class="container">
-    <p>{{ T "not_found_text" (dict "home" site.Home.RelPermalink) | safeHTML }}</p>{{ with partialCached "search-page.html" . site.Language.Lang }}
+    <p>{{ T "not_found_text" (dict "home" site.Home.RelPermalink) | safeHTML }}</p>{{ with partialCached "layout-page.html" "search" "search" site.Language.Lang }}
     {{ partial "search-form.html" (dict "search" . "id" "not-found-query") }}{{ end }}
   </div>
 </div>

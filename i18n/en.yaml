@@ -36,6 +36,7 @@ not_found_title: Page not found
 not_found_text: 'Sorry, the page you''re looking for doesn''t exist. Try the navigation above, or go back to the <a href="{{ .home }}">home page</a>.'
 
 # Contact page
+contact_heading: Contact us
 contact_email: Email
 contact_hours: Opening hours
 map_label: Map

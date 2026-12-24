@@ -44,7 +44,7 @@
   "language-switcher" (partialCached "language-switcher-used.html" . "language-switcher-used")
 -}}
 {{- $rtl := false -}}
-{{- range hugo.Sites }}{{ if eq (partial "language.html" .Language).direction "rtl" }}{{ $rtl = true }}{{ end }}{{ end -}}
+{{- range hugo.Sites }}{{ if (partial "language.html" .Language).rtl }}{{ $rtl = true }}{{ end }}{{ end -}}
 {{- $f = merge $f (dict "rtl" $rtl) -}}
 {{- $types := slice -}}
 {{- $raw := "" -}}

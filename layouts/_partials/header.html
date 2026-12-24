@@ -7,16 +7,7 @@
              ([params] show_title). */}}
         {{ $showTitle := or (not site.Params.logo) site.Params.show_title }}
         <a class="navbar__brand" href="{{ site.Home.RelPermalink }}">
-          {{ with site.Params.logo }}
-            {{ $dark := and site.Params.logo_dark (ne (partialCached "color-scheme.html" . "color-scheme").scheme "light") }}
-            {{ range $i, $src := cond $dark (slice . site.Params.logo_dark) (slice .) }}
-              {{/* logo_height only for an SVG (for a photo, img.html would crop) */}}
-              {{ $opts := dict "src" $src "alt" (cond $showTitle "" site.Title) "width" site.Params.logo_width "eager" true }}
-              {{ if $dark }}{{ $opts = merge $opts (dict "class" (cond (eq $i 0) "navbar__logo--light" "navbar__logo--dark")) }}{{ end }}
-              {{ if strings.HasSuffix $src ".svg" }}{{ $opts = merge $opts (dict "height" site.Params.logo_height) }}{{ end }}
-              {{ partial "img.html" $opts }}
-            {{ end }}
-          {{ end }}
+          {{ partial "logo.html" (dict "alt" (cond $showTitle "" site.Title) "width" site.Params.logo_width "modifier" "navbar__logo") }}
           {{ if $showTitle }}<span class="navbar__brand-text">{{ site.Title }}</span>{{ end }}
         </a>{{ partial "header-info.html" . }}
         {{/* The color-scheme button: automatic (as the visitor's device),

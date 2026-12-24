@@ -4,6 +4,9 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Contact page: its heading, when `[params.contact]` has no `heading`, is now the `contact_heading` text ("Contact us"), so a site can change or translate it like the theme's other texts.
+- Templates: code that several templates repeated is now in shared partials (`script-tag.html`, `lightbox.html`, `logo.html`, `resource.html`, `title-image.html`, `is-external.html`, and `prev-next.html` finding the neighbors itself), and `icon.html` takes its built-in icons from the Bootstrap Icons set instead of its own copies of them. The pages come out the same. `search-page.html` is now `layout-page.html`, which finds the first page with any layout; a site that overrides `search-page.html` should move its copy.
+
 ## [0.10.1] - 2026-12-24
 
 - Menu: the bar of the primary color over a menu item with a submenu now stays, and the item's text stays dark, while the pointer or the keyboard focus is in its submenu. They went away as soon as the pointer left the item's own link.

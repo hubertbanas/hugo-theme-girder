@@ -8,7 +8,7 @@
   {{- end }}
   {{- with .phones }}
 <p>
-    {{- range $i, $phone := . }}{{ if $i }}<br>{{ end }}{{ .label }}: <a href="tel:{{ replaceRE `[^0-9+]` `` .number }}"{{ if eq (partial "language.html" site.Language).direction "rtl" }} dir="ltr"{{ end }}>{{ .number }}</a>{{ end -}}
+    {{- range $i, $phone := . }}{{ if $i }}<br>{{ end }}{{ .label }}: <a href="tel:{{ replaceRE `[^0-9+]` `` .number }}"{{ if (partial "language.html" site.Language).rtl }} dir="ltr"{{ end }}>{{ .number }}</a>{{ end -}}
 </p>
   {{- end }}
   {{- with .email }}

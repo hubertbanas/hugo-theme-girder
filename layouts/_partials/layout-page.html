@@ -1,0 +1,9 @@
+{{- /* The first of this language's pages with a layout (the argument:
+       "search", "blog"), or false. Call it through partialCached with the
+       layout and the language as variants, so the pages are looked through
+       once: partialCached "layout-page.html" "search" "search"
+       site.Language.Lang. */ -}}
+{{- $layout := . -}}
+{{- $found := false -}}
+{{- range site.Pages }}{{ if and (not $found) (eq .Layout $layout) }}{{ $found = . }}{{ end }}{{ end -}}
+{{- return $found -}}

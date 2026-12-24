@@ -3,8 +3,7 @@
        nothing. Returns a resource or false. */ -}}
 {{- $image := false -}}
 {{- with .Params.image -}}
-  {{- $image = or ($.Resources.Get .) (resources.Get .) -}}
-  {{- if not $image }}{{ errorf "%s: image: no file %q in the page's bundle or under assets/" $.Path . }}{{ end -}}
+  {{- $image = partial "resource.html" (dict "page" $ "path" . "key" "image") -}}
 {{- else -}}
   {{- with .Resources.ByType "image" }}{{ $image = index . 0 }}{{ end -}}
 {{- end -}}

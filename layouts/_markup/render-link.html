@@ -4,7 +4,7 @@
        Links to other sites open in a new tab, and say so to screen readers. */ -}}
 {{- $u := urls.Parse .Destination -}}
 {{- $href := .Destination -}}
-{{- $external := in (slice "http" "https") $u.Scheme -}}
+{{- $external := partial "is-external.html" .Destination -}}
 {{- if and (not $u.IsAbs) $u.Path -}}
   {{- with .PageInner.GetPage $u.Path -}}
     {{- $href = .RelPermalink -}}
