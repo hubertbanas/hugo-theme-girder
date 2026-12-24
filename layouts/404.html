@@ -4,10 +4,10 @@
     <h1>{{ T "not_found_title" }}</h1>
   </div>
 </div>
-<div class="page-content">
-  <div class="container">
-    <p>{{ T "not_found_text" (dict "home" site.Home.RelPermalink) | safeHTML }}</p>{{ with partialCached "girder/layout-page.html" "search" "search" site.Language.Lang }}
-    {{ partial "search-form.html" (dict "search" . "id" "not-found-query") }}{{ end }}
-  </div>
-</div>
+{{ partial "girder/content.html" (dict "page" . "body" (partial "inline/girder-404.html" .)) }}
+{{ end }}
+
+{{ define "_partials/inline/girder-404.html" }}
+<p>{{ T "not_found_text" (dict "home" site.Home.RelPermalink) | safeHTML }}</p>{{ with partialCached "girder/layout-page.html" "search" "search" site.Language.Lang }}
+{{ partial "search-form.html" (dict "search" . "id" "not-found-query") }}{{ end }}
 {{ end }}

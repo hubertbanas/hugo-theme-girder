@@ -10,14 +10,8 @@
        image             a picture above the text (a photo in the post's
                          bundle, or a file under assets/), with image_alt;
                          also the picture on its card and when it's shared
-       sidebar, sidebar_blocks  as on any page (with-sidebar.html)
-       blocks            as on any page, after the post */}}
+     and justify, sidebar and blocks as on any page (girder/content.html). */}}
 {{ define "main" }}
 {{ partial "page-title.html" . }}
-<div class="page-content">
-  <div class="container">
-    {{ $body := partial "post-body.html" . }}
-    {{ if or .Params.sidebar .Params.sidebar_blocks }}{{ partial "with-sidebar.html" (dict "page" . "body" $body) }}{{ else }}{{ $body }}{{ end }}
-  </div>{{ with .Params.blocks }}{{ partial "blocks.html" (dict "page" $ "blocks" .) }}{{ end }}
-</div>
+{{ partial "girder/content.html" (dict "page" . "body" (partial "post-body.html" .)) }}
 {{ end }}

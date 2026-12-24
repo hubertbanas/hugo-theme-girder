@@ -8,45 +8,45 @@
      cascade (see layouts/project.html). */}}
 {{ define "main" }}
 {{ partial "page-title.html" . }}
-<div class="page-content{{ with .Params.justify }} page-content--justify-{{ . }}{{ end }}">
-  <div class="container">
-    {{ partial "page-main-text.html" . }}
-    {{ $projects := .Pages }}
-    {{ $categories := slice }}
-    {{ range $projects }}{{ range partial "project-categories.html" . }}{{ $categories = $categories | append . }}{{ end }}{{ end }}
-    {{ $categories = $categories | uniq | sort }}
-    {{ $.Store.Set "girder-projects-filter" (and (ne .Params.filter false) (gt (len $categories) 1)) }}
-    <div class="projects" data-projects>
-      {{- if $.Store.Get "girder-projects-filter" }}
-      <div class="projects__filter" role="group" aria-label="{{ T "projects_filter" }}" hidden>
-        <button type="button" class="projects__filter-button" aria-pressed="true" data-category="">{{ T "projects_all" }}</button>
-        {{- range $categories }}
-        <button type="button" class="projects__filter-button" aria-pressed="false" data-category="{{ urlize . }}">{{ . }}</button>
-        {{- end }}
-      </div>
-      <p class="sr-only" aria-live="polite" data-projects-status></p>
-      {{- end }}
-      <ul class="project-grid">
-        {{- range $projects }}
-          {{- $project := . }}
-          {{- $cats := partial "project-categories.html" . }}
-          {{- $keys := slice }}{{ range $cats }}{{ $keys = $keys | append (urlize .) }}{{ end }}
-        <li class="project-card" data-categories="{{ delimit $keys " " }}">
-          {{- with partial "project-image.html" . }}
-          <a class="project-card__picture" href="{{ $project.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "img.html" (dict "image" . "alt" "" "width" 360 "height" 240) }}</a>
-          {{- end }}
-          <h2 class="project-card__title"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
-          {{- with $cats }}
-          <p class="project-card__category">{{ delimit . ", " }}</p>
-          {{- end }}
-          {{- with .Description }}
-          <p class="project-card__text">{{ . }}</p>
-          {{- end }}
-        </li>
-        {{- end }}
-      </ul>
-    </div>
+{{ partial "girder/content.html" (dict "page" . "body" (partial "inline/girder-projects.html" .)) }}
+{{ end }}
+
+{{ define "_partials/inline/girder-projects.html" }}
+{{ partial "page-main-text.html" . }}
+{{ $projects := .Pages }}
+{{ $categories := slice }}
+{{ range $projects }}{{ range partial "project-categories.html" . }}{{ $categories = $categories | append . }}{{ end }}{{ end }}
+{{ $categories = $categories | uniq | sort }}
+{{ $.Store.Set "girder-projects-filter" (and (ne .Params.filter false) (gt (len $categories) 1)) }}
+<div class="projects" data-projects>
+  {{- if $.Store.Get "girder-projects-filter" }}
+  <div class="projects__filter" role="group" aria-label="{{ T "projects_filter" }}" hidden>
+    <button type="button" class="projects__filter-button" aria-pressed="true" data-category="">{{ T "projects_all" }}</button>
+    {{- range $categories }}
+    <button type="button" class="projects__filter-button" aria-pressed="false" data-category="{{ urlize . }}">{{ . }}</button>
+    {{- end }}
   </div>
+  <p class="sr-only" aria-live="polite" data-projects-status></p>
+  {{- end }}
+  <ul class="project-grid">
+    {{- range $projects }}
+      {{- $project := . }}
+      {{- $cats := partial "project-categories.html" . }}
+      {{- $keys := slice }}{{ range $cats }}{{ $keys = $keys | append (urlize .) }}{{ end }}
+    <li class="project-card" data-categories="{{ delimit $keys " " }}">
+      {{- with partial "project-image.html" . }}
+      <a class="project-card__picture" href="{{ $project.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "img.html" (dict "image" . "alt" "" "width" 360 "height" 240) }}</a>
+      {{- end }}
+      <h2 class="project-card__title"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
+      {{- with $cats }}
+      <p class="project-card__category">{{ delimit . ", " }}</p>
+      {{- end }}
+      {{- with .Description }}
+      <p class="project-card__text">{{ . }}</p>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ul>
 </div>
 {{ end }}
 

@@ -4,6 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- `justify`, `blocks` and `sidebar` (with `sidebar_blocks`) now work on a page of any layout: gallery, contact, projects, project, blog, search, and the categories and tags pages, which left out some or all of them before. Beside a sidebar, the contact page's details fill the column instead of their centered one. Every layout draws its body through one new partial, `girder/content.html`, and keeps its own part in the layout file. Pages that don't set these come out the same.
+
 ## [0.11.0] - 2026-12-24
 
 - Contact page: its heading, when `[params.contact]` has no `heading`, is now the `contact_heading` text ("Contact us"), so a site can change or translate it like the theme's other texts.

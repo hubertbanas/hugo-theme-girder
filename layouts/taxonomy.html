@@ -2,16 +2,16 @@
      A to Z, each with how many pages it has. */}}
 {{ define "main" }}
 {{ partial "page-title.html" . }}
-<div class="page-content">
-  <div class="container">
-    <div class="blog">
-      {{ .Content }}
-      <ul class="term-list">
-        {{- range .Data.Terms.Alphabetical }}
-        <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> <span class="term-list__count">{{ T "posts_count" .Count }}</span></li>
-        {{- end }}
-      </ul>
-    </div>
-  </div>
+{{ partial "girder/content.html" (dict "page" . "body" (partial "inline/girder-taxonomy.html" .)) }}
+{{ end }}
+
+{{ define "_partials/inline/girder-taxonomy.html" }}
+<div class="blog">
+  {{ .Content }}
+  <ul class="term-list">
+    {{- range .Data.Terms.Alphabetical }}
+    <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> <span class="term-list__count">{{ T "posts_count" .Count }}</span></li>
+    {{- end }}
+  </ul>
 </div>
 {{ end }}

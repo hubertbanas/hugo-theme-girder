@@ -45,6 +45,16 @@
     margin-top: 60px;
   }
 
+  // The contact page's details, a centered column on their own, fill the
+  // body's column beside a sidebar and start level with it.
+  .with-sidebar__main > .contact-section {
+    max-width: none;
+
+    > :first-child {
+      margin-top: 0;
+    }
+  }
+
   .sidebar {
     min-width: 0;
   }

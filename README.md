@@ -123,6 +123,8 @@ Menus: `main` is the navigation (up to three levels, with `parent`), `footer` th
 
   To give every page of a section the same sidebar, set these under `cascade` in the section's `_index.md` (see [the demo's Offices](exampleSite/content/about/offices/_index.md)).
 
+`justify`, `blocks` and the sidebar work with every layout too (gallery, contact, projects and project, blog and post, search, and the categories and tags pages), not only on plain pages; the home page has its own `blocks`, and `layout: blank` none of them.
+
 **Layouts**: `layout: gallery` on a page bundle shows its photos (captions from `resources` titles; see [Gallery](exampleSite/content/gallery/index.md)), as square thumbnails four to a row; or, with `gallery_rows` (photos per row, the last number repeating: `[4, 3]` is four, then threes), in rows that fill the width, each photo `gallery_height` px tall (default 400). `layout: contact` shows the map and contact details. `layout: blank` shows the page on its own, without the header, menu and footer (a "coming soon" or campaign page): the logo, the title, `subtitle`, the content, on the page's `title_image` (darkened) if it has one, and `countdown` (a date and time, `2027-06-01T09:00:00-04:00`): boxes with the days, hours, minutes and seconds left, or just the date without scripts and once it has passed. See [the demo's](exampleSite/content/coming-soon.md).
 
 Links in front matter and in Markdown may be page paths (`/services/`, `../history.md`): the theme turns them into the right URLs. Links to other sites open in a new tab, and say so to screen readers, wherever they're set: Markdown, menus, the header's social links and front matter.

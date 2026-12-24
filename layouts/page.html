@@ -1,8 +1,4 @@
 {{ define "main" }}
 {{ partial "page-title.html" . }}
-<div class="page-content{{ with .Params.justify }} page-content--justify-{{ . }}{{ end }}">
-  <div class="container">
-    {{ if or .Params.sidebar .Params.sidebar_blocks }}{{ partial "with-sidebar.html" . }}{{ else }}{{ partial "page-body.html" . }}{{ end }}
-  </div>{{ with .Params.blocks }}{{ partial "blocks.html" (dict "page" $ "blocks" .) }}{{ end }}
-</div>
+{{ partial "girder/content.html" (dict "page" .) }}
 {{ end }}
