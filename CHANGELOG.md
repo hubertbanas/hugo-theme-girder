@@ -4,6 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Search: Arabic and Hebrew words match with or without their vowel marks (and Arabic's stretching line), and the results now mark the words found where the text has accents or marks the search left out (`cafe` marks `café`).
+- Demo: an Arabic search page.
 - Docs: [Coming from WordPress](docs/coming-from-wordpress.md), a guide to moving a site from a WordPress theme: exporting and converting the content, images, menus, keeping old addresses, and each theme option, widget and page template with its Girder setting.
 
 ## [0.10.0] - 2026-12-24

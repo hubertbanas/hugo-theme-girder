@@ -313,8 +313,9 @@ disableKinds = []
     weight = 2
 
 # Two languages: English, and a short Arabic version (written right to
-# left) of the home, About, Values and Contact pages (content/*.ar.md),
-# which shows the top bar's language links and the mirrored layout. Each
+# left) of the home, About, Values, Contact and Search pages
+# (content/*.ar.md), which shows the top bar's language links and the
+# mirrored layout. Each
 # language's params and menus replace the ones above for its pages; the
 # theme's texts in Arabic are in i18n/ar.yaml.
 [languages.en]
@@ -401,3 +402,7 @@ disableKinds = []
       name = "اتصل بنا"
       pageRef = "/contact"
       weight = 1
+    [[languages.ar.menus.topbar]]
+      name = "بحث"
+      pageRef = "/search"
+      weight = 2

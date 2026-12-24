@@ -194,7 +194,7 @@ description: On its card; else the start of its text.
 
 ### Search
 
-A page with `layout: search` (say `content/search.md`, with only a `title`) is the site's search page: a search box and its results, found by a script in an index of the site's pages that Hugo builds with the page. There's no server or outside service. The search box on the 404 page, and the `search` sidebar block, send their searches to it. Pages kept out of the sitemap, and those with `search: false`, aren't in the index. Without scripts, the page says that search needs them.
+A page with `layout: search` (say `content/search.md`, with only a `title`) is the site's search page: a search box and its results, found by a script in an index of the site's pages that Hugo builds with the page. There's no server or outside service. The search box on the 404 page, and the `search` sidebar block, send their searches to it. Words match in any case and with or without accents (`cafe` finds `café`), and Arabic and Hebrew words with or without their vowel marks; the results mark the words found. Pages kept out of the sitemap, and those with `search: false`, aren't in the index. Without scripts, the page says that search needs them.
 
 ### Charts
 
@@ -266,7 +266,7 @@ A site in more than one language ([Hugo's multilingual mode](https://gohugo.io/c
 - `<link rel="alternate" hreflang>` on translated pages, for search engines.
 - Right to left, for a language with `direction = "rtl"`: `<html dir="rtl">`, and the layout mirrored: the menu, the logo and the boxes beside it, the sidebar (its `left` and `right` become the start and end sides), the breadcrumb's arrows, the carousel's arrows and the way its slides move. Phone numbers in the contact details stay left to right. In your own text, put a number between the Unicode marks `\u2066` and `\u2069` so it isn't reordered. The bundled fonts have no Arabic or Hebrew letters; browsers use a system font for them, or add one with `[params.fonts]`.
 
-The theme's texts come in English; give each other language its own `i18n/<code>.yaml`. The demo has [an Arabic version](exampleSite/i18n/ar.yaml) of the home, About, Values and Contact pages (`*.ar.md`, and `[languages.ar]` in [its config](exampleSite/hugo.toml)).
+The theme's texts come in English; give each other language its own `i18n/<code>.yaml`. The demo has [an Arabic version](exampleSite/i18n/ar.yaml) of the home, About, Values, Contact and Search pages (`*.ar.md`, and `[languages.ar]` in [its config](exampleSite/hugo.toml)).
 
 ### Icons
 
