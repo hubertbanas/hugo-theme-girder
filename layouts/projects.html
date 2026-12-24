@@ -1,5 +1,5 @@
 {{/* layout: projects, on a section's _index.md: the section's text, then
-     its pages as a grid of cards (the picture from project-image.html, the
+     its pages as a grid of cards (the picture from card-image.html, the
      title, the categories and the description), with buttons that show
      one category at a time (assets/js/projects.js; without scripts, every
      project shows and there are no buttons). Front matter:
@@ -34,7 +34,7 @@
       {{- $cats := partial "girder/projects/project-categories.html" . }}
       {{- $keys := slice }}{{ range $cats }}{{ $keys = $keys | append (urlize .) }}{{ end }}
     <li class="project-card" data-categories="{{ delimit $keys " " }}">
-      {{- with partial "girder/projects/project-image.html" . }}
+      {{- with partial "girder/helpers/card-image.html" . }}
       <a class="project-card__picture" href="{{ $project.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "girder/helpers/img.html" (dict "image" . "alt" "" "width" 360 "height" 240) }}</a>
       {{- end }}
       <h2 class="project-card__title"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>

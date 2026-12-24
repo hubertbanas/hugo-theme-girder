@@ -1,7 +1,7 @@
-{{- /* A post's card on a blog: its picture (project-image.html), title,
+{{- /* A post's card on a blog: its picture (card-image.html), title,
        date and other details (post-meta.html), and its description, else
        the start of its text. */ -}}
-{{- $image := partial "girder/projects/project-image.html" . -}}
+{{- $image := partial "girder/helpers/card-image.html" . -}}
 <article class="post-card{{ if $image }} post-card--with-image{{ end }}">
   {{- with $image }}
   <a class="post-card__picture" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "girder/helpers/img.html" (dict "image" . "alt" "" "width" 270 "height" 180) }}</a>

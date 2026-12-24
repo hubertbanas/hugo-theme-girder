@@ -1,0 +1,6 @@
+{{- /* The hero's shape, its height over its width: [params] hero_height
+       and hero_width (default 580 and 1920). For hero-carousel.html, which
+       crops the slides' photos to it, and main-css.html, which hands it to
+       the stylesheet to centre the carousel's controls on the photo.
+       Returns a float. */ -}}
+{{- return div (float (site.Params.hero_height | default 580)) (site.Params.hero_width | default 1920) -}}

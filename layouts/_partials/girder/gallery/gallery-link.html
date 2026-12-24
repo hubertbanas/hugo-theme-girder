@@ -1,0 +1,10 @@
+{{- /* A photo that opens in the photo viewer (lightbox.html): its picture
+       (img.html), linked to the full-size file, with its title as the
+       viewer's caption and alt text. Params: image (a page resource),
+       class (beside glightbox; optional), and img, the img.html params
+       (image and alt default to the photo and its title). */ -}}
+{{- $img := merge (dict "image" .image "alt" .image.Title) .img -}}
+<a href="{{ (.image | resources.Fingerprint).RelPermalink }}" class="{{ with .class }}{{ . }} {{ end }}glightbox" data-gallery="gallery" data-title="{{ .image.Title }}" data-alt="{{ .image.Title }}">
+  {{ partial "girder/helpers/img.html" $img }}
+</a>
+{{- /* chomp trailing newline */ -}}

@@ -21,8 +21,9 @@
      Chart colors: [params.charts] colors and colors_dark, up to six each, as
      chart-light-1 … and chart-dark-1 … (_charts.scss's custom palette).
 
-     The hero's shape: hero-ratio, its height over its width (the same as
-     hero-carousel.html's crop), to centre the carousel controls on the photo.
+     The hero's shape: hero-ratio, its height over its width
+     (hero-ratio.html, the same as hero-carousel.html's crop), to centre
+     the carousel controls on the photo.
 
      The bands' colors (topbar, nav, footer, each with a *-text): "auto"
      unless the site sets them; the dark palette's follow the light ones
@@ -96,7 +97,7 @@
   {{ if and (ne $img.MediaType.SubType "svg") (gt $img.Width 1920) }}{{ $img = $img.Resize "1920x webp q75" }}{{ end }}
   {{ $vars = merge $vars (dict "background-image" (css.Quoted ($img | resources.Fingerprint).RelPermalink)) }}
 {{ end }}
-{{ $vars = merge $vars (dict "hero-ratio" (div (float (site.Params.hero_height | default 580)) (site.Params.hero_width | default 1920))) }}
+{{ $vars = merge $vars (dict "hero-ratio" (partial "girder/helpers/hero-ratio.html" .)) }}
 {{ range resources.Match "vendor/fonts/*/*.woff2" }}
   {{ $vars = merge $vars (dict (printf "font-%s" (path.BaseName .Name)) (css.Quoted (partial "girder/assets/asset.html" .Name).RelPermalink)) }}
 {{ end }}

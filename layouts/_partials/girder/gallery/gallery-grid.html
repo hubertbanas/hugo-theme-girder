@@ -19,9 +19,7 @@
           {{ $size = int (math.Max 1 (math.Min 6 $size)) }}
           <div class="gallery-row gallery-row--cols-{{ $size }}">
             {{ range first $size $rest }}
-              <a href="{{ (. | resources.Fingerprint).RelPermalink }}" class="gallery-row__item glightbox" data-gallery="gallery" data-title="{{ .Title }}" data-alt="{{ .Title }}">
-                {{ partial "girder/helpers/img.html" (dict "image" . "alt" .Title "width" 400 "height" $height "widths" (slice 400)) }}
-              </a>
+              {{ partial "girder/gallery/gallery-link.html" (dict "image" . "class" "gallery-row__item" "img" (dict "width" 400 "height" $height "widths" (slice 400))) }}
             {{ end }}
           </div>
           {{ $rest = after $size $rest }}
@@ -32,9 +30,7 @@
   {{ else }}
     <div class="gallery-grid">
       {{ range $images }}
-        <a href="{{ (. | resources.Fingerprint).RelPermalink }}" class="gallery-grid__item glightbox" data-gallery="gallery" data-title="{{ .Title }}" data-alt="{{ .Title }}">
-          {{ partial "girder/helpers/img.html" (dict "image" . "alt" .Title "width" 400 "height" 400 "widths" (slice 400)) }}
-        </a>
+        {{ partial "girder/gallery/gallery-link.html" (dict "image" . "class" "gallery-grid__item" "img" (dict "width" 400 "height" 400 "widths" (slice 400))) }}
       {{ end }}
     </div>
   {{ end }}

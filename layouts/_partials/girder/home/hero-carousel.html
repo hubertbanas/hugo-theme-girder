@@ -5,7 +5,7 @@
      has a pause button, and doesn't start for visitors who prefer reduced
      motion, or when slides_autoplay is false. */}}
 {{ $slides := .Params.slides }}
-{{ $ratio := div (float (site.Params.hero_height | default 580)) (site.Params.hero_width | default 1920) }}
+{{ $ratio := partial "girder/helpers/hero-ratio.html" . }}
 <section class="hero" aria-roledescription="{{ T "carousel" }}" aria-label="{{ .Params.slides_label | default (T "carousel_label") }}">
   <div class="carousel" data-carousel data-interval="{{ .Params.slides_interval | default 5000 }}"{{ if eq .Params.slides_autoplay false }} data-autoplay="false"{{ end }}>
     {{ if gt (len $slides) 1 }}
