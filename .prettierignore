@@ -1,6 +1,7 @@
 node_modules
 public
 resources
+test-results
 package-lock.json
 
 # Go templates ({{ }} syntax): Prettier's HTML parser would corrupt them.

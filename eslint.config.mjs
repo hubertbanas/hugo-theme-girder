@@ -5,7 +5,13 @@ import globals from 'globals';
 
 export default [
   {
-    ignores: ['node_modules/**', '**/public/**', '**/resources/**', 'assets/third-party/**'],
+    ignores: [
+      'node_modules/**',
+      '**/public/**',
+      '**/resources/**',
+      'test-results/**',
+      'assets/third-party/**',
+    ],
   },
   eslint.configs.recommended,
   {
@@ -21,11 +27,12 @@ export default [
   },
   {
     // The repo's checks, run by Node.
-    files: ['scripts/**/*.mjs', '*.mjs'],
+    files: ['scripts/**/*.mjs', 'tests/**/*.mjs', '*.mjs'],
     languageOptions: {
       ecmaVersion: 2024,
       sourceType: 'module',
-      globals: globals.node,
+      // The browser's too: the browser tests run functions in the page.
+      globals: { ...globals.node, ...globals.browser },
     },
   },
   prettierConfig,

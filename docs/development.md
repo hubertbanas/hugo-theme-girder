@@ -11,7 +11,8 @@ The demo site in `exampleSite/` uses the theme from the repo itself. With [Docke
 ./site.sh build-minimal # the test site, with no settings, into tests/minimal/public/
 ./site.sh build-min # the demo and test site built with the oldest Hugo the theme supports
 ./site.sh compare   # how the demo built from your working tree differs from main's
-./site.sh check     # what CI runs (needs Node 22+): format, lint, spelling, private terms, builds, build checks, minimum Hugo
+./site.sh test      # browser and accessibility tests on the demo's last build (needs Node 22+)
+./site.sh check     # what CI runs (needs Node 22+): format, lint, spelling, private terms, builds, build checks, browser tests, minimum Hugo
 ```
 
 Another port: `PORT=1314 ./site.sh start`, or `PORT=1314` in a `.env` file. Without Docker, with Hugo extended and Dart Sass installed: `hugo server --source exampleSite --themesDir ../..` from the repo root (the clone's folder must be called `hugo-theme-girder`).
@@ -21,6 +22,22 @@ The oldest Hugo the theme supports is stated in three places, `hugo.toml`'s `[mo
 The build check (`npm run check:build`) builds under a sub-path (`https://example.org/hugo-theme-girder/` by default) and fails on any link, image, script or stylesheet that would break there.
 
 The demo turns on nearly every optional part of the theme. The test site in `tests/minimal/` sets none of the theme's settings, so it's the build with them all off: `./site.sh build-minimal` fails on any warning, and CI checks its build as it does the demo's (`SITE_DIR=tests/minimal npm run check:build`).
+
+## Browser tests
+
+`tests/browser/` opens the demo's build in Chromium, at a desktop and a phone size, with [Playwright](https://playwright.dev/):
+
+- `scripts.spec.mjs`: what each script does (menu, carousel, color scheme button, search, project buttons, photo viewer, map, countdown), and that no page is wider than the window.
+- `accessibility.spec.mjs`: [axe](https://github.com/dequelabs/axe-core)'s WCAG 2.2 A and AA rules on a page of each kind, in the light and dark schemes. It catches contrast, names and structure, not everything: a new part still needs trying with the keyboard and a screen reader.
+
+An error in a page's scripts, or a file a page can't load, fails any of them. Nothing is fetched from other sites. They run on the last build, so build first:
+
+```bash
+./site.sh build && ./site.sh test
+./site.sh test -g carousel   # only the tests with this in their name
+```
+
+They follow the demo's content, so renaming a page or menu entry there can mean changing a test. A new script, or a new kind of page, gets a test here.
 
 ## Seeing what a change does to the pages
 

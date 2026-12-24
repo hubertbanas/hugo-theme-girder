@@ -22,10 +22,13 @@
     "check:publish": "scripts/publish-check.sh",
     "check:patterns": "node scripts/make-patterns.mjs --check",
     "check:third-party": "node scripts/check-third-party.mjs",
-    "check:vendored": "node scripts/check-third-party.mjs --release"
+    "check:vendored": "node scripts/check-third-party.mjs --release",
+    "test:browser": "playwright test"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
     "cspell": "10.7.0",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
