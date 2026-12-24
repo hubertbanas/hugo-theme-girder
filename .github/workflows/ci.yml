@@ -1,5 +1,5 @@
 # Checks every pull request and push. A push to main also publishes the demo
-# site (exampleSite/) to GitHub Pages. README.md, "Publishing the demo", has
+# site (exampleSite/) to GitHub Pages. docs/development.md, "Publishing the demo", has
 # the one-time setup.
 name: CI
 

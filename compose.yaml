@@ -1,5 +1,5 @@
 # Hugo in Docker, so Hugo and Dart Sass don't need to be installed. Use
-# ./site.sh rather than calling docker compose directly (see README.md).
+# ./site.sh rather than calling docker compose directly (see docs/development.md).
 name: hugo-theme-girder
 
 services:

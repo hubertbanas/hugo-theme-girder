@@ -59,7 +59,7 @@ Converted text often keeps parts of WordPress:
 
 - **HTML.** Hugo leaves out raw HTML in Markdown unless the site allows it: `[markup.goldmark.renderer] unsafe = true` in `hugo.toml` ([Hugo's markup settings](https://gohugo.io/configuration/markup/)). Better, turn it into Markdown; Girder styles Markdown's headings, lists, tables, quotes and images, in both color schemes.
 - **Block editor comments** (`<!-- wp:paragraph -->`) and page builder markup: delete them.
-- **WordPress shortcodes** (`[caption]`, `[gallery]`, `[button]`, a theme's or plugin's own): replace each with Markdown or one of Girder's [shortcodes](../README.md#blocks): `{{< button >}}`, `{{< icon >}}`, `{{< download >}}`. A `[gallery]` becomes a page with `layout: gallery` and the photos in its bundle; an image with a caption, Hugo's `{{< figure src="photo.jpg" alt="…" caption="…" >}}` (the caption shows under the image, in the text's style).
+- **WordPress shortcodes** (`[caption]`, `[gallery]`, `[button]`, a theme's or plugin's own): replace each with Markdown or one of Girder's [shortcodes](blocks.md): `{{< button >}}`, `{{< icon >}}`, `{{< download >}}`. A `[gallery]` becomes a page with `layout: gallery` and the photos in its bundle; an image with a caption, Hugo's `{{< figure src="photo.jpg" alt="…" caption="…" >}}` (the caption shows under the image, in the text's style).
 - **Embeds:** Hugo's own `{{< youtube id >}}` and `{{< vimeo id >}}`.
 - **Links** to your own pages: page paths (`/services/`, `../history.md`) work under any domain or sub-path; Girder turns them into the right URLs.
 
@@ -96,7 +96,7 @@ Where a page's address changes, keep the old one working: `aliases: [/old-addres
 
 ## Theme options and their Girder settings
 
-Settings are under `[params]` in `hugo.toml` unless the table says front matter. The README's [Site settings](../README.md#site-settings) and [Page front matter](../README.md#page-front-matter) have the details.
+Settings are under `[params]` in `hugo.toml` unless the table says front matter. [Site settings](settings.md) and [Page front matter](pages.md) have the details.
 
 ### Site identity and header
 
@@ -134,11 +134,11 @@ Settings are under `[params]` in `hugo.toml` unless the table says front matter.
 
 ### Home page and slider
 
-| WordPress                           | Girder (front matter of `content/_index.md`)                                                         |
-| ----------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Slider: image, title, text, buttons | `slides`: `image`, `kicker`, `heading`, `link`, `text`, `buttons`                                    |
-| Slider speed, autoplay              | `slides_interval` (ms), `slides_autoplay: false`                                                     |
-| Page builder rows and widgets       | `blocks`: a list of [blocks](../README.md#blocks) in any order (on any page, not only the home page) |
+| WordPress                           | Girder (front matter of `content/_index.md`)                                               |
+| ----------------------------------- | ------------------------------------------------------------------------------------------ |
+| Slider: image, title, text, buttons | `slides`: `image`, `kicker`, `heading`, `link`, `text`, `buttons`                          |
+| Slider speed, autoplay              | `slides_interval` (ms), `slides_autoplay: false`                                           |
+| Page builder rows and widgets       | `blocks`: a list of [blocks](blocks.md) in any order (on any page, not only the home page) |
 
 ### Widgets and sidebars
 
@@ -159,27 +159,27 @@ Settings are under `[params]` in `hugo.toml` unless the table says front matter.
 
 ### Page templates and post types
 
-| WordPress                            | Girder (front matter)                                                                                    |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------- |
-| Default page                         | Nothing to set; `image` puts a photo beside the text                                                     |
-| Contact page with a map              | `layout: contact`, with `[params.contact]` and `[params.map]` (OpenStreetMap: no API key)                |
-| Gallery                              | `layout: gallery` on a page bundle with the photos                                                       |
-| Portfolio or projects                | `layout: projects` on the section, `layout: project` on each project ([Projects](../README.md#projects)) |
-| Blog, posts, categories, tags        | `layout: blog` on the section, `layout: post` on each post ([Blog](../README.md#blog))                   |
-| Search                               | A page with `layout: search` ([Search](../README.md#search))                                             |
-| Blank page, coming soon, maintenance | `layout: blank`, with an optional `countdown`                                                            |
-| 404 page                             | Built in, with a search box when the site has a search page                                              |
+| WordPress                            | Girder (front matter)                                                                          |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| Default page                         | Nothing to set; `image` puts a photo beside the text                                           |
+| Contact page with a map              | `layout: contact`, with `[params.contact]` and `[params.map]` (OpenStreetMap: no API key)      |
+| Gallery                              | `layout: gallery` on a page bundle with the photos                                             |
+| Portfolio or projects                | `layout: projects` on the section, `layout: project` on each project ([Projects](projects.md)) |
+| Blog, posts, categories, tags        | `layout: blog` on the section, `layout: post` on each post ([Blog](blog.md))                   |
+| Search                               | A page with `layout: search` ([Search](blog.md#search))                                        |
+| Blank page, coming soon, maintenance | `layout: blank`, with an optional `countdown`                                                  |
+| 404 page                             | Built in, with a search box when the site has a search page                                    |
 
 ### Plugins
 
-| WordPress                                  | Girder or Hugo                                                                                                                 |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| SEO plugin: meta description, sharing tags | `description` per page; `[params.share]` for Open Graph and X cards                                                            |
-| XML sitemap                                | Built in (`sitemap.xml`)                                                                                                       |
-| Multilingual plugin                        | Hugo's languages: `[languages.<code>]`, with links between them and right-to-left layout ([Languages](../README.md#languages)) |
-| Icon font                                  | [Icons](../README.md#icons): Bootstrap Icons by name, or your own SVG                                                          |
-| Charts or tables plugin                    | `charts` in front matter ([Charts](../README.md#charts)); Markdown tables                                                      |
-| Translating the theme's own texts          | `i18n/<language>.yaml` in your site                                                                                            |
+| WordPress                                  | Girder or Hugo                                                                                                                   |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| SEO plugin: meta description, sharing tags | `description` per page; `[params.share]` for Open Graph and X cards                                                              |
+| XML sitemap                                | Built in (`sitemap.xml`)                                                                                                         |
+| Multilingual plugin                        | Hugo's languages: `[languages.<code>]`, with links between them and right-to-left layout ([Languages](customizing.md#languages)) |
+| Icon font                                  | [Icons](customizing.md#icons): Bootstrap Icons by name, or your own SVG                                                          |
+| Charts or tables plugin                    | `charts` in front matter ([Charts](charts.md)); Markdown tables                                                                  |
+| Translating the theme's own texts          | `i18n/<language>.yaml` in your site                                                                                              |
 
 ## What Girder doesn't do
 
