@@ -4,6 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Development: CI also builds the demo with the minimum Hugo (`./site.sh build-min`, failing on any warning), and `npm run check` fails unless `hugo.toml`, `theme.toml` and the README state the same minimum, so the stated minimum can't drift from what the theme needs again.
+
 ## [0.13.0] - 2026-12-24
 
 - **Breaking for sites that override a partial:** every partial of the theme's, except `hooks/`, has moved into a folder under `layouts/_partials/girder/`, by what it draws, and keeps its file name (`header.html` is now `girder/header/header.html`). A site's copy at the old path is no longer used, and its own partial with a common name can no longer replace the theme's by accident. Copy an override to its new path, and check it against the theme's file, since the calls inside it moved too. Where each one went (the `girder/` names from 0.11.0 and 0.12.0 included):

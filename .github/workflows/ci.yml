@@ -103,6 +103,20 @@ jobs:
         with:
           path: exampleSite/public
 
+  # The demo built with the oldest Hugo the theme supports (hugo.toml's
+  # [module.hugoVersion] min), so a template feature newer than that fails
+  # here and not on a site that uses the theme. Warnings fail it too.
+  build-min:
+    name: Build with the minimum Hugo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build
+        run: ./site.sh build-min
+
   deploy:
     name: Publish to GitHub Pages
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
