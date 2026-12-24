@@ -1,13 +1,13 @@
 {{/* The home page hero: front matter slides, each {image, kicker, heading,
-     link, alt}. Every photo is cropped to the hero's shape (1920x580 by
+     link, alt, text (Markdown), buttons (buttons.html)}. Every photo is cropped to the hero's shape (1920x580 by
      default, [params] hero_width/hero_height), so any landscape photo fits.
      assets/js/carousel.js moves the slides; it pauses on hover and focus,
      has a pause button, and doesn't start for visitors who prefer reduced
-     motion. */}}
+     motion, or when slides_autoplay is false. */}}
 {{ $slides := .Params.slides }}
 {{ $ratio := div (float (site.Params.hero_height | default 580)) (site.Params.hero_width | default 1920) }}
 <section class="hero" aria-roledescription="{{ T "carousel" }}" aria-label="{{ .Params.slides_label | default (T "carousel_label") }}">
-  <div class="carousel" data-carousel data-interval="{{ .Params.slides_interval | default 5000 }}">
+  <div class="carousel" data-carousel data-interval="{{ .Params.slides_interval | default 5000 }}"{{ if eq .Params.slides_autoplay false }} data-autoplay="false"{{ end }}>
     {{ if gt (len $slides) 1 }}
       <button type="button" class="carousel__pause" aria-label="{{ T "carousel_pause" }}" hidden>
         <span class="carousel__pause-icon carousel__pause-icon--pause">{{ partial "icon.html" "pause" }}</span>
@@ -25,7 +25,9 @@
               {{ with $slide.kicker }}<div class="carousel__kicker">{{ . }}</div>{{ end }}
               <h2 class="carousel__heading">
                 {{- with $slide.link }}{{ partial "anchor.html" (dict "dest" . "content" $slide.heading) }}{{ else }}{{ $slide.heading }}{{ end -}}
-              </h2>
+              </h2>{{ with $slide.text }}
+              <div class="carousel__text">{{ $.RenderString (dict "display" "block") . }}</div>{{ end }}{{ with $slide.buttons }}
+              <div class="carousel__buttons">{{ partial "buttons.html" (dict "buttons" . "on_band" true "where" $.Path) }}</div>{{ end }}
             </div>
           </div>
         </div>

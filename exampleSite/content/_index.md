@@ -6,6 +6,13 @@ slides:
     kicker: LOREM IPSUM DOLOR
     heading: Sit amet, consectetur adipiscing elit
     link: /services/
+    text: Ut enim ad minim veniam, quis nostrud exercitation.
+    buttons:
+      - label: OUR SERVICES
+        link: /services/
+      - label: CONTACT US
+        link: /contact/
+        style: default
   - image: images/hero/steel-bridge.jpg
     kicker: SED DO EIUSMOD
     heading: Tempor incididunt ut labore et dolore

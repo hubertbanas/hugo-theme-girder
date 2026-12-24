@@ -1,0 +1,36 @@
+{{- /* Which optional parts the site uses, so the stylesheet only carries
+       their rules (main-css.html hands each to Sass as feature-<name>).
+       Called through partialCached; returns a dict of booleans:
+         topbar, header-info, sticky-nav, footer-columns, footer-credit
+                         the header's and footer's options (_options.scss)
+         blocks          any page's front matter has blocks
+         block-<type>    a block of that type, in front matter or through
+                         the block shortcode (_blocks.scss)
+         shortcode-<name>  a page uses that shortcode (button, icon,
+                         download)
+         slide-extras    a home page slide has text or buttons */ -}}
+{{- $footer := site.Params.footer | default dict -}}
+{{- $f := dict
+  "topbar" (partialCached "topbar-used.html" . "topbar-used")
+  "header-info" (gt (len (site.Params.header_info | default slice)) 0)
+  "sticky-nav" (eq site.Params.sticky_nav true)
+  "footer-columns" (gt (len ($footer.columns | default slice)) 0)
+  "footer-credit" (ne ($footer.credit | default "") "")
+-}}
+{{- $types := slice -}}
+{{- $raw := "" -}}
+{{- range hugo.Sites }}{{ range .Pages -}}
+  {{- range .Params.blocks }}{{ $types = $types | append .type }}{{ end -}}
+  {{- $raw = printf "%s\n%s" $raw .RawContent -}}
+{{- end }}{{ end -}}
+{{- $f = merge $f (dict "blocks" (gt (len $types) 0)) -}}
+{{- range slice "tagline" "cards" "banner" "logos" "content" "text" "features" "testimonials" "cta" "download" "featured_pages" -}}
+  {{- $f = merge $f (dict (printf "block-%s" (replace . "_" "-")) (in $types .)) -}}
+{{- end -}}
+{{- range slice "button" "icon" "download" -}}
+  {{- $f = merge $f (dict (printf "shortcode-%s" .) (ne (len (findRE (printf `\{\{[<%%]\s*%s[\s>%%]` .) $raw 1)) 0)) -}}
+{{- end -}}
+{{- $extras := false -}}
+{{- range site.Home.Params.slides }}{{ if or .text .buttons }}{{ $extras = true }}{{ end }}{{ end -}}
+{{- $f = merge $f (dict "slide-extras" $extras) -}}
+{{- return $f -}}

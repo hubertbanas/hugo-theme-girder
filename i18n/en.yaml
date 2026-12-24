@@ -48,3 +48,6 @@ lightbox_label: Photo viewer
 chart_data: Data
 chart_item: Item
 chart_value: Value
+
+# Blocks
+rating: 'Rated {{ .rating }} out of 5'

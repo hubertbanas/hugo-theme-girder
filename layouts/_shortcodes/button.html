@@ -1,0 +1,7 @@
+{{- /* A link shown as a button: {{< button link="/contact/" >}}Contact
+       us{{< /button >}}, or with label="…" instead of the inner text.
+       style: primary (the default) or default. */ -}}
+{{- $label := .Get "label" | default (strings.TrimSpace .Inner) -}}
+{{- if not $label }}{{ errorf "%s: the button shortcode needs a label" .Position }}{{ end -}}
+{{- if not (.Get "link") }}{{ errorf "%s: the button shortcode needs a link" .Position }}{{ end -}}
+{{- partial "buttons.html" (dict "buttons" (slice (dict "label" ($label | .Page.RenderString) "link" (.Get "link") "style" (.Get "style"))) "where" .Position) -}}

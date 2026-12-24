@@ -4,7 +4,8 @@
   // The home page hero (layouts/_partials/hero-carousel.html). Moves to the
   // next slide every data-interval ms. It stops while the pointer is over the
   // carousel or focus is inside it, while the pause button says so, and
-  // altogether for visitors who prefer reduced motion.
+  // altogether for visitors who prefer reduced motion, or when the page
+  // says so (data-autoplay="false": it starts paused).
   var MOVE_MS = 600;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -19,7 +20,7 @@
     var current = 0;
     var moving = false;
     var timer = null;
-    var pausedByUser = reduceMotion.matches;
+    var pausedByUser = reduceMotion.matches || root.dataset.autoplay === 'false';
     var hovered = false;
     var focused = false;
 

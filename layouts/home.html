@@ -10,93 +10,36 @@
        banner        a line of text in a full-width colored band
        logos         [{image, name, link, width, height}]: a grid of logos,
                      four to a row
-     and then the page's own content, if it has any. */}}
+     and then the page's own content, if it has any. Each is drawn by its
+     block partial (_partials/block/). Or, instead of those keys:
+       blocks        any blocks, in any order (see _partials/blocks.html),
+                     the page's content last unless a content block places
+                     it. */}}
 {{ define "main" }}
 <h1 class="sr-only">{{ site.Title }}</h1>
 {{ with .Params.slides }}{{ partial "hero-carousel.html" $ }}{{ end }}
 
-{{ with .Params.tagline }}
-<section class="tagline-band" aria-label="{{ T "intro_label" }}">
-  <div class="container">
-    <div class="tagline-band__inner">
-      <p class="tagline-band__text">{{ . }}</p>
-      {{ with $.Params.buttons }}
-        <div class="tagline-band__ctas">
-          {{ range . }}
-            {{ partial "anchor.html" (dict "dest" .link "content" .label "class" (printf "btn btn-%s" (.style | default "primary"))) }}
-          {{ end }}
-        </div>
-      {{ end }}
-    </div>
-  </div>
-</section>
-{{ end }}
+{{ with .Params.blocks }}
+{{ partial "blocks.html" (dict "page" $ "blocks" .) }}
+{{ else }}
+{{ with .Params.tagline }}{{ partial "block/tagline.html" (dict "page" $ "block" (dict "text" . "buttons" $.Params.buttons)) }}{{ end }}
 
 <div class="home-content">
   {{ if or .Params.featured .Params.cards }}
-    <div class="container">
-      <div class="home-grid">
-        {{ with .Params.featured }}
-          <div class="home-grid__cell home-grid__cell--featured">
-            {{ with .heading }}
-              <div class="home-widget">
-                <h2 class="home-grid__heading">{{ . }}</h2>
-              </div>
-            {{ end }}
-            {{ with .image }}
-              <div class="home-widget">
-                {{ $alt := $.Params.featured.alt | default "" }}
-                {{ $dark := and $.Params.featured.image_dark (ne (partialCached "color-scheme.html" $ "color-scheme").scheme "light") }}
-                {{ $img := partial "img.html" (dict "src" . "alt" $alt "class" (cond $dark "home-widget__img home-widget__img--light" "home-widget__img") "width" 360) }}
-                {{ if $dark }}
-                  {{ $img = printf "%s%s" $img (partial "img.html" (dict "src" $.Params.featured.image_dark "alt" $alt "class" "home-widget__img home-widget__img--dark" "width" 360)) | safeHTML }}
-                {{ end }}
-                {{ with $.Params.featured.link }}{{ partial "anchor.html" (dict "dest" . "content" $img) }}{{ else }}{{ $img }}{{ end }}
-              </div>
-            {{ end }}
-          </div>
-        {{ end }}
-        {{ with .Params.cards }}
-          <div class="home-grid__cell home-grid__cell--cards">
-            {{ range . }}
-              <div class="home-widget">{{ partial "card.html" . }}</div>
-            {{ end }}
-          </div>
-        {{ end }}
-      </div>
-    </div>
+    {{ partial "block/cards.html" (dict "page" $ "block" (dict "featured" .Params.featured "cards" .Params.cards)) }}
   {{ end }}
 
   {{ with .Params.banner }}
-    <div class="banner-band">
-      <div class="container">
-        <p class="banner-band__text">{{ . }}</p>
-      </div>
-    </div>
+    {{ partial "block/banner.html" (dict "page" $ "block" (dict "text" .)) }}
   {{ end }}
 
   {{ with .Params.logos }}
-    <div class="container">
-      <div class="home-grid home-grid--logos">
-        {{ range . }}
-          {{/* height only for an SVG (for a photo, img.html would crop to it) */}}
-          {{ $opts := dict "src" .image "alt" .name "class" "home-widget__img" "width" (.width | default 165) }}
-          {{ if strings.HasSuffix .image ".svg" }}{{ $opts = merge $opts (dict "height" .height) }}{{ end }}
-          {{ $img := partial "img.html" $opts }}
-          <div class="home-widget">
-            {{ with .link }}{{ partial "anchor.html" (dict "dest" . "content" $img) }}{{ else }}{{ $img }}{{ end }}
-          </div>
-        {{ end }}
-      </div>
-    </div>
+    {{ partial "block/logos.html" (dict "page" $ "block" (dict "logos" .)) }}
   {{ end }}
 
-  {{ with .Content }}
-    <div class="page-content">
-      <div class="container">{{ . }}</div>
-    </div>
-  {{ end }}
+  {{ partial "block/content.html" (dict "page" $) }}
 </div>
+{{ end }}
 {{ end }}
 
 {{ define "scripts" }}

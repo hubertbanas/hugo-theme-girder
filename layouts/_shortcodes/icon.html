@@ -1,0 +1,7 @@
+{{- /* An icon in the text, sized to it: {{< icon "telephone" >}} (any name
+       icon.html takes, or the path to an SVG under assets/). It's hidden
+       from screen readers; label="…" gives them a text instead, for an
+       icon that stands alone. */ -}}
+{{- $name := .Get 0 | default (.Get "name") -}}
+{{- if not $name }}{{ errorf "%s: the icon shortcode needs an icon name" .Position }}{{ end -}}
+<span class="icon-inline">{{ partial "icon.html" $name }}</span>{{ with .Get "label" }}<span class="sr-only">{{ . }}</span>{{ end -}}

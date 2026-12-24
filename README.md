@@ -11,6 +11,7 @@ A boxed, corporate [Hugo](https://gohugo.io/) theme for company sites: a hero ca
 - Boxed layout on a patterned background, with a title band and breadcrumbs on every page
 - Hero carousel: pauses on hover and focus, has a pause button, and doesn't move for visitors who prefer reduced motion
 - Navigation three levels deep, with dropdowns on desktop and a MENU button on phones
+- Content blocks on any page, in any order: icon boxes, testimonials, a call to action, downloads, featured pages, text; and shortcodes for buttons, icons and downloads
 - Page layouts: text beside a photo, quick-facts and link lists, figures, charts drawn from front-matter data, section listings, a photo gallery with a lightbox, and a contact page with an OpenStreetMap map
 - Responsive WebP images in several sizes, made by Hugo from your originals
 - Dark mode: follows the visitor's device, with an optional header button to pick automatic, light or dark (remembered, applied before the page is drawn); or the site stays light or dark for everyone
@@ -82,11 +83,12 @@ Menus: `main` is the navigation (up to three levels, with `parent`), `footer` th
 
 **Home page** (`content/_index.md`), all optional; see [the demo's](exampleSite/content/_index.md):
 
-- `slides`: the hero carousel, each `image` (under `assets/`), `kicker`, `heading`, `link`, `alt`; plus `slides_interval` (ms) and `slides_label`
+- `slides`: the hero carousel, each `image` (under `assets/`), `kicker`, `heading`, `link`, `alt`, and optionally `text` (Markdown) and `buttons` (`label`, `link`, `style`); plus `slides_interval` (ms), `slides_label`, and `slides_autoplay: false` to start paused (visitors press play)
 - `tagline` and `buttons` (`label`, `link`, `style` `primary` or `default`): the band under the hero
 - `featured` (`heading`, `image`, `image_dark` for the dark scheme, `link`, `alt`) and `cards` (`title`, `text`, `image`, `link`)
 - `banner`: a line of text in a band of the primary color
 - `logos`: a grid of logos (`image`, `name`, `link`, `width`, `height`)
+- or, instead of the five above, `blocks`: any [blocks](#blocks) in any order, the page's own content after them unless a `content` block places it
 
 **Pages and sections**, all optional:
 
@@ -97,6 +99,7 @@ Menus: `main` is the navigation (up to three levels, with `parent`), `footer` th
 - `logo_image`, `logo_link`, `logo_in_column`: a logo above the text
 - `justify`: `paragraphs` or `paragraphs-and-lists`
 - `list_pages: true` on a section: list its pages at the end
+- `blocks`: [blocks](#blocks) after the text
 
 **Layouts**: `layout: gallery` on a page bundle shows its photos (captions from `resources` titles; see [Projects](exampleSite/content/projects/index.md)), as square thumbnails four to a row; or, with `gallery_rows` (photos per row, the last number repeating: `[4, 3]` is four, then threes), in rows that fill the width, each photo `gallery_height` px tall (default 400). `layout: contact` shows the map and contact details.
 
@@ -128,6 +131,33 @@ Links in front matter and in Markdown may be page paths (`/services/`, `../histo
 `table: none` leaves out the table only where the chart shows every value: bar, column, split, pie and donut charts, and one-series line charts whose values fit side by side on a phone. Stacked charts (a part too narrow prints no value), line charts with several series (a scale, no values) and crowded one-series lines (only the first, last, highest and lowest values are printed) keep a closed table even then, so no value is shown only to screen readers.
 
 The build fails on a chart it can't draw (no title or data, a value that isn't a number, an unknown `type`, `palette` or `table`, a `highlight` that isn't a label), and warns when a split's percentages don't add up to 100.
+
+### Blocks
+
+A page's `blocks` is a list of parts to build it from, each with a `type`, drawn in order after the page's text (on the home page, under the hero). See [the demo's Blocks page](exampleSite/content/blocks/index.md).
+
+| `type`           | Shows                                                                                                                                                                   |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `text`           | `heading` and `text` (Markdown)                                                                                                                                         |
+| `features`       | A grid of `items`, each `icon` (see [Icons](#icons)), `title`, `text` (Markdown) and optional `link`; `columns` 2, 3 (default) or 4; optional `heading`                 |
+| `testimonials`   | Quotes side by side, `items` each `quote` (Markdown), `name`, `role` and optional `rating` (1 to 5 stars, read out as "Rated 4 out of 5"); optional `heading`           |
+| `cta`            | A band of the primary color with `heading`, `text` (Markdown) and `buttons` (`label`, `link`, `style` `primary` or `default`)                                           |
+| `download`       | A file to download in a box with its type and size: `file` (in the page's bundle, under `assets/`, or any path or URL, then without a size), `title`, `text` (Markdown) |
+| `featured_pages` | Other pages as cards, each its `image`, title and `description`: `pages` (paths such as `/services/consulting`), optional `heading`                                     |
+| `tagline`        | The home page's tagline band: `text` and `buttons`                                                                                                                      |
+| `cards`          | The home page's `featured` image beside its `cards` (as the home page keys)                                                                                             |
+| `banner`         | A line of `text` in a band of the primary color                                                                                                                         |
+| `logos`          | A grid of `logos`                                                                                                                                                       |
+| `content`        | Home page only: where the page's own content goes                                                                                                                       |
+
+A block with an `id` can be placed in the text instead, with `{{< block "id" >}}`; it then isn't repeated after the text. The `id` is also the block's HTML `id`, so `#id` links to it. The build fails on a block it can't draw (an unknown `type`, `columns` or `rating` out of range, a page that doesn't exist).
+
+Shortcodes for the text of any page:
+
+- `{{< button link="/contact/" >}}Contact us{{< /button >}}`: a link as a button; `style="default"` for the plain one
+- `{{< icon "telephone" >}}`: an icon the size of the text (any name or file from [Icons](#icons)); `label="…"` gives screen readers a text for an icon that stands alone
+- `{{< download file="brochure.pdf" title="Our brochure" />}}`: the download box, as the `download` block
+- `{{< block "id" >}}` and `{{< chart "id" >}}`: a block or chart from the page's front matter
 
 ## Customizing
 

@@ -1,0 +1,35 @@
+{{- /* Quotes from customers, side by side: heading (optional), items
+       [{quote (Markdown), name, role, rating (1 to 5, optional)}]. A
+       rating shows as stars, and reads as "Rated 4 out of 5". Params:
+       block, page. */ -}}
+{{- $page := .page -}}
+{{- with .block -}}
+{{- $count := len (.items | default slice) -}}
+<div class="container">
+  {{- with .heading }}
+  <h2 class="block__heading">{{ . }}</h2>
+  {{- end }}
+  <ul class="testimonials testimonials--{{ int (math.Min $count 3) }}">
+    {{- range .items }}
+    <li class="testimonials__item">
+      <figure class="testimonial">
+        {{- with .rating }}
+          {{- if not (in (slice 1 2 3 4 5) .) }}{{ errorf "%s: testimonials block: rating is 1 to 5, not %v" $page.Path . }}{{ end }}
+        <p class="testimonial__rating"><span class="sr-only">{{ T "rating" (dict "rating" .) }}</span>
+          {{- $rating := . }}
+          {{- range seq 5 }}<span class="testimonial__star{{ if gt . $rating }} testimonial__star--empty{{ end }}">{{ partial "icon.html" "star-fill" }}</span>{{ end -}}
+        </p>
+        {{- end }}
+        <blockquote class="testimonial__quote">{{ $page.RenderString (dict "display" "block") .quote }}</blockquote>
+        {{- if or .name .role }}
+        <figcaption class="testimonial__source">
+          {{- with .name }}<span class="testimonial__name">{{ . }}</span>{{ end -}}
+          {{- with .role }}<span class="testimonial__role">{{ . }}</span>{{ end -}}
+        </figcaption>
+        {{- end }}
+      </figure>
+    </li>
+    {{- end }}
+  </ul>
+</div>
+{{- end -}}

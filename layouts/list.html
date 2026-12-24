@@ -3,6 +3,6 @@
 <div class="page-content{{ with .Params.justify }} page-content--justify-{{ . }}{{ end }}">
   <div class="container">
     {{ partial "page-body.html" . }}
-  </div>
+  </div>{{ with .Params.blocks }}{{ partial "blocks.html" (dict "page" $ "blocks" .) }}{{ end }}
 </div>
 {{ end }}

@@ -1,0 +1,11 @@
+{{- /* Places one of the page's front-matter blocks in the text:
+       {{< block "team" >}} shows the block with id: team, which then isn't
+       repeated after the text (blocks.html). */ -}}
+{{- $id := .Get 0 -}}
+{{- if not $id }}{{ errorf "%s: the block shortcode needs a block id: {{< block \"id\" >}}" .Position }}{{ end -}}
+{{- $block := false -}}
+{{- with where (.Page.Params.blocks | default slice) "id" $id }}{{ $block = index . 0 }}{{ end -}}
+{{- if not $block }}{{ errorf "%s: no block with id %q in this page's blocks" .Position $id }}{{ end -}}
+{{- if eq $block.type "content" }}{{ errorf "%s: a content block can't go in the content" .Position }}{{ end -}}
+{{- .Page.Store.Set (printf "girder-block-%v" $id) true -}}
+{{ partial "block.html" (dict "block" $block "page" .Page "inline" true) }}
