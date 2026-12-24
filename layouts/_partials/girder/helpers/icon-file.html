@@ -5,7 +5,7 @@
          screen readers. Draw it in currentColor to follow the text color.
        - any other name: that Bootstrap Icons icon, from the vendored sprite
          (assets/third-party/bootstrap-icons/bootstrap-icons.svg, all 2,078
-         icons of 1.13.1). Only the icons a site uses end up in its pages. */ -}}
+         icons of 1.13.2). Only the icons a site uses end up in its pages. */ -}}
 {{- if strings.HasSuffix . ".svg" -}}
   {{- with resources.Get . -}}
     {{- $svg := .Content -}}

@@ -4,6 +4,7 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Bootstrap Icons 1.13.2. Its sprite, the only file of it the theme uses, is the same as 1.13.1's (the release changed the icon font), so the icons are as before.
 - Development: `npm run check:vendored`, in CI and `./site.sh check`, downloads each vendored library's release from the npm registry and fails unless every vendored file is the release's own, byte for byte (`versions.json` now lists each file and the file in the release it comes from). `npm run check:third-party` only checked that the version was written everywhere, so an update that left a file unreplaced, such as Bootstrap Icons' sprite, which doesn't state its version, would have passed.
 
 ## [0.14.0] - 2026-12-24
