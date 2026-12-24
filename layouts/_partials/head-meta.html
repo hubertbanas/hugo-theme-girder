@@ -5,7 +5,8 @@
 <meta name="description" content="{{ . }}">
 {{ end }}
 <link rel="canonical" href="{{ with partial "blog-pager.html" . }}{{ .URL | absURL }}{{ else }}{{ .Permalink }}{{ end }}">{{ if eq .Layout "blog" }}{{ with .OutputFormats.Get "rss" }}
-<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}: {{ $.Title }}" href="{{ .Permalink }}">{{ end }}{{ end }}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}: {{ $.Title }}" href="{{ .Permalink }}">{{ end }}{{ end }}{{ if .IsTranslated }}{{ range .AllTranslations }}
+<link rel="alternate" hreflang="{{ (partial "language.html" .Language).code }}" href="{{ .Permalink }}">{{ end }}{{ end }}
 {{ partial "share-meta.html" . -}}
 {{/* Icons from the site's static/ folder ([params] favicon, apple_touch_icon). */}}
 {{ with site.Params.favicon }}
@@ -15,11 +16,11 @@
 <link rel="apple-touch-icon" href="{{ . | relURL }}">
 {{ end }}
 
-{{/* The web fonts are declared in assets/scss/_fonts.scss. Every page uses
-     these two files at the top, so fetch them alongside the stylesheet
-     instead of after it. */}}
-{{ range slice "montserrat/montserrat-latin" "source-sans-pro/source-sans-pro-400-latin" }}
-  {{ with partial "asset.html" (printf "vendor/fonts/%s.woff2" .) }}
+{{/* The web fonts are declared in assets/scss/_fonts.scss (and the site's
+     own in site-fonts.html). Every page uses these files at the top, so
+     fetch them alongside the stylesheet instead of after it. */}}
+{{ range partial "font-preloads.html" . }}
+  {{ with . }}
 <link rel="preload" href="{{ .RelPermalink }}" as="font" type="font/woff2" crossorigin>
   {{ end }}
 {{ end }}

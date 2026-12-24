@@ -86,7 +86,7 @@ a {
 .skip-link {
   position: absolute;
   top: 10px;
-  left: 10px;
+  @include side(left, 10px);
   z-index: 100;
   padding: 10px 15px;
   background: $color-background;
@@ -230,7 +230,7 @@ main:focus {
     &::after {
       content: '';
       position: absolute;
-      left: 0;
+      @include side(left, 0);
       bottom: -1px;
       width: 30px;
       height: 3px;
@@ -246,7 +246,7 @@ main:focus {
   blockquote {
     margin: 20px 0;
     padding: 5px 20px;
-    border-left: 3px solid $color-primary;
+    @include side(border-left, 3px solid $color-primary);
     font-style: italic;
   }
 
@@ -260,7 +260,7 @@ main:focus {
       // Long words and paths wrap rather than widen the page on phones.
       overflow-wrap: anywhere;
       border-bottom: 1px solid $color-border;
-      text-align: left;
+      @include text-align(left);
     }
 
     th {

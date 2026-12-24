@@ -78,6 +78,7 @@
     "layouts/_partials/icon.html",
     "exampleSite/assets/images/**/*.svg"
   ],
+  "ignoreRegExpList": ["/[\\u0600-\\u06FF]+/gu"],
   "overrides": [
     {
       "filename": "layouts/**/*.html",

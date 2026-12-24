@@ -1,0 +1,4 @@
+{{- /* Whether the top bar shows the language links: the site has more than
+       one language, and [params] language_switcher isn't false. Returns
+       true or false. */ -}}
+{{- return (and (gt (len hugo.Sites) 1) (ne site.Params.language_switcher false)) -}}

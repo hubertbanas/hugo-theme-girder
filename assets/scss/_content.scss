@@ -71,8 +71,8 @@
   a {
     position: relative;
     display: block;
-    padding: 14px 20px 14px 0;
-    margin-right: 20px;
+    @include sides(padding, 14px, 20px, 14px, 0);
+    @include side(margin-right, 20px);
     font-weight: 700;
     color: $color-muted;
 
@@ -86,20 +86,29 @@
     &::after {
       content: '';
       position: absolute;
-      right: 0;
+      @include side(right, 0);
       width: 1px;
       height: 27px;
       background: $color-breadcrumb-chevron;
     }
 
+    // A chevron pointing to the next level: > (< in right-to-left pages).
     &::before {
       top: -2px;
       transform: rotate(-30deg);
+
+      @include rtl {
+        transform: rotate(30deg);
+      }
     }
 
     &::after {
       top: 21px;
       transform: rotate(30deg);
+
+      @include rtl {
+        transform: rotate(-30deg);
+      }
     }
   }
 }
@@ -116,8 +125,8 @@
     }
 
     a {
-      padding: 10px 10px 10px 0;
-      margin-right: 10px;
+      @include sides(padding, 10px, 10px, 10px, 0);
+      @include side(margin-right, 10px);
 
       &::before,
       &::after {
@@ -162,7 +171,7 @@
   // Same box as Leaflet's attribution, which replaces it.
   &__credit {
     position: absolute;
-    right: 0;
+    @include side(right, 0);
     bottom: 0;
     margin: 0;
     padding: 0 5px;
@@ -214,7 +223,7 @@
 
 // Each detail line starts with a 16px icon.
 .contact-details__icon {
-  margin-right: 5px;
+  @include side(margin-right, 5px);
   line-height: 27px;
   color: $color-muted;
 
@@ -265,8 +274,8 @@
 @media (min-width: 768px) {
   .page-logo--in-column {
     max-width: calc((100% - 60px) / 3);
-    margin-left: auto;
-    margin-right: auto;
+    @include side(margin-left, auto);
+    @include side(margin-right, auto);
   }
 }
 

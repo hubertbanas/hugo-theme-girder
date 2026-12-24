@@ -13,7 +13,10 @@
 
      Web fonts: their files are published with a hash in their names
      (asset.html), so their URLs go in as hugo:vars too (font-<file name>,
-     see _fonts.scss).
+     see _fonts.scss). [params.fonts] heading and body replace the font
+     stacks (font-heading, font-body; system = true: the device's own
+     fonts), and each of its files gets an @font-face rule, after the
+     stylesheet (site-fonts.html).
 
      Chart colors: [params.charts] colors and colors_dark, up to six each, as
      chart-light-1 … and chart-dark-1 … (_charts.scss's custom palette).
@@ -97,6 +100,18 @@
 {{ range resources.Match "vendor/fonts/*/*.woff2" }}
   {{ $vars = merge $vars (dict (printf "font-%s" (path.BaseName .Name)) (css.Quoted (partial "asset.html" .Name).RelPermalink)) }}
 {{ end }}
+{{ $fonts := site.Params.fonts | default dict }}
+{{ if and (isset $fonts "system") (not (in (slice true false) $fonts.system)) }}{{ errorf "[params.fonts] system is true or false, not %v" $fonts.system }}{{ end }}
+{{ $system := "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" }}
+{{ range $role := slice "heading" "body" }}
+  {{ with or (index $fonts $role) (cond (eq $fonts.system true) $system "") }}
+    {{ $vars = merge $vars (dict (printf "font-%s" $role) (css.Unquoted .)) }}
+  {{ end }}
+{{ end }}
 {{ $options := dict "transpiler" "dartsass" "vars" $vars "outputStyle" "compressed" "targetPath" "css/main.css" }}
-{{ $css := resources.Get "scss/main.scss" | css.Sass $options | resources.Fingerprint }}
+{{ $css := resources.Get "scss/main.scss" | css.Sass $options }}
+{{ with partial "site-fonts.html" . }}
+  {{ $css = slice $css (resources.FromString "css/site-fonts.css" .) | resources.Concat "css/main.css" }}
+{{ end }}
+{{ $css = $css | resources.Fingerprint }}
 {{ return $css }}

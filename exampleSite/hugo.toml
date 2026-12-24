@@ -3,6 +3,7 @@
 #   hugo server --source exampleSite --themesDir ../..
 baseURL = "https://example.org/"
 title = "Girder"
+defaultContentLanguage = "en"
 theme = "hugo-theme-girder"
 # Look for the theme in the folder above the repo, which is the repo itself.
 themesDir = "../.."
@@ -310,3 +311,93 @@ disableKinds = []
     name = "Theme on GitHub"
     url = "https://github.com/hubertbanas/hugo-theme-girder"
     weight = 2
+
+# Two languages: English, and a short Arabic version (written right to
+# left) of the home, About, Values and Contact pages (content/*.ar.md),
+# which shows the top bar's language links and the mirrored layout. Each
+# language's params and menus replace the ones above for its pages; the
+# theme's texts in Arabic are in i18n/ar.yaml.
+[languages.en]
+  label = "English"
+  weight = 1
+
+[languages.ar]
+  label = "العربية"
+  direction = "rtl"
+  weight = 2
+
+  [languages.ar.params]
+    description = "غيردر، قالب Hugo لمواقع الشركات. محتوى تجريبي."
+    copyright = "© {year} شركة غيردر التجريبية. كل المحتوى نص تجريبي."
+
+    # A number in right-to-left text: between \u2066 and \u2069 (Unicode's
+    # left-to-right isolate), so "555 0100" isn't shown as "0100 555".
+    [languages.ar.params.topbar]
+      text = "نص تجريبي لشعار الشركة: اتصل على **\u2066555 0100\u2069**"
+
+    [[languages.ar.params.header_info]]
+      icon = "telephone"
+      title = "555 0100"
+      text = "من الاثنين إلى الجمعة"
+      link = "tel:5550100"
+    [[languages.ar.params.header_info]]
+      icon = "clock"
+      title = "8:00 ص - 5:00 م"
+      text = "السبت والأحد مغلق"
+
+    [languages.ar.params.contact]
+      heading = "اتصل بنا"
+      title = "المكتب الرئيسي"
+      address = ["شركة غيردر التجريبية", "123 شارع المثال", "المدينة النموذجية 00000"]
+      email = "hello@example.com"
+      hours = ["من الاثنين إلى الجمعة 8:00 ص - 5:00 م", "السبت والأحد مغلق"]
+      [[languages.ar.params.contact.phones]]
+        label = "هاتف"
+        number = "555 0100"
+      [[languages.ar.params.contact.phones]]
+        label = "فاكس"
+        number = "555 0199"
+        icon = "fax"
+
+    [languages.ar.params.map]
+      lat = 51.47788
+      lng = -0.00147
+      zoom = 15
+      title = "المكتب الرئيسي"
+      label = "خريطة المكتب الرئيسي"
+
+    [languages.ar.params.footer]
+      credit = "صُنع باستخدام [Hugo](https://gohugo.io/) وGirder"
+      [[languages.ar.params.footer.columns]]
+        heading = "شركة غيردر التجريبية"
+        text = "نص تجريبي: سطر أو سطران عن الشركة وعملها ومكانها."
+      [[languages.ar.params.footer.columns]]
+        heading = "اتصل بنا"
+        contact = true
+      [[languages.ar.params.footer.columns]]
+        heading = "تابعنا"
+        social = true
+
+  [languages.ar.menus]
+    [[languages.ar.menus.main]]
+      name = "الرئيسية"
+      pageRef = "/"
+      weight = 10
+    [[languages.ar.menus.main]]
+      identifier = "about"
+      name = "من نحن"
+      pageRef = "/about"
+      weight = 40
+    [[languages.ar.menus.main]]
+      name = "قيمنا"
+      pageRef = "/about/values"
+      parent = "about"
+      weight = 1
+    [[languages.ar.menus.main]]
+      name = "اتصل بنا"
+      pageRef = "/contact"
+      weight = 60
+    [[languages.ar.menus.topbar]]
+      name = "اتصل بنا"
+      pageRef = "/contact"
+      weight = 1

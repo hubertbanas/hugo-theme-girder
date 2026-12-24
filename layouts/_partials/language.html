@@ -1,0 +1,13 @@
+{{- /* A language's name (label), code (for lang and hreflang) and
+       direction ("rtl" or ""), from a .Language. Hugo 0.158 renamed these
+       (LanguageName, LanguageCode and LanguageDirection became Label,
+       Locale and Direction, and later releases drop the old names), so this
+       reads whichever the running Hugo has. Returns a dict. */ -}}
+{{- $l := . -}}
+{{- $out := dict -}}
+{{- if ge hugo.Version "0.158.0" -}}
+  {{- $out = dict "label" $l.Label "code" ($l.Locale | default $l.Lang) "direction" $l.Direction -}}
+{{- else -}}
+  {{- $out = dict "label" $l.LanguageName "code" ($l.LanguageCode | default $l.Lang) "direction" $l.LanguageDirection -}}
+{{- end -}}
+{{- return (merge $out (dict "label" ($out.label | default $l.Lang))) -}}

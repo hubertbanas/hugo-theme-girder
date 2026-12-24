@@ -1,0 +1,20 @@
+{{- /* @font-face rules for the site's own font files: [[params.fonts.files]],
+       each with family (the name its stack uses), file (a .woff2, .woff or
+       .ttf under assets/), weight (400, or a range for a variable font:
+       "100 900"), style (normal), unicode_range (only for those
+       characters, like the CSS property) and preload (true: fetched with
+       the page, for the one or two files every page uses). Returns the CSS,
+       or "" without files. */ -}}
+{{- $fonts := site.Params.fonts | default dict -}}
+{{- $faces := slice -}}
+{{- range $fonts.files -}}
+  {{- if not (and .family .file) }}{{ errorf "[[params.fonts.files]]: each needs a family and a file under assets/, not %v" . }}{{ end -}}
+  {{- $file := resources.Get .file -}}
+  {{- if not $file }}{{ errorf "[[params.fonts.files]]: no file %q under assets/" .file }}{{ end -}}
+  {{- $format := index (dict "woff2" "woff2" "woff" "woff" "ttf" "truetype" "otf" "opentype") (strings.TrimPrefix "." (path.Ext .file)) -}}
+  {{- if not $format }}{{ errorf "[[params.fonts.files]]: %q isn't a .woff2, .woff, .ttf or .otf file" .file }}{{ end -}}
+  {{- $face := printf "font-family:%q;font-style:%s;font-weight:%s;font-display:swap;src:url(%q) format(%q)" .family (.style | default "normal") (string (.weight | default 400)) ($file | resources.Fingerprint).RelPermalink $format -}}
+  {{- with .unicode_range }}{{ $face = printf "%s;unicode-range:%s" $face . }}{{ end -}}
+  {{- $faces = $faces | append (printf "@font-face{%s}" $face) -}}
+{{- end -}}
+{{- return (delimit $faces "\n") -}}

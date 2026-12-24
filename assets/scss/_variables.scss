@@ -4,6 +4,8 @@
 // scheme while the page is open: _colors.scss sets them, for the light and
 // the dark scheme, from the site's [params.colors] and [params.colors_dark].
 @use 'sass:color';
+@use 'sass:map';
+@use 'sass:meta';
 @use 'hugo:vars' as hugo;
 
 $color-primary: var(--color-primary);
@@ -36,8 +38,84 @@ $color-white: #ffffff;
 // least 4.5:1 there, even over a white photo).
 $color-primary-on-dark: color.scale(hugo.$light-primary, $lightness: 60%);
 
-$font-body: 'Source Sans Pro', Helvetica, Arial, sans-serif;
-$font-heading: 'Montserrat', Helvetica, Arial, sans-serif;
+// Left and right. A site whose languages all run left to right gets the
+// rules as written (margin-left, left, text-align: left); a site with a
+// right-to-left language (features.html's rtl) gets their logical forms
+// instead (margin-inline-start, inset-inline-start, text-align: start),
+// which are the same in left-to-right pages and mirrored in right-to-left
+// ones (<html dir="rtl">). Write every one-sided rule with these.
+$-logical: (
+  'left': 'inset-inline-start',
+  'right': 'inset-inline-end',
+  'margin-left': 'margin-inline-start',
+  'margin-right': 'margin-inline-end',
+  'padding-left': 'padding-inline-start',
+  'padding-right': 'padding-inline-end',
+  'border-left': 'border-inline-start',
+  'border-right': 'border-inline-end',
+  'border-left-color': 'border-inline-start-color',
+  'border-right-color': 'border-inline-end-color',
+);
+$-rtl: hugo.$feature-rtl == 'true';
+
+// One side's property: side(margin-left, 10px).
+@mixin side($property, $value) {
+  @if not map.has-key($-logical, $property) {
+    @error 'side(): no logical form for #{$property}';
+  }
+  @if $-rtl {
+    #{map.get($-logical, $property)}: $value;
+  } @else {
+    #{$property}: $value;
+  }
+}
+
+// text-align: left or right.
+@mixin text-align($side) {
+  @if $-rtl {
+    text-align: if($side == left, start, end);
+  } @else {
+    text-align: $side;
+  }
+}
+
+// margin or padding with four sides: sides(padding, 14px, 20px, 14px, 0).
+@mixin sides($property, $top, $right, $bottom, $left) {
+  @if $-rtl {
+    #{$property}-block: $top $bottom;
+    #{$property}-inline: $left $right;
+  } @else {
+    #{$property}: $top $right $bottom $left;
+  }
+}
+
+// border-radius with four corners, from the top left, clockwise.
+@mixin radius($top-left, $top-right, $bottom-right, $bottom-left) {
+  @if $-rtl {
+    border-start-start-radius: $top-left;
+    border-start-end-radius: $top-right;
+    border-end-end-radius: $bottom-right;
+    border-end-start-radius: $bottom-left;
+  } @else {
+    border-radius: $top-left $top-right $bottom-right $bottom-left;
+  }
+}
+
+// What changes in right-to-left pages beyond the sides (a slide's motion,
+// an arrow's direction): only on a site with a right-to-left language.
+@mixin rtl {
+  @if $-rtl {
+    [dir='rtl'] & {
+      @content;
+    }
+  }
+}
+
+// The fonts: the bundled ones (_fonts.scss), unless [params.fonts] sets a
+// stack (main-css.html hands it in as font-body or font-heading).
+$-site: meta.module-variables('hugo');
+$font-body: map.get($-site, 'font-body') or ('Source Sans Pro', Helvetica, Arial, sans-serif);
+$font-heading: map.get($-site, 'font-heading') or ('Montserrat', Helvetica, Arial, sans-serif);
 
 // Below this width the header turns into the phone layout (MENU button).
 $breakpoint-mobile: 991px;
@@ -103,8 +181,8 @@ $hero-ratio: hugo.$hero-ratio;
   }
 
   &__link--next {
-    margin-left: auto;
-    text-align: right;
+    @include side(margin-left, auto);
+    @include text-align(right);
   }
 
   &__label {

@@ -130,7 +130,7 @@
 }
 
 .navbar__toggle-text {
-  padding-right: 10px;
+  @include side(padding-right, 10px);
   font-family: $font-heading;
   font-size: 14px;
   font-weight: 700;
@@ -143,7 +143,7 @@
   display: block;
   width: 18px;
   height: 15px;
-  margin-left: 3px;
+  @include side(margin-left, 3px);
   fill: currentColor;
 }
 
@@ -171,7 +171,7 @@
     &:not(:last-child) .navbar__link::after {
       content: '';
       position: absolute;
-      right: 0;
+      @include side(right, 0);
       top: 50%;
       margin-top: -8px;
       width: 1px;
@@ -203,8 +203,8 @@
     justify-content: center;
     background: none;
     border: none;
-    padding: 8px 4px 8px 0;
-    margin-left: -14px;
+    @include sides(padding, 8px, 4px, 8px, 0);
+    @include side(margin-left, -14px);
     color: $color-muted;
     font-size: 14px;
     font-weight: 700;
@@ -222,7 +222,7 @@
     padding: 0;
     position: absolute;
     top: 100%;
-    left: 0;
+    @include side(left, 0);
     min-width: 180px;
     z-index: 20;
 
@@ -268,7 +268,7 @@
 
   &__submenu--nested {
     top: 0;
-    left: 100%;
+    @include side(left, 100%);
   }
 
   &__subitem--dropdown:hover > &__submenu--nested,
@@ -282,7 +282,7 @@
     justify-content: flex-start;
     width: auto;
     order: 0;
-    margin-left: auto;
+    @include side(margin-left, auto);
   }
 
   .navbar__toggle {
@@ -336,7 +336,7 @@
   }
 
   .navbar__item:last-child {
-    margin-right: -4px;
+    @include side(margin-right, -4px);
   }
 
   .navbar__submenu {
@@ -374,7 +374,7 @@
   }
 
   .social-icons {
-    margin-left: 0;
+    @include side(margin-left, 0);
     padding: 25px 0 40.5px;
   }
 
@@ -468,7 +468,7 @@
   }
 
   .navbar__link {
-    padding: 6px 10px 6px 0;
+    @include sides(padding, 6px, 10px, 6px, 0);
     background: none;
     color: $color-muted;
   }
@@ -518,16 +518,16 @@
   // The third level is listed, indented again, under its parent.
   .navbar__submenu--nested {
     display: block;
-    padding: 0 0 0 10px;
+    @include sides(padding, 0, 0, 0, 10px);
   }
 
   .navbar__caret {
     position: absolute;
     top: 0;
-    right: -9px;
+    @include side(right, -9px);
     width: 35px;
     height: 33px;
-    margin-left: 0;
+    @include side(margin-left, 0);
     padding: 0;
     background: $color-primary;
     color: $color-white;

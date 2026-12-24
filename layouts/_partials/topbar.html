@@ -1,5 +1,6 @@
 {{- /* The top bar, above the logo: [params.topbar] text (Markdown, one
-       line: a tagline, a phone number) and the links of the "topbar" menu.
+       line: a tagline, a phone number), the links of the "topbar" menu,
+       and the links to the site's other languages (language-switcher.html).
        Nothing unless the site has one of them (topbar-used.html). */ -}}
 {{- if partialCached "topbar-used.html" . "topbar-used" -}}
 <div class="topbar">
@@ -16,6 +17,7 @@
       </ul>
     </nav>
     {{- end }}
+    {{- partial "language-switcher.html" . }}
   </div>
 </div>
 {{- end -}}

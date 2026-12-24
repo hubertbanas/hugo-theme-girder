@@ -115,15 +115,15 @@ $ink-dark: #1a1a1a;
 
     .container {
       width: auto;
-      padding-right: 0;
-      padding-left: 0;
+      @include side(padding-right, 0);
+      @include side(padding-left, 0);
     }
 
     .banner-band .container,
     .tagline-band .container,
     .cta-band .container {
-      padding-right: 20px;
-      padding-left: 20px;
+      @include side(padding-right, 20px);
+      @include side(padding-left, 20px);
     }
   }
 
@@ -492,7 +492,7 @@ $ink-dark: #1a1a1a;
 // button.
 @if hugo.$feature-shortcode-button == 'true' {
   .page-content .btn {
-    margin: 5px 5px 5px 0;
+    @include sides(margin, 5px, 5px, 5px, 0);
     text-decoration: none;
   }
 }
