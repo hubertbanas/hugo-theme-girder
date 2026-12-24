@@ -1,0 +1,392 @@
+// Page and site layout options. Each is in the stylesheet only when the
+// site uses it (main-css.html's feature-* flags):
+//   title band       title_band small or none, title_image, subtitle
+//                    (page-title.html)
+//   sidebar          sidebar, sidebar_blocks (with-sidebar.html)
+//   page box         [params] width = "wide", background = "none" or a
+//                    picture
+//   blank pages      layout: blank, and its countdown (blank.html)
+@use 'hugo:vars' as hugo;
+@use 'variables' as *;
+
+$on-photo: #ffffff;
+$on-photo-muted: #e8e8e8;
+$photo-shade: rgb(0 0 0 / 55%);
+
+// A photo filling its box behind the text, darkened so white text reads on
+// it: the box gets position: relative, the photo and the shade sit under
+// everything else.
+@mixin photo-behind($image-class) {
+  position: relative;
+  overflow: hidden;
+  background-color: $color-dark;
+
+  .#{$image-class} {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: $photo-shade;
+  }
+}
+
+// A smaller title band: less room above and below, a smaller title.
+@if hugo.$feature-title-band-small == 'true' {
+  .page-header--small {
+    padding: 52px 0 16px;
+
+    h1 {
+      font-size: 24px;
+      line-height: 28px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+      padding: 14px 0 15px;
+    }
+  }
+}
+
+// A line under the title.
+@if hugo.$feature-subtitle == 'true' {
+  .page-header__subtitle,
+  .page-title__subtitle {
+    margin: 8px 0 0;
+    color: $color-muted;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .page-header__subtitle {
+    text-align: center;
+  }
+}
+
+// A photo behind the title band.
+@if hugo.$feature-title-image == 'true' {
+  .page-header--image {
+    @include photo-behind('page-header__image');
+
+    .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      color: $on-photo;
+    }
+
+    .page-header__subtitle {
+      color: $on-photo-muted;
+    }
+  }
+}
+
+// No title band: the breadcrumb bar tucks up under the menu bar in its
+// place, and the title opens the content.
+@if hugo.$feature-title-band-none == 'true' {
+  @media (min-width: #{$breakpoint-mobile + 1}) {
+    .breadcrumb-bar--top {
+      position: relative;
+      z-index: 1;
+      margin-top: -37px;
+      padding-top: 37px;
+    }
+  }
+
+  .page-title {
+    padding-top: 60px;
+
+    @media (max-width: $breakpoint-mobile) {
+      padding-top: 30px;
+    }
+  }
+
+  .page-title__heading {
+    margin: 0;
+    font-size: 30px;
+    line-height: 33px;
+  }
+
+  // The content follows the title 30px below it, not 60px below the
+  // breadcrumb bar.
+  .page-title + .page-content > .container > p:first-child,
+  .page-title + .page-content > .container > ul:first-child,
+  .page-title + .page-content > .container > h2:first-child,
+  .page-title + .page-content > .container > .prose-with-photo:first-child,
+  .page-title + .page-content > .container > .with-sidebar:first-child {
+    margin-top: 30px;
+  }
+}
+
+// The page's body beside a sidebar: side by side on desktop (the sidebar
+// 270px wide), the sidebar below the body on smaller screens.
+@if hugo.$feature-sidebar == 'true' {
+  .with-sidebar {
+    display: grid;
+    gap: 60px 30px;
+
+    @media (min-width: #{$breakpoint-mobile + 1}) {
+      grid-template-columns: minmax(0, 1fr) 270px;
+      grid-template-areas: 'main side';
+
+      &--left {
+        grid-template-columns: 270px minmax(0, 1fr);
+        grid-template-areas: 'side main';
+      }
+
+      // Named areas only here: below this width there are none, and the
+      // two would share one cell.
+      .with-sidebar__main {
+        grid-area: main;
+      }
+
+      .sidebar {
+        grid-area: side;
+      }
+    }
+
+    &__main {
+      min-width: 0;
+
+      > :first-child,
+      > .prose-with-photo:first-child {
+        margin-top: 0;
+      }
+    }
+  }
+
+  .page-content > .container > .with-sidebar:first-child {
+    margin-top: 60px;
+  }
+
+  .sidebar {
+    min-width: 0;
+  }
+
+  .sidebar-block + .sidebar-block {
+    margin-top: 40px;
+  }
+
+  .page-content .sidebar-block__heading {
+    margin-top: 0;
+    font-size: 16px;
+  }
+
+  // A list of links, one to a row, the current page marked by a bar in the
+  // primary color and bold text (not color alone).
+  .page-content .sidebar-nav {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li + li {
+      border-top: 1px solid $color-border;
+    }
+
+    a {
+      display: block;
+      padding: 8px 0 8px 12px;
+      border-left: 3px solid transparent;
+      color: $color-text;
+      font-size: 14px;
+      line-height: 20px;
+      text-decoration: none;
+
+      &:hover {
+        color: $color-link;
+        text-decoration: underline;
+      }
+
+      &[aria-current='page'] {
+        border-left-color: $color-primary;
+        font-weight: 700;
+      }
+    }
+  }
+}
+
+// The page's box as wide as the window, without its shadow.
+@if hugo.$feature-wide == 'true' {
+  .boxed-container {
+    width: auto;
+    box-shadow: none;
+  }
+}
+
+// Behind the page's box: the plain backdrop color, or a picture.
+@if hugo.$feature-background-none == 'true' {
+  body {
+    background-image: none;
+  }
+} @else if hugo.$feature-background-image == 'true' {
+  body {
+    background: $color-backdrop url(hugo.$background-image) center / cover no-repeat fixed;
+  }
+}
+
+// A page on its own (layout: blank): its content centred in the window,
+// on a darkened photo if it has one.
+@if hugo.$feature-blank == 'true' {
+  .blank-page {
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    padding: 60px 0;
+    text-align: center;
+
+    &__inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    &__brand {
+      margin: 0 0 40px;
+      font-family: $font-heading;
+      font-size: 24px;
+      font-weight: 700;
+
+      a {
+        display: inline-block;
+        color: $color-text;
+        text-decoration: none;
+      }
+    }
+
+    &__logo {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    // logo and logo_dark, each in its scheme.
+    &__logo--dark {
+      display: none;
+
+      @include dark {
+        display: block;
+      }
+    }
+
+    &__logo--light {
+      @include dark {
+        display: none;
+      }
+    }
+
+    &__title {
+      margin: 0;
+      font-size: 36px;
+      line-height: 1.2;
+    }
+
+    &__subtitle {
+      margin: 12px 0 0;
+      color: $color-muted;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    &__content {
+      max-width: 640px;
+      margin: 30px auto 0;
+      color: $color-muted;
+
+      a {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .blank-page--image {
+    @include photo-behind('blank-page__image');
+
+    --color-focus: #{$on-photo};
+    color: $on-photo;
+
+    .blank-page__title,
+    .blank-page__brand a {
+      color: $on-photo;
+    }
+
+    .blank-page__subtitle,
+    .blank-page__content {
+      color: $on-photo-muted;
+    }
+
+    .blank-page__content a {
+      color: $on-photo;
+    }
+  }
+}
+
+// The countdown on a blank page: the date, and boxes for the days, hours,
+// minutes and seconds left (assets/js/countdown.js).
+@if hugo.$feature-countdown == 'true' {
+  .countdown {
+    margin-top: 30px;
+
+    &__date {
+      margin: 0;
+      font-weight: 700;
+    }
+
+    &__units {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
+
+      &[hidden] {
+        display: none;
+      }
+    }
+
+    &__unit {
+      min-width: 80px;
+      padding: 12px 8px;
+      border: 1px solid $color-border;
+      border-radius: 2px;
+      background: $color-surface;
+    }
+
+    &__value {
+      display: block;
+      color: $color-text;
+      font-family: $font-heading;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    &__label {
+      display: block;
+      color: $color-muted;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .blank-page--image & {
+      &__unit {
+        border-color: rgb(255 255 255 / 25%);
+        background: rgb(0 0 0 / 35%);
+      }
+
+      &__value,
+      &__label {
+        color: $on-photo;
+      }
+    }
+  }
+}

@@ -51,3 +51,12 @@ chart_value: Value
 
 # Blocks
 rating: 'Rated {{ .rating }} out of 5'
+
+# Sidebar
+sidebar_label: Related
+
+# Countdown (layout: blank)
+countdown_days: Days
+countdown_hours: Hours
+countdown_minutes: Minutes
+countdown_seconds: Seconds

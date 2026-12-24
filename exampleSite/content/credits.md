@@ -1,6 +1,7 @@
 ---
 title: Credits
 description: Where the demo's photos and the theme's libraries come from.
+title_band: none
 ---
 
 ## Photos

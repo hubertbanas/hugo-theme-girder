@@ -6,11 +6,11 @@
 <body>
   <a class="skip-link" href="#main">{{ T "skip_link" }}</a>
   <div class="boxed-container">
-    {{ partial "header.html" . }}
+    {{ if ne .Layout "blank" }}{{ partial "header.html" . }}{{ end }}
     <main id="main" tabindex="-1">
       {{ block "main" . }}{{ end }}
     </main>
-    {{ partial "footer.html" . }}
+    {{ if ne .Layout "blank" }}{{ partial "footer.html" . }}{{ end }}
   </div>
   {{ partial "scripts.html" . }}
   {{ block "scripts" . }}{{ end }}{{ partial "hooks/body-end.html" . }}

@@ -1,0 +1,26 @@
+{{- /* The page's body beside a sidebar, from front matter:
+       sidebar         left or right (the default)
+       sidebar_blocks  what's in it, in order (default: section_nav), each
+                       a type:
+         section_nav   the pages of this page's section, this one marked
+         text          heading, text (Markdown)
+         links         heading, links [{title, link}]
+         download      file, title, text (see download-box.html)
+         contact       heading, and the details from [params.contact]
+     On phones and tablets the sidebar follows the body. A section's
+     cascade can set these for all its pages. Called by page.html and
+     list.html when either is set. */ -}}
+{{- $side := .Params.sidebar | default "right" -}}
+{{- if not (in (slice "left" "right") $side) }}{{ errorf "%s: sidebar is left or right, not %q" .Path $side }}{{ end -}}
+{{- $blocks := .Params.sidebar_blocks | default (slice (dict "type" "section_nav")) -}}
+<div class="with-sidebar with-sidebar--{{ $side }}">
+  <div class="with-sidebar__main">
+    {{ partial "page-body.html" . }}
+  </div>
+  <aside class="sidebar" aria-label="{{ T "sidebar_label" }}">
+    {{- range $blocks }}
+    {{ partial "sidebar-block.html" (dict "block" . "page" $) }}
+    {{- end }}
+  </aside>
+</div>
+{{- /* chomp trailing newline */ -}}

@@ -363,7 +363,10 @@ $ink-dark: #1a1a1a;
 
 // A file to download: an icon for its type, the link, and its type and
 // size (the download block and shortcode).
-@if hugo.$feature-block-download == 'true' or hugo.$feature-shortcode-download == 'true' {
+@if hugo.$feature-block-download == 'true' or
+  hugo.$feature-shortcode-download == 'true' or
+  hugo.$feature-sidebar-download == 'true'
+{
   .download {
     display: flex;
     align-items: flex-start;

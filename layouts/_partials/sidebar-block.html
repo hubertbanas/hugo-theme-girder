@@ -1,0 +1,40 @@
+{{- /* One block in a page's sidebar (see with-sidebar.html). Params:
+       block, page. */ -}}
+{{- $page := .page -}}
+{{- $type := .block.type | default "" -}}
+{{- $types := slice "section_nav" "text" "links" "download" "contact" -}}
+{{- if not (in $types $type) }}{{ errorf "%s: sidebar block type %q isn't one of %s" $page.Path $type (delimit $types ", ") }}{{ end -}}
+{{- with .block -}}
+<section class="sidebar-block sidebar-block--{{ replace $type "_" "-" }}">
+  {{- if eq $type "section_nav" }}
+    {{- $section := $page.CurrentSection }}
+    {{- if $section.IsHome }}{{ $section = $page }}{{ end }}
+  <h2 class="sidebar-block__heading">{{ .heading | default $section.LinkTitle }}</h2>
+  <nav aria-label="{{ .heading | default $section.LinkTitle }}">
+    <ul class="sidebar-nav">
+      <li>{{ if eq $section $page }}<a href="{{ $section.RelPermalink }}" aria-current="page">{{ $section.LinkTitle }}</a>{{ else }}<a href="{{ $section.RelPermalink }}">{{ $section.LinkTitle }}</a>{{ end }}</li>
+      {{- range $section.Pages }}
+      <li>{{ if eq . $page }}<a href="{{ .RelPermalink }}" aria-current="page">{{ .LinkTitle }}</a>{{ else }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</li>
+      {{- end }}
+    </ul>
+  </nav>
+  {{- else }}
+    {{- with .heading }}
+  <h2 class="sidebar-block__heading">{{ . }}</h2>
+    {{- end }}
+    {{- if eq $type "text" }}
+  {{ with .text }}{{ $page.RenderString (dict "display" "block") . }}{{ end }}
+    {{- else if eq $type "links" }}
+  <ul class="sidebar-nav">
+      {{- range .links }}
+    <li>{{ partial "anchor.html" (dict "dest" .link "content" .title) }}</li>
+      {{- end }}
+  </ul>
+    {{- else if eq $type "download" }}
+  {{ partial "download-box.html" (dict "page" $page "file" .file "title" .title "text" .text) }}
+    {{- else if eq $type "contact" }}
+  {{ partial "contact-details.html" . }}
+    {{- end }}
+  {{- end }}
+</section>
+{{- end -}}

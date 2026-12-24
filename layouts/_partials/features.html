@@ -8,7 +8,16 @@
                          the block shortcode (_blocks.scss)
          shortcode-<name>  a page uses that shortcode (button, icon,
                          download)
-         slide-extras    a home page slide has text or buttons */ -}}
+         slide-extras    a home page slide has text or buttons
+         title-band-small, title-band-none, title-image, subtitle
+                         a page's title band options (page-title.html)
+         sidebar, sidebar-download
+                         a page has a sidebar (with-sidebar.html), and one
+                         with a download block
+         wide, background-none, background-image
+                         [params] width and background
+         blank, countdown  a page with layout: blank, and one with a
+                         countdown (blank.html) */ -}}
 {{- $footer := site.Params.footer | default dict -}}
 {{- $f := dict
   "topbar" (partialCached "topbar-used.html" . "topbar-used")
@@ -30,6 +39,37 @@
 {{- range slice "button" "icon" "download" -}}
   {{- $f = merge $f (dict (printf "shortcode-%s" .) (ne (len (findRE (printf `\{\{[<%%]\s*%s[\s>%%]` .) $raw 1)) 0)) -}}
 {{- end -}}
+{{- $bands := slice (site.Params.title_band | default "normal") -}}
+{{- $titleImage := ne (site.Params.title_image | default "") "" -}}
+{{- $subtitle := false -}}
+{{- $sidebar := false -}}
+{{- $sidebarDownload := false -}}
+{{- $blank := false -}}
+{{- $countdown := false -}}
+{{- range hugo.Sites }}{{ range .Pages -}}
+  {{- with .Params.title_band }}{{ $bands = $bands | append . }}{{ end -}}
+  {{- with .Params.title_image }}{{ $titleImage = true }}{{ end -}}
+  {{- with .Params.subtitle }}{{ $subtitle = true }}{{ end -}}
+  {{- if or .Params.sidebar .Params.sidebar_blocks }}{{ $sidebar = true }}{{ end -}}
+  {{- range .Params.sidebar_blocks }}{{ if eq .type "download" }}{{ $sidebarDownload = true }}{{ end }}{{ end -}}
+  {{- if eq .Layout "blank" }}{{ $blank = true }}{{ with .Params.countdown }}{{ $countdown = true }}{{ end }}{{ end -}}
+{{- end }}{{ end -}}
+{{- $width := site.Params.width | default "boxed" -}}
+{{- if not (in (slice "boxed" "wide") $width) }}{{ errorf "[params] width is boxed or wide, not %q" $width }}{{ end -}}
+{{- $background := site.Params.background | default "pattern" -}}
+{{- $f = merge $f (dict
+  "title-band-small" (in $bands "small")
+  "title-band-none" (in $bands "none")
+  "title-image" $titleImage
+  "subtitle" $subtitle
+  "sidebar" $sidebar
+  "sidebar-download" $sidebarDownload
+  "wide" (eq $width "wide")
+  "background-none" (eq $background "none")
+  "background-image" (not (in (slice "pattern" "none") $background))
+  "blank" $blank
+  "countdown" $countdown
+) -}}
 {{- $extras := false -}}
 {{- range site.Home.Params.slides }}{{ if or .text .buttons }}{{ $extras = true }}{{ end }}{{ end -}}
 {{- $f = merge $f (dict "slide-extras" $extras) -}}
