@@ -1,0 +1,73 @@
+{{/* Pie and donut marks (chart.html): the parts as slices of a 200px
+     circle, clockwise from the top, 2px apart (a stroke of background
+     color), then a legend with every value beside it (below it where
+     there's no room). A pie's slice prints its value (19px bold, as in
+     split.html) where the arc it sits on is long enough for it. A donut is
+     a ring (the hole 60% across, the ring 40px wide: too narrow for those
+     values, so it prints none) and can show center and center_label in its
+     middle, as HTML over the hole.
+
+     The SVG keeps its size (204px) on every screen, so its text does too. */}}
+{{ $r := 100.0 }}
+{{ $hole := 0.0 }}
+{{ $labelR := 62.0 }}
+{{ if eq .type "donut" }}{{ $hole = 60.0 }}{{ end }}
+{{ $labels := slice }}
+<div class="chart__pie">
+  <div class="chart__disc">
+    <svg viewBox="-102 -102 204 204" width="204" height="204" focusable="false">
+      {{- $start := 0.0 -}}
+      {{- range $i, $item := .items -}}
+        {{- $value := index .values 0 -}}
+        {{- if gt $value 0 -}}
+          {{- $share := div $value $.sum -}}
+          {{- $end := add $start $share -}}
+          {{- $class := printf "chart__mark--%d chart__part" (add $i 1) -}}
+          {{- if ge $share 0.9999 -}}
+            {{- if gt $hole 0 -}}
+              <path class="{{ $class }}" fill-rule="evenodd" d="M0 -{{ $r }}A{{ $r }} {{ $r }} 0 1 1 0 {{ $r }}A{{ $r }} {{ $r }} 0 1 1 0 -{{ $r }}M0 -{{ $hole }}A{{ $hole }} {{ $hole }} 0 1 0 0 {{ $hole }}A{{ $hole }} {{ $hole }} 0 1 0 0 -{{ $hole }}Z"></path>
+            {{- else -}}
+              <circle class="{{ $class }}" r="{{ $r }}"></circle>
+            {{- end -}}
+          {{- else -}}
+            {{/* Angles from the top, clockwise: 2πt - π/2. */}}
+            {{- $a0 := mul math.Pi (sub (mul 2 $start) 0.5) -}}
+            {{- $a1 := mul math.Pi (sub (mul 2 $end) 0.5) -}}
+            {{- $large := cond (gt $share 0.5) 1 0 -}}
+            {{- $outer := printf "M%.2f %.2fA%v %v 0 %d 1 %.2f %.2f" (mul $r (math.Cos $a0)) (mul $r (math.Sin $a0)) $r $r $large (mul $r (math.Cos $a1)) (mul $r (math.Sin $a1)) -}}
+            {{- $inner := "L0 0" -}}
+            {{- if gt $hole 0 -}}
+              {{- $inner = printf "L%.2f %.2fA%v %v 0 %d 0 %.2f %.2f" (mul $hole (math.Cos $a1)) (mul $hole (math.Sin $a1)) $hole $hole $large (mul $hole (math.Cos $a0)) (mul $hole (math.Sin $a0)) -}}
+            {{- end -}}
+            <path class="{{ $class }}" d="{{ $outer }}{{ $inner }}Z"></path>
+          {{- end -}}
+          {{/* The value, at the middle of the slice, where the arc there is
+               long enough: 11.4px a character, 10px to spare. */}}
+          {{- $text := index .texts 0 -}}
+          {{- $mid := mul math.Pi (sub (add $start $end) 0.5) -}}
+          {{- if and (eq $hole 0.0) (ge (mul $share 2 math.Pi $labelR) (add 10 (mul 11.4 (len $text)))) -}}
+            {{- $labels = $labels | append (dict "i" (add $i 1) "text" $text "x" (mul $labelR (math.Cos $mid)) "y" (mul $labelR (math.Sin $mid))) -}}
+          {{- end -}}
+          {{- $start = $end -}}
+        {{- end -}}
+      {{- end -}}
+      {{- range $labels -}}
+        <text class="chart__ink--{{ .i }}" x="{{ printf "%.2f" .x }}" y="{{ printf "%.2f" .y }}" text-anchor="middle" dominant-baseline="central">{{ .text }}</text>
+      {{- end -}}
+    </svg>
+    {{ if or .center .center_label }}
+      <div class="chart__center">
+        {{ with .center }}<span class="chart__center-value">{{ . }}</span>{{ end }}
+        {{ with .center_label }}<span class="chart__center-label">{{ . }}</span>{{ end }}
+      </div>
+    {{ end }}
+  </div>
+  <ul class="chart__legend chart__legend--side">
+    {{ range $i, $item := .items }}
+      <li>
+        <svg width="12" height="12" focusable="false"><rect class="chart__mark--{{ add $i 1 }}" width="12" height="12" rx="2"></rect></svg>
+        <span>{{ .label }} <span class="chart__value">{{ index .texts 0 }}</span></span>
+      </li>
+    {{ end }}
+  </ul>
+</div>
