@@ -159,10 +159,16 @@ table {
     text-shadow: none !important;
   }
 
+  // What's only for using the page on a screen: the menu, the carousel's
+  // arrows and pause button, and the map's zoom buttons. The optional
+  // parts' controls (the top bar's links, the project filter) are hidden
+  // in their own files.
   .navbar,
   .social-icons,
   .navbar__toggle,
-  .hero__controls {
+  .carousel__control,
+  .carousel__pause,
+  .leaflet-control-zoom {
     display: none !important;
   }
 

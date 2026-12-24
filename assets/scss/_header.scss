@@ -648,6 +648,13 @@
       @include side(margin-left, 0);
     }
   }
+
+  // On paper, the bar's text without its links.
+  @media print {
+    .topbar__nav {
+      display: none !important;
+    }
+  }
 }
 
 // The top bar's links to the site's other languages, after its menu: the
@@ -689,6 +696,12 @@
 
     .language-switcher__list {
       justify-content: center;
+    }
+  }
+
+  @media print {
+    .language-switcher {
+      display: none !important;
     }
   }
 }

@@ -18,6 +18,10 @@
     &[hidden] {
       display: none;
     }
+
+    @media print {
+      display: none !important;
+    }
   }
 
   .projects__filter-button {

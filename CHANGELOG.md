@@ -4,6 +4,7 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Printing: the carousel's arrows and pause button, the map's zoom buttons, the top bar's links and language links, and the project filter's buttons are left off the page. The print stylesheet hid the carousel's controls under a class name it no longer has, so they printed.
 - `justify`, `blocks` and `sidebar` (with `sidebar_blocks`) now work on a page of any layout: gallery, contact, projects, project, blog, search, and the categories and tags pages, which left out some or all of them before. **A site that sets them in a `cascade` sees them on more pages**: a sidebar in the home page's `cascade`, say, now also shows on the contact, search, gallery and project pages and on every category and tag page. To keep a page out, set `sidebar: false` (new), `blocks: []` or `justify: false` on it, or limit the cascade with Hugo's `target`. Beside a sidebar, the contact page's details fill the column instead of their centered one. Every layout draws its body through one new partial, `girder/content.html`, and keeps its own part in the layout file. A site that sets none of these, on a page or in a cascade, sees no change.
 - `sidebar: false` turns off the sidebar a section's `cascade` gives a page; it stopped the build before.
 
