@@ -14,6 +14,9 @@
                         in one bar
                       stacked: a bar per item, each cut into its series
                         (2 to 6), e.g. staff by discipline per year
+                      pie: one whole cut into 2 to 6 slices, beside a
+                        legend; donut: the same as a ring, with center
+                        (and center_label) in its middle
        data           a list of {label, value}; with series (line, stacked)
                       {label, values}, a value per series. Values are
                       numbers of 0 or more.
@@ -26,6 +29,9 @@
                       header)
        percent        stacked: every bar full width, its parts as shares of
                       it, instead of bars as long as their totals
+       center, center_label
+                      donut: a short text in the middle (e.g. "67%") and a
+                      line under it (e.g. "with a degree")
        highlight      bar and column: a label, or a list of them, drawn in
                       the palette's first color; the others go grey
        prefix, unit   printed before and after each value, e.g. "$", "%"
@@ -52,7 +58,7 @@
                       shortcode
 
      Screen readers get the title and every value as the chart's name. Bar,
-     column and split charts show every value; the others don't always, so
+     column, split, pie and donut charts show every value; the others don't always, so
      table: none still gives them a closed table there: stacked charts
      (narrow parts print no value), lines with several series (a scale, no
      values) and one-series lines whose values would be crowded on a phone
@@ -67,8 +73,8 @@
 {{ with $page.File }}{{ $file = .Path }}{{ end }}
 {{ $where := printf "%s: chart %q" $file ($c.title | default "") }}
 {{ $type := $c.type | default "bar" }}
-{{ if not (in (slice "bar" "column" "line" "split" "stacked") $type) }}
-  {{ errorf "%s: type %q; use bar, column, line, split or stacked" $where $type }}
+{{ if not (in (slice "bar" "column" "line" "split" "stacked" "pie" "donut") $type) }}
+  {{ errorf "%s: type %q; use bar, column, line, split, stacked, pie or donut" $where $type }}
 {{ end }}
 {{ if not $c.title }}{{ errorf "%s: no title" $where }}{{ end }}
 {{ $settings := site.Params.charts | default dict }}
@@ -146,6 +152,10 @@
 {{ $prefix := $c.prefix | default "" }}
 {{ $unit := $c.unit | default "" }}
 
+{{ if and (or $c.center $c.center_label) (ne $type "donut") }}
+  {{ errorf "%s: center only goes with donut" $where }}
+{{ end }}
+
 {{/* Highlighted items (bar and column). */}}
 {{ $highlight := slice }}
 {{ with $c.highlight }}
@@ -190,10 +200,10 @@
 {{ end }}
 
 {{ $parts := 1 }}
-{{ if eq $type "split" }}
+{{ if in (slice "split" "pie" "donut") $type }}
   {{ $parts = len $items }}
   {{ if or (lt $parts 2) (gt $parts 6) }}
-    {{ errorf "%s: a split needs 2 to 6 parts, not %d" $where $parts }}
+    {{ errorf "%s: a %s needs 2 to 6 parts, not %d" $where $type $parts }}
   {{ end }}
   {{ if le $sum 0 }}{{ errorf "%s: the parts add up to 0" $where }}{{ end }}
   {{ if and (eq $unit "%") (gt (math.Abs (sub $sum 100)) 0.5) }}
@@ -257,13 +267,14 @@
 {{ $ctx := dict
   "where" $where "items" $items "series" $series "scale" $scale "sum" $sum
   "decimals" $decimals "prefix" $prefix "unit" $unit "table" $table
+  "center" ($c.center | default "") "center_label" ($c.center_label | default "") "type" $type
   "emphasis" (gt (len $highlight) 0) "percent" (eq $c.percent true) "labeled" $labeled
 }}
 
 <figure class="chart chart--{{ $type }} {{ $class }}">
   <figcaption class="chart__title">{{ $c.title }}</figcaption>
   <div class="chart__plot chart__plot--{{ $type }}" role="img" aria-label="{{ $c.title }}. {{ delimit $spoken `; ` }}">
-    {{ partial (printf "chart/%s.html" $type) $ctx }}
+    {{ partial (printf "chart/%s.html" (cond (eq $type "donut") "pie" $type)) $ctx }}
   </div>
   {{ with $c.note }}
     <p class="chart__note">{{ . | $page.RenderString }}</p>

@@ -1,8 +1,8 @@
 // Charts drawn from data (layouts/_partials/chart.html and chart/): bar,
-// column, line, split (one whole cut into parts) and stacked. The text
-// (labels, values, legend) is HTML where it can be; the marks are SVGs
-// sized and placed by their attributes, so nothing needs inline styles or
-// JavaScript.
+// column, line, split (one whole cut into parts), stacked, pie and donut.
+// The text (labels, values, legend) is HTML where it can be; the marks are
+// SVGs sized and placed by their attributes, so nothing needs inline styles
+// or JavaScript.
 //
 // Colors come in palettes, as custom properties on the chart's <figure>
 // (--chart-1 … --chart-6, one per part), for the light and the dark scheme:
@@ -20,9 +20,9 @@
 // the build below it (see check()). Every value is also printed as text, so
 // no chart depends on color alone (WCAG 1.4.1).
 //
-// A value printed inside a split segment is large text (19px bold) in white
-// or near-black, whichever contrasts more with the segment; under 3:1 (WCAG
-// 1.4.3 for large text) it isn't printed there. The legend gives it anyway.
+// A value printed inside a split, stacked or pie part is large text (19px
+// bold) in white or near-black, whichever contrasts more with the part;
+// under 3:1 (WCAG 1.4.3 for large text) it isn't printed there.
 @use 'sass:color';
 @use 'sass:list';
 @use 'sass:map';
@@ -375,7 +375,8 @@ $vars: meta.module-variables('hugo');
 }
 
 .chart__split,
-.chart__stacked {
+.chart__stacked,
+.chart__pie {
   text {
     font-size: 19px;
     font-weight: 700;
@@ -389,6 +390,45 @@ $vars: meta.module-variables('hugo');
   .chart .chart__stacked text {
     display: none;
   }
+}
+
+// Pie and donut: the circle at its own size (204px), the legend beside it,
+// or under it where there's no room; a donut's center text over its hole
+// (120px across).
+.chart__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 30px;
+}
+
+.chart__disc {
+  position: relative;
+  flex: none;
+  width: 204px;
+  height: 204px;
+}
+
+.chart__center {
+  position: absolute;
+  inset: 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.chart__center-value {
+  font-family: $font-heading;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.chart__center-label {
+  color: $color-muted;
+  font-size: 12px;
 }
 
 // Line: three SVG layers over one plot area (line.html), the labels in a
@@ -465,6 +505,12 @@ $vars: meta.module-variables('hugo');
   // Above a line or stacked chart, naming its series.
   &--top {
     margin: 0 0 12px;
+  }
+
+  // Beside a pie or donut, one part to a line.
+  &--side {
+    flex-direction: column;
+    margin: 0;
   }
 
   li {

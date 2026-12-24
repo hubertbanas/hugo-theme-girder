@@ -57,6 +57,28 @@ charts:
     data:
       - { label: '2021', values: [53, 32, 15] }
       - { label: '2025', values: [51, 33, 16] }
+  - type: pie
+    title: Revenue by service
+    palette: categorical
+    unit: '%'
+    label_heading: Service
+    value_heading: Revenue
+    data:
+      - { label: Structural design, value: 41 }
+      - { label: Project management, value: 27 }
+      - { label: Inspection, value: 19 }
+      - { label: Consulting, value: 13 }
+  - type: donut
+    title: Staff by qualification
+    unit: '%'
+    center: '79%'
+    center_label: with a degree
+    label_heading: Qualification
+    value_heading: Staff
+    data:
+      - { label: Master's degree, value: 34 }
+      - { label: Bachelor's degree, value: 45 }
+      - { label: Other, value: 21 }
   - type: split
     title: Staff by years of service
     unit: '%'
@@ -95,4 +117,5 @@ Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. The other cha
 - A column chart with one year highlighted, its data table open
 - Two line charts: one series with a value at each point, and three series from a CSV file, with a scale and dollar amounts
 - Two stacked charts: bars as long as their totals (from a CSV file), and bars as shares
+- A pie in the categorical palette, and a donut in shades of the primary color with a figure in its middle
 - Two splits: one in shades of the primary color (parts in an order), one in the categorical palette (parts with none) and without a data table
