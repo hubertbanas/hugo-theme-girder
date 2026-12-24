@@ -2,6 +2,8 @@
 title: History
 description: Sed ut perspiciatis unde omnis iste natus error.
 weight: 1
+title_image: images/hero/steel-bridge.jpg
+subtitle: Lorem ipsum dolor sit amet since 1990.
 image: images/pages/concrete-fins.jpg
 intro: |
   ## Since 1990

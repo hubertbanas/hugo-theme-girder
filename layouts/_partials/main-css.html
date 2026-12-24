@@ -84,6 +84,15 @@
 {{ range $key, $on := $features }}
   {{ $vars = merge $vars (dict (printf "feature-%s" $key) (cond $on "true" "false")) }}
 {{ end }}
+{{/* [params] background: a picture under assets/ behind the page's box,
+     as background-image (_layout.scss), at most 1920px wide. */}}
+{{ $background := site.Params.background | default "pattern" }}
+{{ if not (in (slice "pattern" "none") $background) }}
+  {{ $img := resources.Get $background }}
+  {{ if not $img }}{{ errorf "[params] background is pattern, none or a picture under assets/, not %q" $background }}{{ end }}
+  {{ if and (ne $img.MediaType.SubType "svg") (gt $img.Width 1920) }}{{ $img = $img.Resize "1920x webp q75" }}{{ end }}
+  {{ $vars = merge $vars (dict "background-image" (css.Quoted ($img | resources.Fingerprint).RelPermalink)) }}
+{{ end }}
 {{ $vars = merge $vars (dict "hero-ratio" (div (float (site.Params.hero_height | default 580)) (site.Params.hero_width | default 1920))) }}
 {{ range resources.Match "vendor/fonts/*/*.woff2" }}
   {{ $vars = merge $vars (dict (printf "font-%s" (path.BaseName .Name)) (css.Quoted (partial "asset.html" .Name).RelPermalink)) }}

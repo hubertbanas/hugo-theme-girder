@@ -28,22 +28,9 @@
         {{- end }}
       </ul>
       {{- end }}
-      {{- if .contact }}{{ with site.Params.contact }}
-        {{- with .address }}
-      <p>{{ delimit . "<br>" | safeHTML }}</p>
-        {{- end }}
-        {{- with .phones }}
-      <p>
-          {{- range $i, $phone := . }}{{ if $i }}<br>{{ end }}{{ .label }}: <a href="tel:{{ replaceRE `[^0-9+]` `` .number }}">{{ .number }}</a>{{ end -}}
-      </p>
-        {{- end }}
-        {{- with .email }}
-      <p><span class="sr-only">{{ T "contact_email" }}: </span><a href="mailto:{{ . }}">{{ . }}</a></p>
-        {{- end }}
-        {{- with .hours }}
-      <p><span class="sr-only">{{ T "contact_hours" }}: </span>{{ delimit . "<br>" | safeHTML }}</p>
-        {{- end }}
-      {{- end }}{{ end }}
+      {{- if .contact }}
+      {{ partial "contact-details.html" . }}
+      {{- end }}
       {{- if .social }}
       <ul class="footer-columns__links">
         {{- range site.Params.social }}

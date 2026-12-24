@@ -1,0 +1,77 @@
+{{/* layout: blank. A page on its own, without the header, menu and footer:
+     a "coming soon" or campaign page. The logo ([params] logo, or the
+     site's title), the page's title and subtitle, an optional countdown,
+     and its content, centred on the page's title_image (darkened) or the
+     page's background. Front matter:
+       countdown   a date and time (2027-03-01T09:00:00-05:00): the days,
+                   hours, minutes and seconds left to it
+                   (assets/js/countdown.js; without scripts, and once it's
+                   past, just the date) */}}
+{{ define "main" }}
+{{- $src := site.Params.title_image -}}
+{{- if isset .Params "title_image" }}{{ $src = .Params.title_image }}{{ end -}}
+{{- $image := false -}}
+{{- with $src -}}
+  {{- $image = or ($.Resources.Get .) (resources.Get .) -}}
+  {{- if not $image }}{{ errorf "%s: title_image: no file %q in the page's bundle or under assets/" $.Path . }}{{ end -}}
+{{- end }}
+<div class="blank-page{{ if $image }} blank-page--image{{ end }}">
+  {{- with $image }}
+  {{ partial "img.html" (dict "image" . "alt" "" "class" "blank-page__image" "widths" (slice 640 1024 1536 1920) "sizes" "100vw" "eager" true) }}
+  {{- end }}
+  <div class="container blank-page__inner">
+    <p class="blank-page__brand">
+      {{- with site.Params.logo }}
+        {{- /* On the darkened photo, logo_dark (made for dark backgrounds)
+               alone; otherwise both, each shown in its scheme, as in the
+               header. */}}
+        {{- $sources := slice . }}
+        {{- $classes := slice "blank-page__logo" }}
+        {{- with site.Params.logo_dark }}
+          {{- if $image }}{{ $sources = slice . }}
+          {{- else if ne (partialCached "color-scheme.html" $ "color-scheme").scheme "light" }}
+            {{- $sources = $sources | append . }}
+            {{- $classes = slice "blank-page__logo blank-page__logo--light" "blank-page__logo blank-page__logo--dark" }}
+          {{- end }}
+        {{- end }}
+        {{- $imgs := "" }}
+        {{- range $i, $src := $sources }}
+          {{- $opts := dict "src" $src "alt" site.Title "width" (site.Params.logo_width | default 200) "class" (index $classes $i) "eager" true }}
+          {{- if strings.HasSuffix $src ".svg" }}{{ $opts = merge $opts (dict "height" site.Params.logo_height) }}{{ end }}
+          {{- $imgs = printf "%s%s" $imgs (partial "img.html" $opts) }}
+        {{- end }}
+      {{ partial "anchor.html" (dict "dest" "/" "content" ($imgs | safeHTML)) }}
+      {{- else }}
+      {{ partial "anchor.html" (dict "dest" "/" "content" site.Title) }}
+      {{- end }}
+    </p>
+    <h1 class="blank-page__title">{{ .Title }}</h1>
+    {{- with .Params.subtitle }}
+    <p class="blank-page__subtitle">{{ . }}</p>
+    {{- end }}
+    {{- with .Params.countdown }}
+      {{- $t := time . }}
+    <div class="countdown" data-countdown="{{ $t.Format "2006-01-02T15:04:05Z07:00" }}">
+      <p class="countdown__date"><time datetime="{{ $t.Format "2006-01-02T15:04:05Z07:00" }}">{{ $t | time.Format ":date_long" }}, {{ $t | time.Format ":time_short" }}</time></p>
+      {{/* The ticking numbers are for the eye; the date says the same to a
+           screen reader without a change every second. */}}
+      <ul class="countdown__units" aria-hidden="true" hidden>
+        {{- range slice "days" "hours" "minutes" "seconds" }}
+        <li class="countdown__unit"><span class="countdown__value" data-unit="{{ . }}">0</span><span class="countdown__label">{{ T (printf "countdown_%s" .) }}</span></li>
+        {{- end }}
+      </ul>
+    </div>
+    {{- end }}
+    {{- with .Content }}
+    <div class="blank-page__content">{{ . }}</div>
+    {{- end }}
+  </div>
+</div>
+{{ end }}
+
+{{ define "scripts" }}
+{{ with .Params.countdown }}
+  {{ $countdown := partial "script.html" "countdown" }}
+<script src="{{ $countdown.RelPermalink }}" integrity="{{ $countdown.Data.Integrity }}"></script>
+{{ end }}
+{{ end }}

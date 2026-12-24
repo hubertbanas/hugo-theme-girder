@@ -4,6 +4,12 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Title band: `title_band` (site-wide, or per page) `small` for a shorter band or `none` for no band (the title then opens the content); `title_image`, a photo behind the band, darkened so the title reads on it; and `subtitle`, a line under the title.
+- Sidebars: `sidebar` (`left` or `right`) puts a column beside a page's text on desktop, and below it on smaller screens. `sidebar_blocks` fills it: `section_nav` (the section's pages, the current one marked), `text`, `links`, `download` and `contact`. A section's `cascade` gives all its pages the same sidebar.
+- `[params] width = "wide"`: the page as wide as the window, instead of a box; `background`: `none` for a plain background, or a picture under `assets/`, instead of the pattern.
+- `layout: blank`: a page on its own, without the header, menu and footer, for a "coming soon" or campaign page, on a photo if it has a `title_image`; `countdown` adds the days, hours, minutes and seconds left to a date.
+- Fixed: the README's settings table was split in two, so its last rows showed as plain text.
+
 ## [0.6.0] - 2026-12-24
 
 - Every text the theme prints is in `i18n/en.yaml`, so a site can change any of them, or translate the theme, with its own `i18n/<language>.yaml`; the scripts' texts too (the slides' pause button, the color-scheme button, the photo viewer). A multilingual site gets each script once per language. English output doesn't change.

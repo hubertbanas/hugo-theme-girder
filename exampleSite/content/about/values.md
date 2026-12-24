@@ -3,6 +3,9 @@ title: Values
 description: Temporibus autem quibusdam et aut officiis debitis.
 weight: 2
 justify: paragraphs-and-lists
+title_band: small
+subtitle: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+sidebar: left
 ---
 
 ## What we believe in

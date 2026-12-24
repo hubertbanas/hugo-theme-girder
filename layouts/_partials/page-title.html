@@ -1,6 +1,47 @@
-<div class="page-header">
+{{- /* The page's title band and breadcrumb bar. Front matter (each also a
+       site-wide default in [params], which a page's own value replaces):
+         title_band   normal (the default), small (a shorter band, a smaller
+                      title) or none (no band: the title opens the page's
+                      content, under the breadcrumb bar)
+         title_image  a photo behind the band (a file under assets/, or one
+                      in the page's bundle), darkened so the title reads on
+                      it; title_image: "" on a page turns a site-wide one
+                      off
+         subtitle     a line under the title */ -}}
+{{- $band := .Params.title_band | default site.Params.title_band | default "normal" -}}
+{{- if not (in (slice "normal" "small" "none") $band) }}{{ errorf "%s: title_band is normal, small or none, not %q" .Path $band }}{{ end -}}
+{{- $src := site.Params.title_image -}}
+{{- if isset .Params "title_image" }}{{ $src = .Params.title_image }}{{ end -}}
+{{- $image := false -}}
+{{- with $src -}}
+  {{- $image = or ($.Resources.Get .) (resources.Get .) -}}
+  {{- if not $image }}{{ errorf "%s: title_image: no file %q in the page's bundle or under assets/" $.Path . }}{{ end -}}
+{{- end -}}
+{{- $subtitle := .Params.subtitle -}}
+{{- if eq $band "none" -}}
+<div class="breadcrumb-bar breadcrumb-bar--top">
+  <div class="container">
+    {{ partial "breadcrumb.html" . }}
+  </div>
+</div>
+<div class="page-title">
+  <div class="container">
+    <h1 class="page-title__heading">{{ .Title }}</h1>
+    {{- with $subtitle }}
+    <p class="page-title__subtitle">{{ . }}</p>
+    {{- end }}
+  </div>
+</div>
+{{- else -}}
+<div class="page-header{{ if eq $band "small" }} page-header--small{{ end }}{{ if $image }} page-header--image{{ end }}">
+  {{- with $image }}
+  {{ partial "img.html" (dict "image" . "alt" "" "class" "page-header__image" "widths" (slice 640 1024 1536 1920) "sizes" "(max-width: 1230px) 100vw, 1230px" "eager" true) }}
+  {{- end }}
   <div class="container">
     <h1>{{ .Title }}</h1>
+    {{- with $subtitle }}
+    <p class="page-header__subtitle">{{ . }}</p>
+    {{- end }}
   </div>
 </div>
 <div class="breadcrumb-bar">
@@ -8,3 +49,4 @@
     {{ partial "breadcrumb.html" . }}
   </div>
 </div>
+{{- end }}
