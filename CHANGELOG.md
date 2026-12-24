@@ -4,6 +4,9 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Requirements: Hugo 0.166.0 or later. The README and `theme.toml` said 0.146.0, but since 0.6.0 the theme has used template features older Hugo versions don't have (`hugo.Sites`, and since 0.8.0 a `return` inside an `if`), so they couldn't build it. The module's `hugoVersion` says 0.166.0 too, so an older Hugo now warns that the theme isn't compatible with it before the template error.
+- `theme.toml`: the description, tags and features list cover what the theme does now (blocks, sidebars, projects, the blog, search, charts, dark mode, several languages), and new screenshots of the demo's home page in `images/`.
+
 ## [0.12.0] - 2026-12-24
 
 - Contact page: its phone numbers are `tel:` links, so a phone can call them with a tap, as they already were in the footer and the sidebar. A fax number (`icon = "fax"`) is plain text everywhere now, the footer and sidebar too, since nobody can call it. Both places write a number the same way (`girder/phone.html`).
