@@ -9,6 +9,7 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 - `[params.share]`: Open Graph and X card tags for the preview a shared page gets, with a picture cropped to 1200 x 630 (the page's `share_image`, its `image` or first slide, or the site's `image`). Off unless `enabled = true`.
 - Hooks: `layouts/_partials/hooks/head-end.html` and `body-end.html` in a site add its own HTML at the end of every page's `<head>` and `<body>` (analytics, a script), without copying `baseof.html`.
 - Fixed: a home page without `slides` failed the build.
+- Fixed: a page that opens with text beside a photo (`image`) started 30px below the breadcrumb bar, where other pages start 60px below; it now starts 60px below too.
 - `[params.topbar]`: a bar above the logo with a line of text and the links of a `topbar` menu.
 - `[[params.header_info]]`: boxes beside the logo, each an icon, a title, a line of text and an optional link (a phone number, opening hours, the address).
 - `sticky_nav = true`: the menu bar stays at the top of the window as the page scrolls, at desktop widths. A small script sets it up; without scripts the header scrolls away as before. The sides of the menu bar are filled only while it's held at the top, so at rest the hero and the title band still tuck up under the bar.

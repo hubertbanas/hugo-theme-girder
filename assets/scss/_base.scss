@@ -209,11 +209,12 @@ main:focus {
     text-decoration: underline;
   }
 
-  // Pages that open with plain prose or a list start 60px below the
-  // breadcrumb bar.
+  // Pages that open with plain prose, a list, or text beside a photo
+  // start 60px below the breadcrumb bar.
   > .container > p:first-child,
   > .container > ul:first-child,
-  > .container > h2:first-child {
+  > .container > h2:first-child,
+  > .container > .prose-with-photo:first-child {
     margin-top: 60px;
   }
 
