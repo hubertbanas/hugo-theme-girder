@@ -295,11 +295,21 @@
 
   .navbar__link {
     padding: 27px 30px;
+  }
 
-    &:hover {
-      border-top: 3px solid $color-primary;
-      padding-top: 24px;
-    }
+  // The bar of the primary color over a link while it's hovered, and over
+  // a link with a submenu while the pointer or the keyboard focus is
+  // anywhere in it, so the bar stays while visitors move down its submenu.
+  .navbar__link:hover,
+  .navbar__item--dropdown:hover > .navbar__link,
+  .navbar__item--dropdown:focus-within > .navbar__link {
+    border-top: 3px solid $color-primary;
+    padding-top: 24px;
+  }
+
+  .navbar__item--dropdown:hover > .navbar__link,
+  .navbar__item--dropdown:focus-within > .navbar__link {
+    color: $color-text;
   }
 
   // On desktop a submenu opens on hover and on keyboard focus, so the
