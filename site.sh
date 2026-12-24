@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Preview and build the theme's demo site (exampleSite/) with Hugo in Docker.
-# Usage: ./site.sh {start|stop|restart|status|logs|build|build-minimal|build-min|compare|check|help}
+# Usage: ./site.sh {start|stop|restart|status|logs|build|build-minimal|build-min|compare|test|check|help}
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -118,6 +118,16 @@ compare() {
   node scripts/compare-builds.mjs "$tmp/before" "$tmp/after"
 }
 
+browser_tests() {
+  # tests/browser/: the demo's build (exampleSite/public/) in Chromium. The
+  # browser is Playwright's own, downloaded once into its cache, which other
+  # projects share: without the variable, installing could delete theirs.
+  [ -f exampleSite/public/index.html ] || { echo "No build yet: ./site.sh build" >&2; exit 1; }
+  [ -d node_modules ] || npm ci --no-audit --no-fund
+  PLAYWRIGHT_SKIP_BROWSER_GC=1 npx playwright install --only-shell chromium
+  SITE_URL="$SITE_URL" npm run test:browser -- "$@"
+}
+
 case "${1:-help}" in
   start)
     if running; then
@@ -164,11 +174,15 @@ case "${1:-help}" in
   compare)
     compare "${2:-}"
     ;;
+  test)
+    shift
+    browser_tests "$@"
+    ;;
   check)
     # What CI runs: format, lint, spelling, the private-terms scan, the
     # vendored libraries against their releases (needs the network), then
     # the demo's and the test site's builds and the checks on their output,
-    # and the builds with the minimum Hugo. Needs Node 22+ for the tools.
+    # the browser tests, and the builds with the minimum Hugo. Needs Node 22+ for the tools.
     command -v npm >/dev/null || { echo "npm not found (Node 22+ is needed)." >&2; exit 1; }
     [ -d node_modules ] || npm ci --no-audit --no-fund
     npm run check
@@ -178,6 +192,7 @@ case "${1:-help}" in
     SITE_URL="$SITE_URL" npm run check:build
     build_minimal
     SITE_URL="$SITE_URL" SITE_DIR=tests/minimal npm run check:build
+    browser_tests
     build_min
     echo "All checks passed."
     ;;
@@ -194,7 +209,8 @@ case "${1:-help}" in
   build-minimal  Build the test site with no settings into ./tests/minimal/public/
   build-min      Build the demo and test site with the oldest Hugo the theme supports (hugo.toml's min)
   compare [ref]  Show how the demo built from the working tree differs from ref's (default main)
-  check          Run CI's checks: format, lint, spelling, private terms, vendored files, builds, build checks, minimum Hugo
+  test [args]    Browser and accessibility tests on the demo's last build (args go to playwright test)
+  check          Run CI's checks: format, lint, spelling, private terms, vendored files, builds, build checks, browser tests, minimum Hugo
 
 Env: PORT=1314 ./site.sh start    (default port 1313)
      SITE_URL=https://example.org/ ./site.sh build    (default has a sub-path)

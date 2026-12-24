@@ -4,6 +4,7 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Development: browser tests of the theme's scripts and accessibility checks of the demo's pages, in CI and as `./site.sh test`.
 - Docs: [Upgrading](docs/upgrading.md) says what a site must change for 1.0, and what stays the same within 1.x. [Site settings](docs/settings.md) and [Page front matter](docs/pages.md) are in sections, with short tables and examples; `logo_alt`, `image_alt` and `share_image` are listed with the other page settings.
 - Stylesheet: the charts' rules are only in it when a page has `charts`. A site without any gets a stylesheet 28% smaller (44 KB to 32 KB with no settings), and no warnings about the contrast of chart colors it never shows.
 - Deprecated: `tagline`, `buttons`, `featured`, `cards`, `banner` and `logos` at the top level of the home page's front matter still work, with a build warning, and will be gone in 1.0. The same parts are blocks: [Upgrading](docs/upgrading.md) shows the move, after which the page looks the same. The demo's home pages use `blocks` now.

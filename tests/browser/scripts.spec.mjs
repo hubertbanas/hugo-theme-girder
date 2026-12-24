@@ -1,0 +1,169 @@
+// What the theme's scripts (assets/js/) do, on the demo.
+import { expect, isPhone, test } from './fixtures.mjs';
+
+test('no page is wider than the window', async ({ page }) => {
+  for (const path of ['', 'ar/', 'charts/', 'blocks/', 'elements/', 'gallery/', 'news/']) {
+    await page.goto(path);
+    const extra = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(extra, path || 'home').toBe(0);
+  }
+});
+
+test.describe('menu', () => {
+  test('phone: MENU opens it, and a submenu button its submenu', async ({ page }, testInfo) => {
+    test.skip(!isPhone(testInfo));
+    await page.goto('');
+    const menu = page.locator('#primary-menu');
+    const button = page.getByRole('button', { name: 'MENU', exact: true });
+    await expect(menu).toBeHidden();
+    await button.click();
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+    await expect(menu).toBeVisible();
+
+    const link = menu.getByRole('link', { name: 'Structural Design' });
+    const caret = page.getByRole('button', { name: 'Show Services submenu' });
+    await expect(link).toBeHidden();
+    await caret.click();
+    await expect(link).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(link).toBeHidden();
+    await expect(caret).toBeFocused();
+
+    await button.click();
+    await expect(menu).toBeHidden();
+  });
+
+  test('desktop: focus opens a submenu, and Escape closes it', async ({ page }, testInfo) => {
+    test.skip(isPhone(testInfo));
+    await page.goto('');
+    const services = page.locator('#primary-menu').getByRole('link', { name: 'Services' });
+    const link = page.locator('#primary-menu').getByRole('link', { name: 'Structural Design' });
+    await services.focus();
+    await expect(link).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(link).toBeHidden();
+    await expect(services).toBeFocused();
+  });
+
+  test('desktop: it stays in view as the page scrolls', async ({ page }, testInfo) => {
+    test.skip(isPhone(testInfo));
+    await page.goto('');
+    await page.mouse.wheel(0, 900);
+    await expect(page.locator('.site-header')).toHaveClass(/is-stuck/);
+    await expect(page.locator('.navbar')).toBeInViewport();
+  });
+});
+
+test.describe('carousel', () => {
+  test('moves by itself until it is paused', async ({ page }) => {
+    await page.clock.install();
+    await page.goto('');
+    const active = page.locator('.carousel__slide.is-active');
+    await expect(active).toHaveAccessibleName('1 of 4');
+    await page.clock.runFor(6000);
+    await expect(active).toHaveAccessibleName('2 of 4');
+    await page.getByRole('button', { name: 'Pause slides' }).click();
+    await page.mouse.move(0, 0);
+    await page.clock.runFor(20000);
+    await expect(active).toHaveAccessibleName('2 of 4');
+    await expect(page.getByRole('button', { name: 'Play slides' })).toBeVisible();
+  });
+
+  test('its arrows go both ways, around the ends', async ({ page }) => {
+    await page.goto('');
+    const active = page.locator('.carousel__slide.is-active');
+    await page.getByRole('button', { name: 'Previous slide' }).click();
+    await expect(active).toHaveAccessibleName('4 of 4');
+    await expect(page.locator('.carousel__slide.is-entering')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Next slide' }).click();
+    await expect(active).toHaveAccessibleName('1 of 4');
+  });
+
+  test('starts paused for visitors who prefer less motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('');
+    await expect(page.getByRole('button', { name: 'Play slides' })).toBeVisible();
+  });
+});
+
+test('the color scheme button changes the page and is remembered', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('');
+  const background = () =>
+    page.evaluate(
+      () => getComputedStyle(document.querySelector('.boxed-container')).backgroundColor,
+    );
+  const light = await background();
+  await page.getByRole('button', { name: 'Color scheme: automatic' }).click();
+  await expect(page.getByRole('button', { name: 'Color scheme: dark' })).toBeVisible();
+  const dark = await background();
+  expect(dark).not.toBe(light);
+  await page.goto('about/');
+  await expect(page.locator('html')).toHaveAttribute('data-color-scheme', 'dark');
+  expect(await background()).toBe(dark);
+});
+
+test.describe('search', () => {
+  test('finds pages, marks the words and says how many', async ({ page }) => {
+    await page.goto('search/');
+    await page.locator('main').getByRole('searchbox').fill('bridge');
+    await page.locator('main').getByRole('button', { name: 'Search' }).click();
+    await expect(page.locator('[data-search-status]')).toHaveText(/^\d+ results? for “bridge”$/);
+    await expect(page.locator('.search-results mark').first()).toHaveText(/bridge/i);
+    await expect(page).toHaveURL(/\?q=bridge$/);
+  });
+
+  test('says when there is nothing', async ({ page }) => {
+    await page.goto('search/?q=zzzzzz');
+    await expect(page.locator('[data-search-status]')).toHaveText('No results for “zzzzzz”');
+  });
+
+  test('works from the 404 page', async ({ page }) => {
+    await page.goto('no-such-page/');
+    await page.locator('main').getByRole('searchbox').fill('harbor');
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/search\/\?q=harbor$/);
+    await expect(page.locator('.search-results__item')).not.toHaveCount(0);
+  });
+});
+
+test('the project buttons show one category at a time', async ({ page }) => {
+  await page.goto('projects/');
+  const cards = page.locator('.project-card:visible');
+  const all = await cards.count();
+  const button = page.locator('.projects__filter-button').nth(1);
+  await button.click();
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
+  expect(await cards.count()).toBeLessThan(all);
+  await expect(page.locator('[data-projects-status]')).toHaveText(/projects? shown$/);
+  await page.getByRole('button', { name: 'All', exact: true }).click();
+  await expect(cards).toHaveCount(all);
+});
+
+test('a gallery photo opens in the photo viewer', async ({ page }) => {
+  await page.goto('gallery/');
+  await page.locator('a.glightbox').first().click();
+  const viewer = page.getByRole('dialog', { name: 'Photo viewer' });
+  await expect(viewer).toBeVisible();
+  await expect(viewer.locator('.gslide.current img')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(viewer).toBeHidden();
+});
+
+test('the contact page draws its map', async ({ page }) => {
+  await page.goto('contact/');
+  await expect(page.locator('.leaflet-marker-icon')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Zoom in' })).toBeVisible();
+});
+
+test('the countdown counts down', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') });
+  await page.goto('coming-soon/');
+  const seconds = page.locator('[data-unit="seconds"]');
+  await expect(seconds).toBeVisible();
+  const before = await seconds.textContent();
+  await page.clock.runFor(1000);
+  await expect(seconds).not.toHaveText(before);
+});
