@@ -107,6 +107,10 @@ disableKinds = []
     address = ["Girder Demo Co.", "123 Example Street", "Springfield, ST 00000"]
     email = "hello@example.com"
     hours = ["Monday - Friday 8:00 am - 5:00 pm", "Saturday - Sunday closed"]
+    # The phone and email links, here and in the footer and sidebar:
+    # "underline" (the default), "color" (no underline until hovered) or
+    # "text" (the text's color too, so a phone looks like the fax).
+    link_style = "underline"
     [[params.contact.phones]]
       label = "Phone"
       number = "555 0100"

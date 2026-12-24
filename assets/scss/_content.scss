@@ -1,3 +1,4 @@
+@use 'hugo:vars' as hugo;
 @use 'variables' as *;
 
 // Text beside a photo, side by side from tablet width up.
@@ -218,6 +219,37 @@
 
   b {
     font-weight: 700;
+  }
+}
+
+// [params.contact] link_style: the links in the contact details (phone
+// numbers, the email) on the contact page, in the sidebar's contact block
+// and in the footer's. underline (the default) leaves them as links in
+// running text are. color: the link color, underlined on hover. text: the
+// text's own color, underlined on hover, so a phone (a link) and a fax
+// (not one) look alike. Each detail sits on a line of its own, not inside
+// a sentence, so the underline isn't needed to tell it apart (WCAG 1.4.1).
+// The footer's links keep its own text color either way.
+@if hugo.$contact-links != 'underline' {
+  .page-content .contact-details a,
+  .page-content .contact-info a,
+  .site-footer .contact-info a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  @if hugo.$contact-links == 'text' {
+    .page-content .contact-details a,
+    .page-content .contact-info a {
+      color: inherit;
+
+      &:hover {
+        color: inherit;
+      }
+    }
   }
 }
 

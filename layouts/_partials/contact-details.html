@@ -1,7 +1,9 @@
 {{- /* The contact details from [params.contact], as short paragraphs: the
        address, the phones (girder/phone.html), the email and the hours.
-       For the footer's columns and the sidebar's contact block. */ -}}
+       For the footer's columns and the sidebar's contact block, in a
+       contact-info box ([params.contact] link_style styles its links). */ -}}
 {{- with site.Params.contact }}
+<div class="contact-info">
   {{- with .address }}
 <p>{{ delimit . "<br>" | safeHTML }}</p>
   {{- end }}
@@ -16,4 +18,5 @@
   {{- with .hours }}
 <p><span class="sr-only">{{ T "contact_hours" }}: </span>{{ delimit . "<br>" | safeHTML }}</p>
   {{- end }}
+</div>
 {{- end -}}

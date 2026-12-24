@@ -4,6 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Contact details: `[params.contact] link_style` sets how their phone and email links look, on the contact page and in the footer's and sidebar's contact details: `underline` (the default, as before), `color` (the link color, underlined only on hover) or `text` (the text's own color, underlined on hover, so a phone number, a link, looks like a fax number, which isn't one). The footer's and sidebar's details are now in a `contact-info` box.
+
 ## [0.12.0] - 2026-12-24
 
 - Contact page: its phone numbers are `tel:` links, so a phone can call them with a tap, as they already were in the footer and the sidebar. A fax number (`icon = "fax"`) is plain text everywhere now, the footer and sidebar too, since nobody can call it. Both places write a number the same way (`girder/phone.html`).
