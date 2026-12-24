@@ -1,5 +1,0 @@
-{{- /* The site's search page (the first page with layout: search), or
-       false. Called through partialCached, once per language. */ -}}
-{{- $search := false -}}
-{{- range site.Pages }}{{ if and (not $search) (eq .Layout "search") }}{{ $search = . }}{{ end }}{{ end -}}
-{{- return $search -}}

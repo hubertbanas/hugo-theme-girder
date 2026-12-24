@@ -20,6 +20,5 @@
 {{ end }}
 
 {{ define "scripts" }}
-{{ $search := partial "script.html" "search" }}
-<script src="{{ $search.RelPermalink }}" integrity="{{ $search.Data.Integrity }}"></script>
+{{ partial "girder/script-tag.html" "search" }}
 {{ end }}

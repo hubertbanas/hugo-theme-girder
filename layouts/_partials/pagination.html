@@ -9,7 +9,7 @@
     <li><a class="pagination__link pagination__link--prev" href="{{ .URL }}" rel="prev">{{ T "pagination_newer" }}</a></li>
     {{- end }}
     {{- range $pager.Pagers }}
-    <li>{{ if eq .PageNumber $pager.PageNumber }}<a class="pagination__link" href="{{ .URL }}" aria-current="page" aria-label="{{ T "pagination_page" .PageNumber }}">{{ .PageNumber }}</a>{{ else }}<a class="pagination__link" href="{{ .URL }}" aria-label="{{ T "pagination_page" .PageNumber }}">{{ .PageNumber }}</a>{{ end }}</li>
+    <li><a class="pagination__link" href="{{ .URL }}"{{ if eq .PageNumber $pager.PageNumber }} aria-current="page"{{ end }} aria-label="{{ T "pagination_page" .PageNumber }}">{{ .PageNumber }}</a></li>
     {{- end }}
     {{- with $pager.Next }}
     <li><a class="pagination__link pagination__link--next" href="{{ .URL }}" rel="next">{{ T "pagination_older" }}</a></li>

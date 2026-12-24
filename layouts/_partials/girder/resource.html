@@ -1,0 +1,8 @@
+{{- /* A file named in front matter or site config: one in the page's
+       bundle, else one under assets/. Stops the build when there's neither.
+       Params: page, path, key (the setting's name, for the message), and
+       optionally where (the start of the message; default the page's
+       path). Returns the resource. */ -}}
+{{- $file := or (.page.Resources.Get .path) (resources.Get .path) -}}
+{{- if not $file }}{{ errorf "%s: %s: no file %q in the page's bundle or under assets/" (.where | default .page.Path) .key .path }}{{ end -}}
+{{- return $file -}}

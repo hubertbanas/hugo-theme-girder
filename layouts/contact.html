@@ -31,14 +31,14 @@
   <div class="container">
     <div class="contact-section">
       {{ with site.Params.contact }}
-        <h2 class="contact-section__title">{{ .heading | default "Contact us" }}</h2>
+        <h2 class="contact-section__title">{{ .heading | default (T "contact_heading") }}</h2>
         <p class="contact-details">
           {{- with .address }}
             <span class="contact-details__icon">{{ partial "icon.html" "home" }}</span>{{ with site.Params.contact.title }}<b>{{ . }}</b><br>{{ end }}
             {{ range $i, $line := . }}{{ if $i }}<br>{{ end }}{{ $line }}{{ end }}<br><br>
           {{- end }}
           {{- range .phones }}
-            <span class="contact-details__icon">{{ partial "icon.html" (.icon | default "phone") }}</span><span class="sr-only">{{ .label }}: </span><b{{ if eq (partial "language.html" site.Language).direction "rtl" }} dir="ltr"{{ end }}>{{ .number }}</b><br>
+            <span class="contact-details__icon">{{ partial "icon.html" (.icon | default "phone") }}</span><span class="sr-only">{{ .label }}: </span><b{{ if (partial "language.html" site.Language).rtl }} dir="ltr"{{ end }}>{{ .number }}</b><br>
           {{- end }}
           {{- with .email }}
             <span class="contact-details__icon">{{ partial "icon.html" "envelope" }}</span><span class="sr-only">{{ T "contact_email" }}: </span><a href="mailto:{{ . }}">{{ . }}</a><br>
@@ -56,7 +56,6 @@
 
 {{ define "scripts" }}
 {{ if site.Params.map }}
-  {{ $map := partial "script.html" "contact-map" }}
-<script src="{{ $map.RelPermalink }}" integrity="{{ $map.Data.Integrity }}"></script>
+  {{ partial "girder/script-tag.html" "contact-map" }}
 {{ end }}
 {{ end }}

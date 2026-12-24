@@ -2,8 +2,7 @@
        previous and next posts. */ -}}
 {{- $image := false -}}
 {{- with .Params.image -}}
-  {{- $image = or ($.Resources.Get .) (resources.Get .) -}}
-  {{- if not $image }}{{ errorf "%s: image: no file %q in the page's bundle or under assets/" $.Path . }}{{ end -}}
+  {{- $image = partial "girder/resource.html" (dict "page" $ "path" . "key" "image") -}}
 {{- end -}}
 <article class="post">
   {{ partial "post-meta.html" . }}
@@ -17,15 +16,7 @@
   <p class="post-tags"><span class="post-tags__label">{{ T "post_tags" }}:</span> {{ . }}</p>
   {{- end }}
   {{- /* The blog's posts, oldest first: the previous post is the older one. */}}
-  {{- $blog := partial "blog-section.html" . }}
-  {{- $pages := $blog.RegularPagesRecursive.ByDate }}
-  {{- $prev := false }}{{ $next := false }}
-  {{- range $i, $p := $pages }}
-    {{- if eq $p $ }}
-      {{- if gt $i 0 }}{{ $prev = index $pages (sub $i 1) }}{{ end }}
-      {{- if lt (add $i 1) (len $pages) }}{{ $next = index $pages (add $i 1) }}{{ end }}
-    {{- end }}
-  {{- end }}
-  {{ partial "prev-next.html" (dict "class" "post-nav" "label" (T "post_nav") "prev" $prev "next" $next "prev_label" (T "post_previous") "next_label" (T "post_next")) }}
+  {{- $pages := (partial "blog-section.html" .).RegularPagesRecursive.ByDate }}
+  {{ partial "prev-next.html" (dict "class" "post-nav" "label" (T "post_nav") "pages" $pages "page" . "prev_label" (T "post_previous") "next_label" (T "post_next")) }}
 </article>
 {{- /* chomp trailing newline */ -}}

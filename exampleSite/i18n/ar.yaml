@@ -35,6 +35,7 @@ not_found_title: الصفحة غير موجودة
 not_found_text: 'عذرًا، الصفحة التي تبحث عنها غير موجودة. جرّب القائمة أعلاه، أو عُد إلى <a href="{{ .home }}">الصفحة الرئيسية</a>.'
 
 # Contact page
+contact_heading: اتصل بنا
 contact_email: البريد الإلكتروني
 contact_hours: ساعات العمل
 map_label: خريطة

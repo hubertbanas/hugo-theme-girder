@@ -10,13 +10,7 @@
          subtitle     a line under the title */ -}}
 {{- $band := .Params.title_band | default site.Params.title_band | default "normal" -}}
 {{- if not (in (slice "normal" "small" "none") $band) }}{{ errorf "%s: title_band is normal, small or none, not %q" .Path $band }}{{ end -}}
-{{- $src := site.Params.title_image -}}
-{{- if isset .Params "title_image" }}{{ $src = .Params.title_image }}{{ end -}}
-{{- $image := false -}}
-{{- with $src -}}
-  {{- $image = or ($.Resources.Get .) (resources.Get .) -}}
-  {{- if not $image }}{{ errorf "%s: title_image: no file %q in the page's bundle or under assets/" $.Path . }}{{ end -}}
-{{- end -}}
+{{- $image := partial "girder/title-image.html" . -}}
 {{- $subtitle := .Params.subtitle -}}
 {{- if eq $band "none" -}}
 <div class="breadcrumb-bar breadcrumb-bar--top">

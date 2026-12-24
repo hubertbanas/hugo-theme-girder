@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ site.Language.Lang | default "en" }}"{{ if eq (partial "language.html" site.Language).direction "rtl" }} dir="rtl"{{ end }}>
+<html lang="{{ site.Language.Lang | default "en" }}"{{ if (partial "language.html" site.Language).rtl }} dir="rtl"{{ end }}>
 <head>
   {{ partial "head-meta.html" . }}{{ partial "hooks/head-end.html" . }}
 </head>

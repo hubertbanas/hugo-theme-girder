@@ -7,6 +7,6 @@
                 readers, for a picture that repeats a link next to it
      Links to other sites open in a new tab, and say so to screen readers, as
      Markdown links (render-link.html) and menu links (menu-link.html) do. */ -}}
-{{- $external := in (slice "http" "https") (urls.Parse .dest).Scheme -}}
+{{- $external := partial "girder/is-external.html" .dest -}}
 <a href="{{ partial "link.html" .dest }}"{{ with .class }} class="{{ . }}"{{ end }}{{ if .hidden }} tabindex="-1" aria-hidden="true"{{ end }}{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .content }}{{ if and $external (not .hidden) }}<span class="sr-only"> ({{ T "new_tab" }})</span>{{ end }}</a>
 {{- /* chomp trailing newline */ -}}

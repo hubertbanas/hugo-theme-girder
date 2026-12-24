@@ -1,0 +1,8 @@
+{{- /* The photo behind a page's title (page-title.html, blank.html): its
+       title_image, else [params] title_image; title_image: "" on a page
+       turns a site-wide one off. Returns the resource, or false. */ -}}
+{{- $src := site.Params.title_image -}}
+{{- if isset .Params "title_image" }}{{ $src = .Params.title_image }}{{ end -}}
+{{- $image := false -}}
+{{- with $src }}{{ $image = partial "girder/resource.html" (dict "page" $ "path" . "key" "title_image") }}{{ end -}}
+{{- return $image -}}

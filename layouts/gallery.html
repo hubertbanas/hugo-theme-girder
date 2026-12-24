@@ -29,12 +29,5 @@
 {{ end }}
 
 {{ define "scripts" }}
-{{ with partial "asset.html" "vendor/glightbox/glightbox.min.css" }}
-<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
-{{ end }}
-{{ with partial "asset.html" "vendor/glightbox/glightbox.min.js" }}
-<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
-{{ end }}
-{{ $gallery := partial "script.html" "gallery" }}
-<script src="{{ $gallery.RelPermalink }}" integrity="{{ $gallery.Data.Integrity }}"></script>
+{{ partial "girder/lightbox.html" . }}
 {{ end }}

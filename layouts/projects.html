@@ -52,7 +52,6 @@
 
 {{ define "scripts" }}
 {{ if .Store.Get "girder-projects-filter" }}
-  {{ $projects := partial "script.html" "projects" }}
-<script src="{{ $projects.RelPermalink }}" integrity="{{ $projects.Data.Integrity }}"></script>
+  {{ partial "girder/script-tag.html" "projects" }}
 {{ end }}
 {{ end }}

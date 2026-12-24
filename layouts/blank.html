@@ -8,39 +8,18 @@
                    (assets/js/countdown.js; without scripts, and once it's
                    past, just the date) */}}
 {{ define "main" }}
-{{- $src := site.Params.title_image -}}
-{{- if isset .Params "title_image" }}{{ $src = .Params.title_image }}{{ end -}}
-{{- $image := false -}}
-{{- with $src -}}
-  {{- $image = or ($.Resources.Get .) (resources.Get .) -}}
-  {{- if not $image }}{{ errorf "%s: title_image: no file %q in the page's bundle or under assets/" $.Path . }}{{ end -}}
-{{- end }}
+{{- $image := partial "girder/title-image.html" . }}
 <div class="blank-page{{ if $image }} blank-page--image{{ end }}">
   {{- with $image }}
   {{ partial "img.html" (dict "image" . "alt" "" "class" "blank-page__image" "widths" (slice 640 1024 1536 1920) "sizes" "100vw" "eager" true) }}
   {{- end }}
   <div class="container blank-page__inner">
     <p class="blank-page__brand">
-      {{- with site.Params.logo }}
-        {{- /* On the darkened photo, logo_dark (made for dark backgrounds)
-               alone; otherwise both, each shown in its scheme, as in the
-               header. */}}
-        {{- $sources := slice . }}
-        {{- $classes := slice "blank-page__logo" }}
-        {{- with site.Params.logo_dark }}
-          {{- if $image }}{{ $sources = slice . }}
-          {{- else if ne (partialCached "color-scheme.html" $ "color-scheme").scheme "light" }}
-            {{- $sources = $sources | append . }}
-            {{- $classes = slice "blank-page__logo blank-page__logo--light" "blank-page__logo blank-page__logo--dark" }}
-          {{- end }}
-        {{- end }}
-        {{- $imgs := "" }}
-        {{- range $i, $src := $sources }}
-          {{- $opts := dict "src" $src "alt" site.Title "width" (site.Params.logo_width | default 200) "class" (index $classes $i) "eager" true }}
-          {{- if strings.HasSuffix $src ".svg" }}{{ $opts = merge $opts (dict "height" site.Params.logo_height) }}{{ end }}
-          {{- $imgs = printf "%s%s" $imgs (partial "img.html" $opts) }}
-        {{- end }}
-      {{ partial "anchor.html" (dict "dest" "/" "content" ($imgs | safeHTML)) }}
+      {{- /* On the darkened photo, logo_dark (made for dark backgrounds)
+             alone; otherwise both, each shown in its scheme, as in the
+             header. */}}
+      {{- with partial "girder/logo.html" (dict "alt" site.Title "width" (site.Params.logo_width | default 200) "class" "blank-page__logo" "modifier" "blank-page__logo" "dark_only" $image) }}
+      {{ partial "anchor.html" (dict "dest" "/" "content" .) }}
       {{- else }}
       {{ partial "anchor.html" (dict "dest" "/" "content" site.Title) }}
       {{- end }}
@@ -71,7 +50,6 @@
 
 {{ define "scripts" }}
 {{ with .Params.countdown }}
-  {{ $countdown := partial "script.html" "countdown" }}
-<script src="{{ $countdown.RelPermalink }}" integrity="{{ $countdown.Data.Integrity }}"></script>
+  {{ partial "girder/script-tag.html" "countdown" }}
 {{ end }}
 {{ end }}

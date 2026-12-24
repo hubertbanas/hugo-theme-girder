@@ -46,28 +46,13 @@
       </div>
     {{ end }}
     {{/* The section's pages in their order (weight, then date, then title). */}}
-    {{ $pages := .CurrentSection.Pages }}
-    {{ $prev := false }}{{ $next := false }}
-    {{ range $i, $p := $pages }}
-      {{ if eq $p $ }}
-        {{ if gt $i 0 }}{{ $prev = index $pages (sub $i 1) }}{{ end }}
-        {{ if lt (add $i 1) (len $pages) }}{{ $next = index $pages (add $i 1) }}{{ end }}
-      {{ end }}
-    {{ end }}
-    {{ partial "prev-next.html" (dict "class" "project-nav" "label" (T "project_nav") "prev" $prev "next" $next "prev_label" (T "project_previous") "next_label" (T "project_next")) }}
+    {{ partial "prev-next.html" (dict "class" "project-nav" "label" (T "project_nav") "pages" .CurrentSection.Pages "page" . "prev_label" (T "project_previous") "next_label" (T "project_next")) }}
   </div>
 </div>
 {{ end }}
 
 {{ define "scripts" }}
 {{ if .Resources.ByType "image" }}
-{{ with partial "asset.html" "vendor/glightbox/glightbox.min.css" }}
-<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
-{{ end }}
-{{ with partial "asset.html" "vendor/glightbox/glightbox.min.js" }}
-<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
-{{ end }}
-{{ $gallery := partial "script.html" "gallery" }}
-<script src="{{ $gallery.RelPermalink }}" integrity="{{ $gallery.Data.Integrity }}"></script>
+{{ partial "girder/lightbox.html" . }}
 {{ end }}
 {{ end }}

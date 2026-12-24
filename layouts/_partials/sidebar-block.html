@@ -12,9 +12,9 @@
   <h2 class="sidebar-block__heading">{{ .heading | default $section.LinkTitle }}</h2>
   <nav aria-label="{{ .heading | default $section.LinkTitle }}">
     <ul class="sidebar-nav">
-      <li>{{ if eq $section $page }}<a href="{{ $section.RelPermalink }}" aria-current="page">{{ $section.LinkTitle }}</a>{{ else }}<a href="{{ $section.RelPermalink }}">{{ $section.LinkTitle }}</a>{{ end }}</li>
+      <li><a href="{{ $section.RelPermalink }}"{{ if eq $section $page }} aria-current="page"{{ end }}>{{ $section.LinkTitle }}</a></li>
       {{- range $section.Pages }}
-      <li>{{ if eq . $page }}<a href="{{ .RelPermalink }}" aria-current="page">{{ .LinkTitle }}</a>{{ else }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</li>
+      <li><a href="{{ .RelPermalink }}"{{ if eq . $page }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a></li>
       {{- end }}
     </ul>
   </nav>
@@ -25,13 +25,13 @@
       {{- if not $blog }}{{ errorf "%s: recent_posts: no section %q" $page.Path . }}{{ end }}
     {{- else }}
       {{- $blog = partial "blog-section.html" $page }}
-      {{- if ne $blog.Layout "blog" }}{{ range site.Pages }}{{ if and (ne $blog.Layout "blog") (eq .Layout "blog") }}{{ $blog = . }}{{ end }}{{ end }}{{ end }}
+      {{- if ne $blog.Layout "blog" }}{{ with partialCached "girder/layout-page.html" "blog" "blog" site.Language.Lang }}{{ $blog = . }}{{ end }}{{ end }}
       {{- if ne $blog.Layout "blog" }}{{ errorf "%s: recent_posts: no page has layout: blog (or set the block's section)" $page.Path }}{{ end }}
     {{- end }}
   <h2 class="sidebar-block__heading">{{ .heading | default (T "recent_posts") }}</h2>
   <ul class="sidebar-nav recent-posts">
       {{- range first (int (.count | default 5)) $blog.RegularPagesRecursive.ByDate.Reverse }}
-    <li>{{ if eq . $page }}<a href="{{ .RelPermalink }}" aria-current="page">{{ .LinkTitle }}</a>{{ else }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}<time class="recent-posts__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time></li>
+    <li><a href="{{ .RelPermalink }}"{{ if eq . $page }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a><time class="recent-posts__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time></li>
       {{- end }}
   </ul>
   {{- else if eq $type "terms" }}
@@ -41,11 +41,11 @@
   <h2 class="sidebar-block__heading">{{ .heading | default $taxPage.LinkTitle }}</h2>
   <ul class="sidebar-nav">
       {{- range $taxPage.Data.Terms.Alphabetical }}
-    <li>{{ if eq .Page $page }}<a href="{{ .Page.RelPermalink }}" aria-current="page">{{ .Page.LinkTitle }}</a>{{ else }}<a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a>{{ end }}</li>
+    <li><a href="{{ .Page.RelPermalink }}"{{ if eq .Page $page }} aria-current="page"{{ end }}>{{ .Page.LinkTitle }}</a></li>
       {{- end }}
   </ul>
   {{- else if eq $type "search" }}
-    {{- $search := partialCached "search-page.html" $page site.Language.Lang }}
+    {{- $search := partialCached "girder/layout-page.html" "search" "search" site.Language.Lang }}
     {{- if not $search }}{{ errorf "%s: the search block needs a page with layout: search" $page.Path }}{{ end }}
     {{- with .heading }}
   <h2 class="sidebar-block__heading">{{ . }}</h2>
