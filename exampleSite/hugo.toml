@@ -40,6 +40,10 @@ disableKinds = ["taxonomy", "term", "rss"]
   hero_width = 1920
   hero_height = 580
 
+  # The menu bar stays at the top of the window as the page scrolls
+  # (desktop widths only).
+  sticky_nav = true
+
   # Social links in the header. icon: any Bootstrap Icons name (x, linkedin,
   # facebook, github, instagram, youtube, mastodon, bluesky...) or an SVG file
   # under assets/ (default: the name, lower-cased).
@@ -110,6 +114,47 @@ disableKinds = ["taxonomy", "term", "rss"]
   [params.share]
     enabled = true
     image = "images/hero/steel-bridge.jpg"
+
+  # A bar above the logo: a line of text (Markdown), and the links of the
+  # "topbar" menu (see [menus] below). Shown when either is set.
+  [params.topbar]
+    text = "Placeholder text for a tagline: call **555 0100**"
+
+  # Info boxes beside the logo: icon (any Bootstrap Icons name, or an SVG
+  # under assets/), title, text and an optional link.
+  [[params.header_info]]
+    icon = "telephone"
+    title = "555 0100"
+    text = "Monday to Friday"
+    link = "tel:5550100"
+  [[params.header_info]]
+    icon = "clock"
+    title = "8:00 am - 5:00 pm"
+    text = "Saturday - Sunday closed"
+  [[params.header_info]]
+    icon = "geo-alt"
+    title = "1 Lorem Street"
+    text = "Ipsum City"
+    link = "/contact"
+
+  # Columns above the footer's copyright bar, 1 to 4. Each has a heading
+  # and any of: text (Markdown), menu (a menu's links), contact = true (the
+  # [params.contact] details), social = true (the social links).
+  # credit: a second line of text in the copyright bar (Markdown).
+  [params.footer]
+    credit = "Built with [Hugo](https://gohugo.io/) and Girder"
+    [[params.footer.columns]]
+      heading = "Girder Demo Co."
+      text = "Placeholder text: a line or two about the company, what it does and where."
+    [[params.footer.columns]]
+      heading = "Services"
+      menu = "services"
+    [[params.footer.columns]]
+      heading = "Contact"
+      contact = true
+    [[params.footer.columns]]
+      heading = "Follow us"
+      social = true
 
 [menus]
   [[menus.main]]
@@ -195,6 +240,32 @@ disableKinds = ["taxonomy", "term", "rss"]
     name = "Contact"
     pageRef = "/contact"
     weight = 60
+
+  [[menus.topbar]]
+    name = "Projects"
+    pageRef = "/projects"
+    weight = 1
+  [[menus.topbar]]
+    name = "Contact"
+    pageRef = "/contact"
+    weight = 2
+
+  [[menus.services]]
+    name = "Structural Design"
+    pageRef = "/services/structural-design"
+    weight = 1
+  [[menus.services]]
+    name = "Project Management"
+    pageRef = "/services/project-management"
+    weight = 2
+  [[menus.services]]
+    name = "Inspection"
+    pageRef = "/services/inspection"
+    weight = 3
+  [[menus.services]]
+    name = "Consulting"
+    pageRef = "/services/consulting"
+    weight = 4
 
   [[menus.footer]]
     name = "Credits"

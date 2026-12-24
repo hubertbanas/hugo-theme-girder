@@ -1,2 +1,5 @@
 {{ $nav := partial "script.html" "nav" }}
 <script src="{{ $nav.RelPermalink }}" integrity="{{ $nav.Data.Integrity }}"></script>
+{{- if eq site.Params.sticky_nav true }}
+{{ with partial "script.html" "sticky-nav" }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
+{{- end }}

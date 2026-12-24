@@ -1,14 +1,15 @@
-<footer class="site-footer">
+<footer class="site-footer">{{ partial "footer-columns.html" . }}
   <div class="container">
     <div class="site-footer__inner">
-      {{/* [params] copyright, with {year} for the current year. */}}
+      {{/* [params] copyright, with {year} for the current year; then
+           [params.footer] credit (Markdown), if set. */}}
       <p class="site-footer__copyright">
         {{- with site.Params.copyright -}}
           {{ replace . "{year}" (string now.Year) | markdownify }}
         {{- else -}}
           © {{ now.Year }} {{ site.Title }}
         {{- end -}}
-      </p>
+      </p>{{ with (site.Params.footer | default dict).credit }}<p class="site-footer__credit">{{ . | markdownify }}</p>{{ end }}
       {{ with site.Menus.footer }}
         <ul class="site-footer__links">
           {{ range . }}

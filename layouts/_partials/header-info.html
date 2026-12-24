@@ -1,0 +1,25 @@
+{{- /* The header's info boxes, between the logo and the social links:
+       [[params.header_info]], each an icon (icon.html), a title, a line of
+       text and an optional link (a page, https://…, tel:…, mailto:…). */ -}}
+{{- with site.Params.header_info -}}
+<ul class="header-info">
+  {{- range . }}
+  <li class="header-info__item">
+    {{- $content := partial "inline/header-info-box.html" . }}
+    {{- with .link }}
+    {{ partial "anchor.html" (dict "dest" . "content" $content "class" "header-info__box") }}
+    {{- else }}
+    <span class="header-info__box">{{ $content }}</span>
+    {{- end }}
+  </li>
+  {{- end }}
+</ul>
+{{- end -}}
+
+{{- define "_partials/inline/header-info-box.html" -}}
+{{ with .icon }}<span class="header-info__icon">{{ partial "icon.html" . }}</span>{{ end -}}
+<span>
+  {{- with .title }}<span class="header-info__title">{{ . }}</span>{{ end -}}
+  {{- with .text }}<span class="header-info__text">{{ . }}</span>{{ end -}}
+</span>
+{{- end -}}

@@ -1,0 +1,21 @@
+{{- /* The top bar, above the logo: [params.topbar] text (Markdown, one
+       line: a tagline, a phone number) and the links of the "topbar" menu.
+       Nothing unless the site has one of them (topbar-used.html). */ -}}
+{{- if partialCached "topbar-used.html" . "topbar-used" -}}
+<div class="topbar">
+  <div class="container topbar__inner">
+    {{- with site.Params.topbar }}{{ with .text }}
+    <p class="topbar__text">{{ . | $.RenderString }}</p>
+    {{- end }}{{ end }}
+    {{- with site.Menus.topbar }}
+    <nav class="topbar__nav" aria-label="{{ T "topbar_label" }}">
+      <ul class="topbar__links">
+        {{- range . }}
+        <li>{{ partial "menu-link.html" (dict "entry" . "page" $) }}</li>
+        {{- end }}
+      </ul>
+    </nav>
+    {{- end }}
+  </div>
+</div>
+{{- end -}}

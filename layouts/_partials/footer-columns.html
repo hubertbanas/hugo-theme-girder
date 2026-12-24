@@ -1,0 +1,58 @@
+{{- /* The footer's columns, above the copyright bar: [params.footer]
+       columns, 1 to 4, each with an optional heading and, in this order,
+       any of:
+         text      Markdown
+         menu      a menu's name: its links
+         contact   true: the address, phones, email and hours from
+                   [params.contact]
+         social    true: the social links ([[params.social]]), with names */ -}}
+{{- $page := . -}}
+{{- with site.Params.footer }}{{ with .columns -}}
+{{- if gt (len .) 4 }}{{ errorf "[params.footer] columns: at most 4, not %d" (len .) }}{{ end -}}
+<div class="footer-columns footer-columns--{{ len . }}">
+  <div class="container footer-columns__inner">
+    {{- range . }}
+    <div class="footer-columns__column">
+      {{- with .heading }}
+      <h2 class="footer-columns__heading">{{ . }}</h2>
+      {{- end }}
+      {{- with .text }}
+      {{ $page.RenderString (dict "display" "block") . }}
+      {{- end }}
+      {{- with .menu }}
+        {{- $menu := index site.Menus . }}
+        {{- if not $menu }}{{ errorf "[params.footer] columns: no menu %q" . }}{{ end }}
+      <ul class="footer-columns__links">
+        {{- range $menu }}
+        <li>{{ partial "menu-link.html" (dict "entry" . "page" $page) }}</li>
+        {{- end }}
+      </ul>
+      {{- end }}
+      {{- if .contact }}{{ with site.Params.contact }}
+        {{- with .address }}
+      <p>{{ delimit . "<br>" | safeHTML }}</p>
+        {{- end }}
+        {{- with .phones }}
+      <p>
+          {{- range $i, $phone := . }}{{ if $i }}<br>{{ end }}{{ .label }}: <a href="tel:{{ replaceRE `[^0-9+]` `` .number }}">{{ .number }}</a>{{ end -}}
+      </p>
+        {{- end }}
+        {{- with .email }}
+      <p><span class="sr-only">{{ T "contact_email" }}: </span><a href="mailto:{{ . }}">{{ . }}</a></p>
+        {{- end }}
+        {{- with .hours }}
+      <p><span class="sr-only">{{ T "contact_hours" }}: </span>{{ delimit . "<br>" | safeHTML }}</p>
+        {{- end }}
+      {{- end }}{{ end }}
+      {{- if .social }}
+      <ul class="footer-columns__links">
+        {{- range site.Params.social }}
+        <li><a class="footer-columns__icon-link" href="{{ .url }}" target="_blank" rel="noopener">{{ partial "icon.html" (.icon | default .name) }}<span>{{ .name }}</span><span class="sr-only"> ({{ T "new_tab" }})</span></a></li>
+        {{- end }}
+      </ul>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</div>
+{{- end }}{{ end -}}
