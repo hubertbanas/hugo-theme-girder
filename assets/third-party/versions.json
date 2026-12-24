@@ -35,7 +35,7 @@
       "name": "Bootstrap Icons",
       "datasource": "npm",
       "package": "bootstrap-icons",
-      "version": "1.13.1",
+      "version": "1.13.2",
       "folders": ["assets/third-party/bootstrap-icons/", "static/third-party/bootstrap-icons/"],
       "files": {
         "assets/third-party/bootstrap-icons/bootstrap-icons.svg": "bootstrap-icons.svg",
