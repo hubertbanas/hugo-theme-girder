@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Preview and build the theme's demo site (exampleSite/) with Hugo in Docker.
-# Usage: ./site.sh {start|stop|restart|status|logs|build|check|help}
+# Usage: ./site.sh {start|stop|restart|status|logs|build|build-min|check|help}
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -61,6 +61,22 @@ build() {
   compose run --rm --no-deps hugo --gc --minify --baseURL "$SITE_URL"
 }
 
+build_min() {
+  # The demo built with the oldest Hugo the theme supports, hugo.toml's
+  # [module.hugoVersion] min, from Hugo's official image for that version.
+  # Any error or warning fails it, such as a template function that Hugo
+  # didn't have yet. The output and resized images stay in the container,
+  # so public/ and resources/ are left as they are.
+  local min
+  min="$(sed -nE 's/^[[:space:]]*min[[:space:]]*=[[:space:]]*"([0-9.]+)".*/\1/p' hugo.toml)"
+  [ -n "$min" ] || { echo "No [module.hugoVersion] min in hugo.toml." >&2; exit 1; }
+  echo "Building with Hugo $min, the minimum"
+  docker run --rm -u "$HOST_UID:$HOST_GID" -e HOME=/tmp -e HUGO_CACHEDIR=/tmp/hugo_cache -e HUGO_RESOURCEDIR=/tmp/resources \
+    -v "$PWD:/work/hugo-theme-girder" -w /work/hugo-theme-girder/exampleSite \
+    --entrypoint hugo "ghcr.io/gohugoio/hugo:v$min" \
+    --minify --panicOnWarning --baseURL "$SITE_URL" --destination /tmp/public
+}
+
 case "${1:-help}" in
   start)
     if running; then
@@ -96,15 +112,21 @@ case "${1:-help}" in
     build
     echo "Built into ./exampleSite/public/ for $SITE_URL"
     ;;
+  build-min)
+    build_min
+    echo "Builds with the minimum Hugo."
+    ;;
   check)
     # What CI runs: format, lint, spelling, the private-terms scan, then the
-    # build and the checks on its output. Needs Node 22+ for the tools.
+    # build and the checks on its output, and the build with the minimum
+    # Hugo. Needs Node 22+ for the tools.
     command -v npm >/dev/null || { echo "npm not found (Node 22+ is needed)." >&2; exit 1; }
     [ -d node_modules ] || npm ci --no-audit --no-fund
     npm run check
     npm run check:private
     build
     SITE_URL="$SITE_URL" npm run check:build
+    build_min
     echo "All checks passed."
     ;;
   help | -h | --help)
@@ -117,7 +139,8 @@ case "${1:-help}" in
   status    Show whether the preview server is running
   logs      Follow the Hugo server logs (Ctrl+C to exit)
   build     Production build into ./exampleSite/public/
-  check     Run CI's checks: format, lint, spelling, private terms, build, build check
+  build-min Build with the oldest Hugo the theme supports (hugo.toml's min)
+  check     Run CI's checks: format, lint, spelling, private terms, build, build check, minimum Hugo
 
 Env: PORT=1314 ./site.sh start    (default port 1313)
      SITE_URL=https://example.org/ ./site.sh build    (default has a sub-path)

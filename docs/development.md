@@ -8,10 +8,13 @@ The demo site in `exampleSite/` uses the theme from the repo itself. With [Docke
 ./site.sh start     # preview at http://localhost:1313, live reload
 ./site.sh stop
 ./site.sh build     # production build into exampleSite/public/
-./site.sh check     # what CI runs (needs Node 22+): format, lint, spelling, private terms, build, build check
+./site.sh build-min # a build with the oldest Hugo the theme supports
+./site.sh check     # what CI runs (needs Node 22+): format, lint, spelling, private terms, build, build check, minimum Hugo
 ```
 
 Another port: `PORT=1314 ./site.sh start`, or `PORT=1314` in a `.env` file. Without Docker, with Hugo extended and Dart Sass installed: `hugo server --source exampleSite --themesDir ../..` from the repo root (the clone's folder must be called `hugo-theme-girder`).
+
+The oldest Hugo the theme supports is stated in three places, `hugo.toml`'s `[module.hugoVersion] min`, `theme.toml`'s `min_version` and the README's Requirements, and `npm run check` fails unless they agree. `./site.sh build-min` builds the demo with Hugo's image for that version, and fails on any error or warning: raise the minimum, in all three, when the theme starts using something newer.
 
 The build check (`npm run check:build`) builds under a sub-path (`https://example.org/hugo-theme-girder/` by default) and fails on any link, image, script or stylesheet that would break there.
 
