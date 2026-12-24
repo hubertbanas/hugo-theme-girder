@@ -1,39 +1,125 @@
 # Page front matter
 
-What a page's front matter can set: the home page, other pages and sections, sidebars, and the layouts. Projects, the blog, blocks and charts have their own pages.
+What a page's front matter can set. All of it is optional. [Projects](projects.md), the [blog and search](blog.md), [blocks](blocks.md) and [charts](charts.md) have their own pages.
 
-**Home page** (`content/_index.md`), all optional; see [the demo's](../exampleSite/content/_index.md):
+- [The home page](#the-home-page)
+- [Any page](#any-page)
+- [Pages and sections](#pages-and-sections)
+- [Sidebars](#sidebars)
+- [Gallery](#gallery)
+- [Contact page](#contact-page)
+- [Blank page](#blank-page)
+- [Links](#links)
 
-- `slides`: the hero carousel, each `image` (under `assets/`), `kicker`, `heading`, `link`, `alt`, and optionally `text` (Markdown) and `buttons` (`label`, `link`, `style`); plus `slides_interval` (ms), `slides_label`, and `slides_autoplay: false` to start paused (visitors press play)
-- `blocks`: the parts under the hero, any [blocks](blocks.md) in any order: a tagline with buttons, cards, a banner, logos, icon boxes and so on. The page's own content comes after them unless a `content` block places it
+## The home page
+
+`content/_index.md` (see [the demo's](../exampleSite/content/_index.md)):
+
+| Key               | What it does                                                                                                                          |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `slides`          | The hero carousel; each slide is listed below                                                                                         |
+| `slides_interval` | How long each slide shows, in ms (default 5000)                                                                                       |
+| `slides_autoplay` | `false`: starts paused, and visitors press play                                                                                       |
+| `slides_label`    | The carousel's name for screen readers                                                                                                |
+| `blocks`          | The parts under the hero, any [blocks](blocks.md) in any order. The page's own content comes last, unless a `content` block places it |
+
+A slide has an `image` (under `assets/`), with `alt` if the photo says something the text doesn't, a `kicker` (a small line above the heading), a `heading`, a `link` for it, `text` (Markdown) and `buttons` (`label`, `link`, `style`).
+
+```yaml
+slides:
+  - image: images/hero/bridge.jpg
+    kicker: SINCE 1994
+    heading: We build bridges
+    link: /projects/
+blocks:
+  - type: tagline
+    text: Engineering you can stand on.
+    buttons:
+      - { label: CONTACT US, link: /contact/ }
+```
 
 The older keys `tagline`, `buttons`, `featured`, `cards`, `banner` and `logos` are deprecated: [Upgrading](upgrading.md) shows how to move them into `blocks`.
 
-**Pages and sections**, all optional:
+## Any page
 
-- `image`: a photo beside the text; with `intro` (Markdown), the intro sits beside the photo and the content follows below
-- `facts` (Markdown lines, under `facts_heading`) and `links` (`title`, `link`, under `links_heading`; `links_heading: ""` for none), each link at least 24 px tall so it's easy to hit
-- `figures`: images (`src`, `alt`) in two columns below the text
-- `charts`: charts drawn from data when the site is built, in the same two columns, after the figures; see [Charts](charts.md)
-- `logo_image`, `logo_link`, `logo_in_column`: a logo above the text
-- `justify`: `paragraphs` or `paragraphs-and-lists`
-- `list_pages: true` on a section: list its pages at the end
-- `blocks`: [blocks](blocks.md) after the text
-- `title_band`, `title_image`: as the site settings, for this page; `subtitle`: a line under the title
-- `sidebar`: `left` or `right` (default), a column beside the text on desktop, below it on phones and tablets, or `false` for none (on a page whose section's `cascade` gives it one); `sidebar_blocks`: what's in it, in order (default: `section_nav`), each a `type`:
-  - `section_nav`: the pages of this page's section, this one marked (`heading` replaces the section's name)
-  - `text`: `heading`, `text` (Markdown)
-  - `links`: `heading`, `links` (`title`, `link`)
-  - `download`: `file`, `title`, `text`, as the [`download` block](blocks.md)
-  - `contact`: `heading`, and the details from `[params.contact]`
-  - `recent_posts`: `heading`, `count` (default 5), `section` (the blog's path; default: the page's blog, else the site's first): the latest posts, with their dates
-  - `terms`: `heading`, `taxonomy` (default `categories`): its terms, as links
-  - `search`: `heading`, and a search box (needs a [search page](blog.md#search))
+With every layout, except where noted:
 
-  To give every page of a section the same sidebar, set these under `cascade` in the section's `_index.md` (see [the demo's Offices](../exampleSite/content/about/offices/_index.md)).
+| Key                         | What it does                                                                      |
+| --------------------------- | --------------------------------------------------------------------------------- |
+| `title`, `description`      | The heading and browser tab; the meta description, also shown on the page's cards |
+| `subtitle`                  | A line under the title                                                            |
+| `title_band`, `title_image` | As the [site settings](settings.md#page-layout), for this page                    |
+| `share_image`               | The picture for [sharing](settings.md#sharing), if not the page's `image`         |
+| `blocks`                    | [Blocks](blocks.md) after the text                                                |
+| `sidebar`, `sidebar_blocks` | A column beside the text: [Sidebars](#sidebars)                                   |
+| `justify`                   | `paragraphs`, or `paragraphs-and-lists`: set justified                            |
+| `search`                    | `false`: left out of the [search page](blog.md#search)                            |
 
-`justify`, `blocks` and the sidebar work with every layout too (gallery, contact, projects and project, blog and post, search, and the categories and tags pages), not only on plain pages; the home page has its own `blocks`, and `layout: blank` none of them. A `cascade` reaches pages of every layout, the categories and tags pages too when it's on the home page: to keep one page out, set `sidebar: false`, `blocks: []` or `justify: false` on it, or limit the cascade with Hugo's [`target`](https://gohugo.io/content-management/front-matter/#target).
+`layout: blank` has no `blocks`, `justify` or sidebar, and the home page has only its `blocks`.
 
-**Layouts**: `layout: gallery` on a page bundle shows its photos (captions from `resources` titles; see [Gallery](../exampleSite/content/gallery/index.md)), as square thumbnails four to a row; or, with `gallery_rows` (photos per row, the last number repeating: `[4, 3]` is four, then threes), in rows that fill the width, each photo `gallery_height` px tall (default 400). `layout: contact` shows the map and contact details. `layout: blank` shows the page on its own, without the header, menu and footer (a "coming soon" or campaign page): the logo, the title, `subtitle`, the content, on the page's `title_image` (darkened) if it has one, and `countdown` (a date and time, `2027-06-01T09:00:00-04:00`): boxes with the days, hours, minutes and seconds left, or just the date without scripts and once it has passed. See [the demo's](../exampleSite/content/coming-soon.md).
+A section's `cascade` sets any of these for all the pages under it, whatever their layout; on the home page, for the whole site, the categories and tags pages too. To keep one page out, set `sidebar: false`, `blocks: []` or `justify: false` on it, or limit the cascade with Hugo's [`target`](https://gohugo.io/content-management/front-matter/#target).
 
-Links in front matter and in Markdown may be page paths (`/services/`, `../history.md`): the theme turns them into the right URLs. Links to other sites open in a new tab, and say so to screen readers, wherever they're set: Markdown, menus, the header's social links and front matter.
+## Pages and sections
+
+Without a `layout`, a page shows its text and, if set:
+
+| Key                           | What it does                                                                             |
+| ----------------------------- | ---------------------------------------------------------------------------------------- |
+| `image`, `image_alt`          | A photo beside the text, under `assets/`, and its alt text                               |
+| `intro`                       | With `image`: Markdown beside the photo, and the page's text below the two               |
+| `facts`, `facts_heading`      | A list of short points (Markdown), and its heading (default "Quick facts")               |
+| `links`, `links_heading`      | A list of links (`title`, `link`), and its heading (default "Learn more"; `""` for none) |
+| `figures`                     | Images (`src`, `alt`) in two columns below the text                                      |
+| `charts`                      | [Charts](charts.md), in the same two columns, after the figures                          |
+| `logo_image`, `logo_alt`      | A logo above the text, and its alt text (default: the page's title)                      |
+| `logo_link`, `logo_in_column` | Where the logo links to; `true` narrows it to a third of the page                        |
+| `list_pages`                  | On a section, `true`: its pages listed at the end                                        |
+
+## Sidebars
+
+`sidebar: right` (the default) or `left` puts a column beside the text on desktop, and below it on phones and tablets. `sidebar_blocks` is what's in it, in order; without it, `section_nav`:
+
+| `type`         | Shows                                                                                                                                    |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `section_nav`  | The pages of this page's section, this one marked                                                                                        |
+| `text`         | `text` (Markdown)                                                                                                                        |
+| `links`        | `links`, each `title` and `link`                                                                                                         |
+| `download`     | `file`, `title` and `text`, as the [`download` block](blocks.md)                                                                         |
+| `contact`      | The [contact details](settings.md#contact-details-and-the-map)                                                                           |
+| `recent_posts` | The latest posts with their dates: `count` (default 5), and `section`, the blog's path (default: the page's blog, else the site's first) |
+| `terms`        | The terms of a `taxonomy` (default `categories`), as links                                                                               |
+| `search`       | A search box; it needs a [search page](blog.md#search)                                                                                   |
+
+Each can have a `heading`. To give every page of a section the same sidebar, use `cascade` in its `_index.md` (as [the demo's Offices](../exampleSite/content/about/offices/_index.md)):
+
+```yaml
+cascade:
+  sidebar: left
+  sidebar_blocks:
+    - type: section_nav
+    - type: contact
+      heading: Contact
+```
+
+## Gallery
+
+`layout: gallery`, on a page bundle, shows its photos, which open in a photo viewer. The first sits beside the text. Captions, which are also the alt texts, come from the `title` of each photo in `resources` (see [the demo's](../exampleSite/content/gallery/index.md)).
+
+| Key              | What it does                                                                                                                                                            |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `gallery_rows`   | How many photos go in each row, 1 to 6, the last number repeating: `[4, 3]` is four, then threes. The rows fill the width. Without it, square thumbnails, four to a row |
+| `gallery_height` | With `gallery_rows`: each photo's height in px (default 400)                                                                                                            |
+
+## Contact page
+
+`layout: contact` shows the map and the contact details from the [site settings](settings.md#contact-details-and-the-map), then the page's text.
+
+## Blank page
+
+`layout: blank` shows a page on its own, without the header, menu and footer, for a "coming soon" or campaign page: the logo, the title, the `subtitle` and the text, on the page's `title_image` if it has one (see [the demo's](../exampleSite/content/coming-soon.md)).
+
+`countdown`, a date and time (`2027-06-01T09:00:00-04:00`), adds the days, hours, minutes and seconds left to it; without scripts, and once it has passed, just the date.
+
+## Links
+
+Links in front matter and in Markdown can be page paths (`/services/`, `../history.md`), which the theme turns into the right URLs. Links to other sites open in a new tab, and say so to screen readers, wherever they're set.
