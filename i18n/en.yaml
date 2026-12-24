@@ -60,3 +60,14 @@ countdown_days: Days
 countdown_hours: Hours
 countdown_minutes: Minutes
 countdown_seconds: Seconds
+
+# Projects (layout: projects, layout: project)
+projects_filter: Filter projects
+projects_all: All
+projects_shown: '{count} projects shown'
+projects_shown_one: 1 project shown
+project_details: Project details
+project_category: Category
+project_nav: More projects
+project_previous: Previous project
+project_next: Next project

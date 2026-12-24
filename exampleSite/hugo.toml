@@ -9,6 +9,16 @@ themesDir = "../.."
 enableRobotsTXT = true
 disableKinds = ["taxonomy", "term", "rss"]
 
+# The Gallery page borrows the photos in assets/images/pages/ as its own
+# (a site keeps its gallery photos in the page's folder instead). Adding a
+# content mount replaces the default one, so content/ is mounted too.
+[[module.mounts]]
+  source = "content"
+  target = "content"
+[[module.mounts]]
+  source = "assets/images/pages"
+  target = "content/gallery"
+
 [params]
   description = "Girder, a Hugo theme for company sites. Demo content: lorem ipsum."
 
@@ -240,6 +250,11 @@ disableKinds = ["taxonomy", "term", "rss"]
     pageRef = "/blocks"
     parent = "elements"
     weight = 2
+  [[menus.main]]
+    name = "Gallery"
+    pageRef = "/gallery"
+    parent = "elements"
+    weight = 3
 
   [[menus.main]]
     name = "Contact"

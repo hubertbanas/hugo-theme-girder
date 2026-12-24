@@ -13,6 +13,7 @@ A boxed, corporate [Hugo](https://gohugo.io/) theme for company sites: a hero ca
 - Navigation three levels deep, with dropdowns on desktop and a MENU button on phones
 - Content blocks on any page, in any order: icon boxes, testimonials, a call to action, downloads, featured pages, text; and shortcodes for buttons, icons and downloads
 - Page layouts: text beside a photo, quick-facts and link lists, figures, charts drawn from front-matter data, section listings, a photo gallery with a lightbox, and a contact page with an OpenStreetMap map
+- Projects: a grid of project cards with category buttons, and a page per project with its details, photos and links to the previous and next ones
 - Responsive WebP images in several sizes, made by Hugo from your originals
 - Dark mode: follows the visitor's device, with an optional header button to pick automatic, light or dark (remembered, applied before the page is drawn); or the site stays light or dark for everyone
 - Colors for both schemes set in your site config; your own styles in one file
@@ -113,9 +114,39 @@ Menus: `main` is the navigation (up to three levels, with `parent`), `footer` th
 
   To give every page of a section the same sidebar, set these under `cascade` in the section's `_index.md` (see [the demo's Offices](exampleSite/content/about/offices/_index.md)).
 
-**Layouts**: `layout: gallery` on a page bundle shows its photos (captions from `resources` titles; see [Projects](exampleSite/content/projects/index.md)), as square thumbnails four to a row; or, with `gallery_rows` (photos per row, the last number repeating: `[4, 3]` is four, then threes), in rows that fill the width, each photo `gallery_height` px tall (default 400). `layout: contact` shows the map and contact details. `layout: blank` shows the page on its own, without the header, menu and footer (a "coming soon" or campaign page): the logo, the title, `subtitle`, the content, on the page's `title_image` (darkened) if it has one, and `countdown` (a date and time, `2027-06-01T09:00:00-04:00`): boxes with the days, hours, minutes and seconds left, or just the date without scripts and once it has passed. See [the demo's](exampleSite/content/coming-soon.md).
+**Layouts**: `layout: gallery` on a page bundle shows its photos (captions from `resources` titles; see [Gallery](exampleSite/content/gallery/index.md)), as square thumbnails four to a row; or, with `gallery_rows` (photos per row, the last number repeating: `[4, 3]` is four, then threes), in rows that fill the width, each photo `gallery_height` px tall (default 400). `layout: contact` shows the map and contact details. `layout: blank` shows the page on its own, without the header, menu and footer (a "coming soon" or campaign page): the logo, the title, `subtitle`, the content, on the page's `title_image` (darkened) if it has one, and `countdown` (a date and time, `2027-06-01T09:00:00-04:00`): boxes with the days, hours, minutes and seconds left, or just the date without scripts and once it has passed. See [the demo's](exampleSite/content/coming-soon.md).
 
 Links in front matter and in Markdown may be page paths (`/services/`, `../history.md`): the theme turns them into the right URLs. Links to other sites open in a new tab, and say so to screen readers, wherever they're set: Markdown, menus, the header's social links and front matter.
+
+### Projects
+
+A section of projects, each a page bundle with its photos (see [the demo's](exampleSite/content/projects/)):
+
+```yaml
+# content/projects/_index.md
+title: Projects
+layout: projects
+cascade:
+  layout: project # every project in the section
+```
+
+```yaml
+# content/projects/sea-crossing/index.md, beside its photos
+title: Sea Crossing
+description: A long bridge over open water. # on its card
+weight: 1 # the order of the cards, and of previous and next
+category: Bridges # or a list: [Buildings, Design]
+details:
+  - { label: Client, value: Lorem Transit Authority, icon: building }
+  - { label: Completed, value: '2024', icon: calendar3 }
+resources: # photo captions, as on a gallery page
+  - src: 01-sea-bridge.jpg
+    title: A long sea crossing
+```
+
+- `layout: projects` lists the section's pages as cards: a picture, the title, the categories and the `description`. Buttons above them show one category at a time (with a script; without one every project shows, and there are no buttons). `filter: false` leaves the buttons out. Its own text comes first.
+- `layout: project` shows the text beside a "Project details" box: the categories, then each of `details`, with an optional [icon](#icons); `value` is Markdown. Below them: the photos in the bundle, as on a gallery page (`gallery_rows`, `gallery_height`), opening in the photo viewer; then links to the previous and next projects.
+- The card's picture is the project's `image` (a photo in the bundle, or a file under `assets/`), else its first photo.
 
 ### Charts
 

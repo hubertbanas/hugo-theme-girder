@@ -1,0 +1,11 @@
+{{- /* A project's picture, for its card: its image (a photo in its bundle,
+       or a file under assets/), else the first photo in its bundle, else
+       nothing. Returns a resource or false. */ -}}
+{{- $image := false -}}
+{{- with .Params.image -}}
+  {{- $image = or ($.Resources.Get .) (resources.Get .) -}}
+  {{- if not $image }}{{ errorf "%s: image: no file %q in the page's bundle or under assets/" $.Path . }}{{ end -}}
+{{- else -}}
+  {{- with .Resources.ByType "image" }}{{ $image = index . 0 }}{{ end -}}
+{{- end -}}
+{{- return $image -}}
