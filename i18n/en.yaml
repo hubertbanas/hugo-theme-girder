@@ -71,3 +71,31 @@ project_category: Category
 project_nav: More projects
 project_previous: Previous project
 project_next: Next project
+
+# Blog (layout: blog, layout: post) and its taxonomy pages
+post_by: 'By {{ .author }}'
+reading_time:
+  one: 1 min read
+  other: '{{ .Count }} min read'
+post_tags: Tags
+post_nav: More posts
+post_previous: Previous post
+post_next: Next post
+pagination_label: Pages of posts
+pagination_page: 'Page {{ . }}'
+pagination_newer: Newer posts
+pagination_older: Older posts
+posts_count:
+  one: 1 post
+  other: '{{ .Count }} posts'
+recent_posts: Recent posts
+
+# Search (layout: search, and its box on the 404 page and in sidebars)
+search_label: Search the site
+search_placeholder: Search
+search_button: Search
+search_results: '{count} results for “{query}”'
+search_results_one: '1 result for “{query}”'
+search_none: 'No results for “{query}”'
+search_error: Search isn't available right now. Please try again later.
+search_noscript: Search needs JavaScript, which is turned off in this browser.

@@ -4,6 +4,11 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Blog: `layout: blog` on a section shows its posts, newest first, as cards a page at a time (`pager_size`), with a feed link when the section has an RSS output; `layout: post` shows a post's date, `author`, reading time (`reading_time: true`), categories, `image`, text, tags, and its previous and next posts. With taxonomies on, categories and tags link to their own pages, which list their posts.
+- Search: a page with `layout: search` searches an index of the site's pages built with it, by a script, without a server or outside service; the 404 page gets a search box that sends to it.
+- Sidebar blocks `recent_posts`, `terms` (a taxonomy's terms) and `search`.
+- Demo: a News blog with five posts, category and tag pages, and a Search page.
+
 ## [0.8.0] - 2026-12-24
 
 - Projects: `layout: projects` on a section shows its pages as a grid of cards (picture, title, categories, description) with buttons that show one category at a time (`filter: false` leaves them out); `layout: project` shows a project's text beside its `details` (rows with a label, a value and an icon, after its `category`), the photos in its bundle with the photo viewer, and links to the previous and next projects.

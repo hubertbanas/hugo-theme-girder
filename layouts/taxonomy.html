@@ -1,0 +1,17 @@
+{{/* A taxonomy's page (all the categories, or all the tags): its terms,
+     A to Z, each with how many pages it has. */}}
+{{ define "main" }}
+{{ partial "page-title.html" . }}
+<div class="page-content">
+  <div class="container">
+    <div class="blog">
+      {{ .Content }}
+      <ul class="term-list">
+        {{- range .Data.Terms.Alphabetical }}
+        <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> <span class="term-list__count">{{ T "posts_count" .Count }}</span></li>
+        {{- end }}
+      </ul>
+    </div>
+  </div>
+</div>
+{{ end }}

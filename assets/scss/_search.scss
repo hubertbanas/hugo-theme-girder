@@ -1,0 +1,111 @@
+// Search (layout: search): the search box (also on the 404 page and in
+// sidebars) and the results. In the stylesheet only when the site has a
+// search page (main-css.html's feature-search flag).
+@use 'hugo:vars' as hugo;
+@use 'variables' as *;
+
+@if hugo.$feature-search == 'true' {
+  .search-form {
+    display: flex;
+    max-width: 560px;
+
+    .page-content > .container > & {
+      margin-top: 20px;
+    }
+  }
+
+  .search-form__input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    padding: 0 12px;
+    border: 2px solid $color-btn-border;
+    border-right: 0;
+    border-radius: 2px 0 0 2px;
+    background: $color-background;
+    color: $color-text;
+    font: inherit;
+
+    &::placeholder {
+      color: $color-muted;
+      opacity: 1;
+    }
+  }
+
+  .search-form__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 0 2px 2px 0;
+    background: $color-primary;
+    color: $color-white;
+    cursor: pointer;
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    &:hover {
+      background: $color-primary-dark;
+    }
+  }
+
+  .page-content > .container > .search-page:first-child {
+    margin-top: 60px;
+  }
+
+  .search-page > :first-child {
+    margin-top: 0;
+  }
+
+  .page-content .search-page__status {
+    margin: 20px 0 0;
+    font-weight: 700;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  .page-content .search-results {
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .search-results__item {
+    padding: 15px 0;
+
+    & + & {
+      border-top: 1px solid $color-border;
+    }
+
+    .search-results__title {
+      @include plain-heading;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+  }
+
+  .page-content .search-results__section {
+    margin: 2px 0 0;
+    color: $color-muted;
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+
+  .page-content .search-results__text {
+    margin: 6px 0 0;
+    font-size: 14px;
+    line-height: 21px;
+  }
+}

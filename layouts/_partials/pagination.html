@@ -1,0 +1,19 @@
+{{- /* Links to a blog's pages of posts (param: the pager): newer posts,
+       each page's number (the current one marked), older posts. Nothing
+       when there's one page. */ -}}
+{{- $pager := . -}}
+{{- if gt $pager.TotalPages 1 -}}
+<nav class="pagination" aria-label="{{ T "pagination_label" }}">
+  <ul class="pagination__list">
+    {{- with $pager.Prev }}
+    <li><a class="pagination__link pagination__link--prev" href="{{ .URL }}" rel="prev">{{ T "pagination_newer" }}</a></li>
+    {{- end }}
+    {{- range $pager.Pagers }}
+    <li>{{ if eq .PageNumber $pager.PageNumber }}<a class="pagination__link" href="{{ .URL }}" aria-current="page" aria-label="{{ T "pagination_page" .PageNumber }}">{{ .PageNumber }}</a>{{ else }}<a class="pagination__link" href="{{ .URL }}" aria-label="{{ T "pagination_page" .PageNumber }}">{{ .PageNumber }}</a>{{ end }}</li>
+    {{- end }}
+    {{- with $pager.Next }}
+    <li><a class="pagination__link pagination__link--next" href="{{ .URL }}" rel="next">{{ T "pagination_older" }}</a></li>
+    {{- end }}
+  </ul>
+</nav>
+{{- end -}}

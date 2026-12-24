@@ -19,7 +19,11 @@
          blank, countdown  a page with layout: blank, and one with a
                          countdown (blank.html)
          projects, project  a page with layout: projects or layout:
-                         project (_projects.scss) */ -}}
+                         project (_projects.scss)
+         blog            a page with layout: blog or post, or a taxonomy's
+                         or term's page (_blog.scss)
+         sidebar-posts   a sidebar with recent_posts or terms
+         search          a page with layout: search (_search.scss) */ -}}
 {{- $footer := site.Params.footer | default dict -}}
 {{- $f := dict
   "topbar" (partialCached "topbar-used.html" . "topbar-used")
@@ -50,12 +54,17 @@
 {{- $countdown := false -}}
 {{- $projects := false -}}
 {{- $project := false -}}
+{{- $blog := false -}}
+{{- $sidebarPosts := false -}}
+{{- $search := false -}}
 {{- range hugo.Sites }}{{ range .Pages -}}
   {{- with .Params.title_band }}{{ $bands = $bands | append . }}{{ end -}}
   {{- with .Params.title_image }}{{ $titleImage = true }}{{ end -}}
   {{- with .Params.subtitle }}{{ $subtitle = true }}{{ end -}}
   {{- if or .Params.sidebar .Params.sidebar_blocks }}{{ $sidebar = true }}{{ end -}}
-  {{- range .Params.sidebar_blocks }}{{ if eq .type "download" }}{{ $sidebarDownload = true }}{{ end }}{{ end -}}
+  {{- range .Params.sidebar_blocks }}{{ if eq .type "download" }}{{ $sidebarDownload = true }}{{ end }}{{ if in (slice "recent_posts" "terms") .type }}{{ $sidebarPosts = true }}{{ end }}{{ end -}}
+  {{- if or (in (slice "blog" "post") .Layout) (in (slice "taxonomy" "term") .Kind) }}{{ $blog = true }}{{ end -}}
+  {{- if eq .Layout "search" }}{{ $search = true }}{{ end -}}
   {{- if eq .Layout "projects" }}{{ $projects = true }}{{ end -}}
   {{- if eq .Layout "project" }}{{ $project = true }}{{ end -}}
   {{- if eq .Layout "blank" }}{{ $blank = true }}{{ with .Params.countdown }}{{ $countdown = true }}{{ end }}{{ end -}}
@@ -77,6 +86,9 @@
   "countdown" $countdown
   "projects" $projects
   "project" $project
+  "blog" $blog
+  "sidebar-posts" $sidebarPosts
+  "search" $search
 ) -}}
 {{- $extras := false -}}
 {{- range site.Home.Params.slides }}{{ if or .text .buttons }}{{ $extras = true }}{{ end }}{{ end -}}

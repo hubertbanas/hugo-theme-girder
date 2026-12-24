@@ -1,0 +1,15 @@
+{{- /* A post's card on a blog: its picture (project-image.html), title,
+       date and other details (post-meta.html), and its description, else
+       the start of its text. */ -}}
+{{- $image := partial "project-image.html" . -}}
+<article class="post-card{{ if $image }} post-card--with-image{{ end }}">
+  {{- with $image }}
+  <a class="post-card__picture" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "img.html" (dict "image" . "alt" "" "width" 270 "height" 180) }}</a>
+  {{- end }}
+  <div class="post-card__body">
+    <h2 class="post-card__title"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
+    {{ partial "post-meta.html" . }}
+    <p class="post-card__summary">{{ .Description | default (.Summary | plainify | htmlUnescape | truncate 220) }}</p>
+  </div>
+</article>
+{{- /* chomp trailing newline */ -}}

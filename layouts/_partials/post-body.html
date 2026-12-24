@@ -1,0 +1,31 @@
+{{- /* A post (layout: post): its details, picture, text, tags, and the
+       previous and next posts. */ -}}
+{{- $image := false -}}
+{{- with .Params.image -}}
+  {{- $image = or ($.Resources.Get .) (resources.Get .) -}}
+  {{- if not $image }}{{ errorf "%s: image: no file %q in the page's bundle or under assets/" $.Path . }}{{ end -}}
+{{- end -}}
+<article class="post">
+  {{ partial "post-meta.html" . }}
+  {{- with $image }}
+  <div class="post__image">{{ partial "img.html" (dict "image" . "alt" ($.Params.image_alt | default "") "width" 1140 "widths" (slice 640 960 1140 1600) "sizes" "(max-width: 1170px) 100vw, 1140px") }}</div>
+  {{- end }}
+  <div class="post__content">
+    {{ .Content }}
+  </div>
+  {{- with partial "post-terms.html" (dict "page" . "taxonomy" "tags") }}
+  <p class="post-tags"><span class="post-tags__label">{{ T "post_tags" }}:</span> {{ . }}</p>
+  {{- end }}
+  {{- /* The blog's posts, oldest first: the previous post is the older one. */}}
+  {{- $blog := partial "blog-section.html" . }}
+  {{- $pages := $blog.RegularPagesRecursive.ByDate }}
+  {{- $prev := false }}{{ $next := false }}
+  {{- range $i, $p := $pages }}
+    {{- if eq $p $ }}
+      {{- if gt $i 0 }}{{ $prev = index $pages (sub $i 1) }}{{ end }}
+      {{- if lt (add $i 1) (len $pages) }}{{ $next = index $pages (add $i 1) }}{{ end }}
+    {{- end }}
+  {{- end }}
+  {{ partial "prev-next.html" (dict "class" "post-nav" "label" (T "post_nav") "prev" $prev "next" $next "prev_label" (T "post_previous") "next_label" (T "post_next")) }}
+</article>
+{{- /* chomp trailing newline */ -}}

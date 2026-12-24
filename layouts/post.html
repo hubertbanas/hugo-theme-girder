@@ -1,0 +1,23 @@
+{{/* layout: post (usually from the blog section's cascade): the post's
+     date, author, reading time and categories (post-meta.html), its
+     picture, the text, its tags, and links to the previous (older) and
+     next (newer) posts of the blog. Front matter:
+       date              the post's date
+       author            its author's name
+       reading_time      true: "3 min read" in the line with the date
+       categories, tags  names; links to their pages when the site has
+                         taxonomies, else plain text
+       image             a picture above the text (a photo in the post's
+                         bundle, or a file under assets/), with image_alt;
+                         also the picture on its card and when it's shared
+       sidebar, sidebar_blocks  as on any page (with-sidebar.html)
+       blocks            as on any page, after the post */}}
+{{ define "main" }}
+{{ partial "page-title.html" . }}
+<div class="page-content">
+  <div class="container">
+    {{ $body := partial "post-body.html" . }}
+    {{ if or .Params.sidebar .Params.sidebar_blocks }}{{ partial "with-sidebar.html" (dict "page" . "body" $body) }}{{ else }}{{ $body }}{{ end }}
+  </div>{{ with .Params.blocks }}{{ partial "blocks.html" (dict "page" $ "blocks" .) }}{{ end }}
+</div>
+{{ end }}

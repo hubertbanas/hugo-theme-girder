@@ -1,0 +1,15 @@
+{{- /* A page's terms in a taxonomy (params: page, taxonomy), comma
+       separated: links to their pages when the site has them, else the
+       names from front matter. Returns HTML, or "" when it has none. */ -}}
+{{- $page := .page -}}
+{{- $out := slice -}}
+{{- with $page.GetTerms .taxonomy -}}
+  {{- range . -}}
+    {{- $out = $out | append (cond (ne .RelPermalink "") (printf "<a href=%q>%s</a>" .RelPermalink (.LinkTitle | htmlEscape)) (.LinkTitle | htmlEscape)) -}}
+  {{- end -}}
+{{- else -}}
+  {{- $names := index $page.Params .taxonomy | default slice -}}
+  {{- if not (reflect.IsSlice $names) }}{{ $names = slice $names }}{{ end -}}
+  {{- range $names }}{{ $out = $out | append (. | htmlEscape) }}{{ end -}}
+{{- end -}}
+{{- return (delimit $out ", " | safeHTML) -}}
