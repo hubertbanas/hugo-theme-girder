@@ -1,14 +1,13 @@
 {{- /* The contact details from [params.contact], as short paragraphs: the
-       address, the phones (tel: links; on a right-to-left page each number
-       stays left to right), the email and the hours. For the
-       footer's columns and the sidebar's contact block. */ -}}
+       address, the phones (girder/phone.html), the email and the hours.
+       For the footer's columns and the sidebar's contact block. */ -}}
 {{- with site.Params.contact }}
   {{- with .address }}
 <p>{{ delimit . "<br>" | safeHTML }}</p>
   {{- end }}
   {{- with .phones }}
 <p>
-    {{- range $i, $phone := . }}{{ if $i }}<br>{{ end }}{{ .label }}: <a href="tel:{{ replaceRE `[^0-9+]` `` .number }}"{{ if (partial "language.html" site.Language).rtl }} dir="ltr"{{ end }}>{{ .number }}</a>{{ end -}}
+    {{- range $i, $phone := . }}{{ if $i }}<br>{{ end }}{{ .label }}: {{ partial "girder/phone.html" . }}{{ end -}}
 </p>
   {{- end }}
   {{- with .email }}
