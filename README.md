@@ -26,7 +26,7 @@ A boxed, corporate [Hugo](https://gohugo.io/) theme for company sites: a hero ca
 
 ## Requirements
 
-- Hugo **extended** 0.166.0 or later (tested with 0.166.0 and 0.173.0)
+- Hugo **extended** 0.166.0 or later; every change is tested with that version and a current one
 - [Dart Sass](https://gohugo.io/functions/css/sass/#dart-sass) 1.79 or later on the `PATH` (Hugo's own Docker image includes it)
 
 ## Quick start
