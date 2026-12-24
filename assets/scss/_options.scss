@@ -243,17 +243,19 @@ $ink-dark: #1a1a1a;
 
 // The sticky menu, desktop only: sticky-nav.js sets the header's top to
 // minus everything above the menu, so only the menu stays in view, and
-// adds is-sticky. Without scripts the header just scrolls away.
+// adds is-sticky, and is-stuck while it's held at that top. Without
+// scripts the header just scrolls away.
 @if hugo.$feature-sticky-nav == 'true' {
   @media (min-width: #{$breakpoint-mobile + 1}) {
     .site-header.is-sticky {
       position: sticky;
+    }
 
-      // The menu bar is narrower than the box: fill the sides, so the page
-      // doesn't show through beside it.
-      .navbar {
-        background: $color-background;
-      }
+    // The menu bar is narrower than the box: while it's stuck, fill the
+    // sides, so the page scrolling under it doesn't show through. At rest
+    // they stay clear: the hero tucks up under the bar.
+    .site-header.is-stuck .navbar {
+      background: $color-background;
     }
   }
 }
