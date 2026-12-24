@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Preview and build the theme's demo site (exampleSite/) with Hugo in Docker.
-# Usage: ./site.sh {start|stop|restart|status|logs|build|build-min|check|help}
+# Usage: ./site.sh {start|stop|restart|status|logs|build|build-minimal|build-min|compare|check|help}
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -61,20 +61,61 @@ build() {
   compose run --rm --no-deps hugo --gc --minify --baseURL "$SITE_URL"
 }
 
+build_minimal() {
+  # The test site in tests/minimal/, which sets none of the theme's settings
+  # and so turns on none of its optional parts (the demo turns on nearly
+  # all of them). Any warning fails it. Into tests/minimal/public/.
+  rm -rf tests/minimal/public
+  compose run --rm --no-deps -w /work/hugo-theme-girder/tests/minimal hugo \
+    --gc --minify --panicOnWarning --baseURL "$SITE_URL"
+}
+
 build_min() {
-  # The demo built with the oldest Hugo the theme supports, hugo.toml's
-  # [module.hugoVersion] min, from Hugo's official image for that version.
-  # Any error or warning fails it, such as a template function that Hugo
-  # didn't have yet. The output and resized images stay in the container,
-  # so public/ and resources/ are left as they are.
-  local min
+  # The demo and the test site built with the oldest Hugo the theme
+  # supports, hugo.toml's [module.hugoVersion] min, from Hugo's official
+  # image for that version. Any error or warning fails it, such as a
+  # template function that Hugo didn't have yet. The output and resized
+  # images stay in the container, so public/ and resources/ are left as
+  # they are.
+  local min site
   min="$(sed -nE 's/^[[:space:]]*min[[:space:]]*=[[:space:]]*"([0-9.]+)".*/\1/p' hugo.toml)"
   [ -n "$min" ] || { echo "No [module.hugoVersion] min in hugo.toml." >&2; exit 1; }
-  echo "Building with Hugo $min, the minimum"
-  docker run --rm -u "$HOST_UID:$HOST_GID" -e HOME=/tmp -e HUGO_CACHEDIR=/tmp/hugo_cache -e HUGO_RESOURCEDIR=/tmp/resources \
-    -v "$PWD:/work/hugo-theme-girder" -w /work/hugo-theme-girder/exampleSite \
-    --entrypoint hugo "ghcr.io/gohugoio/hugo:v$min" \
-    --minify --panicOnWarning --baseURL "$SITE_URL" --destination /tmp/public
+  for site in exampleSite tests/minimal; do
+    echo "Building $site with Hugo $min, the minimum"
+    docker run --rm -u "$HOST_UID:$HOST_GID" -e HOME=/tmp -e HUGO_CACHEDIR=/tmp/hugo_cache -e HUGO_RESOURCEDIR=/tmp/resources \
+      -v "$PWD:/work/hugo-theme-girder" -w "/work/hugo-theme-girder/$site" \
+      --entrypoint hugo "ghcr.io/gohugoio/hugo:v$min" \
+      --minify --panicOnWarning --baseURL "$SITE_URL" --destination /tmp/public
+  done
+}
+
+compare() {
+  # The demo built from a commit (default: main) and from the working tree,
+  # with compose.yaml's Hugo, as ./site.sh build makes it; then
+  # scripts/compare-builds.mjs shows what changed between them. Nothing in
+  # the working tree changes but exampleSite/resources/ (resized images).
+  local ref="${1:-main}" image tmp
+  git rev-parse -q --verify "$ref^{commit}" >/dev/null || { echo "No commit $ref." >&2; exit 1; }
+  command -v node >/dev/null || { echo "node not found (Node 22+ is needed)." >&2; exit 1; }
+  image="$(compose config --images | head -n 1)"
+  tmp="$(mktemp -d)"
+  # shellcheck disable=SC2064 # $tmp is meant to be expanded now
+  trap "rm -rf '$tmp'" EXIT
+  mkdir -p "$tmp/tree/hugo-theme-girder" "$tmp/before" "$tmp/after"
+  git archive "$ref" | tar -x -C "$tmp/tree/hugo-theme-girder"
+  # Resized images are named by a hash of the photo and the settings, so the
+  # working tree's are good for the other build too, and save making them.
+  if [ -d exampleSite/resources ]; then cp -r exampleSite/resources "$tmp/tree/hugo-theme-girder/exampleSite/"; fi
+  local side tree
+  for side in before after; do
+    tree="$PWD"
+    if [ "$side" = before ]; then tree="$tmp/tree/hugo-theme-girder"; fi
+    echo "Building the demo from $([ "$side" = before ] && echo "$ref" || echo "the working tree")"
+    docker run --rm -u "$HOST_UID:$HOST_GID" -e HOME=/tmp -e HUGO_CACHEDIR=/tmp/hugo_cache \
+      -v "$tree:/work/hugo-theme-girder" -v "$tmp/$side:/out" -w /work/hugo-theme-girder/exampleSite \
+      --entrypoint hugo "$image" --quiet --minify --baseURL "$SITE_URL" --destination /out
+  done
+  node scripts/compare-builds.mjs "$tmp/before" "$tmp/after"
 }
 
 case "${1:-help}" in
@@ -112,20 +153,29 @@ case "${1:-help}" in
     build
     echo "Built into ./exampleSite/public/ for $SITE_URL"
     ;;
+  build-minimal)
+    build_minimal
+    echo "Built into ./tests/minimal/public/ for $SITE_URL"
+    ;;
   build-min)
     build_min
     echo "Builds with the minimum Hugo."
     ;;
+  compare)
+    compare "${2:-}"
+    ;;
   check)
     # What CI runs: format, lint, spelling, the private-terms scan, then the
-    # build and the checks on its output, and the build with the minimum
-    # Hugo. Needs Node 22+ for the tools.
+    # demo's and the test site's builds and the checks on their output, and
+    # the builds with the minimum Hugo. Needs Node 22+ for the tools.
     command -v npm >/dev/null || { echo "npm not found (Node 22+ is needed)." >&2; exit 1; }
     [ -d node_modules ] || npm ci --no-audit --no-fund
     npm run check
     npm run check:private
     build
     SITE_URL="$SITE_URL" npm run check:build
+    build_minimal
+    SITE_URL="$SITE_URL" SITE_DIR=tests/minimal npm run check:build
     build_min
     echo "All checks passed."
     ;;
@@ -133,14 +183,16 @@ case "${1:-help}" in
     sed -n '2,3p' "$0" | sed 's/^# \{0,1\}//'
     cat <<HELP
 
-  start     Start the preview server in the background (live reload)
-  stop      Stop and remove the preview container
-  restart   Stop, then start
-  status    Show whether the preview server is running
-  logs      Follow the Hugo server logs (Ctrl+C to exit)
-  build     Production build into ./exampleSite/public/
-  build-min Build with the oldest Hugo the theme supports (hugo.toml's min)
-  check     Run CI's checks: format, lint, spelling, private terms, build, build check, minimum Hugo
+  start          Start the preview server in the background (live reload)
+  stop           Stop and remove the preview container
+  restart        Stop, then start
+  status         Show whether the preview server is running
+  logs           Follow the Hugo server logs (Ctrl+C to exit)
+  build          Production build into ./exampleSite/public/
+  build-minimal  Build the test site with no settings into ./tests/minimal/public/
+  build-min      Build the demo and test site with the oldest Hugo the theme supports (hugo.toml's min)
+  compare [ref]  Show how the demo built from the working tree differs from ref's (default main)
+  check          Run CI's checks: format, lint, spelling, private terms, builds, build checks, minimum Hugo
 
 Env: PORT=1314 ./site.sh start    (default port 1313)
      SITE_URL=https://example.org/ ./site.sh build    (default has a sub-path)

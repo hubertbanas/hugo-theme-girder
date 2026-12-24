@@ -97,15 +97,26 @@ jobs:
         env:
           SITE_URL: ${{ steps.target.outputs.base_url }}
 
+      # A site that sets none of the theme's settings (tests/minimal/): the
+      # demo turns on nearly every optional part, so this is the build with
+      # them off. Any warning fails it; its links are checked as the demo's.
+      - name: Build and check the test site
+        run: |
+          ./site.sh build-minimal
+          SITE_DIR=tests/minimal npm run check:build
+        env:
+          SITE_URL: ${{ steps.target.outputs.base_url }}
+
       - name: Upload the site for Pages
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: exampleSite/public
 
-  # The demo built with the oldest Hugo the theme supports (hugo.toml's
-  # [module.hugoVersion] min), so a template feature newer than that fails
-  # here and not on a site that uses the theme. Warnings fail it too.
+  # The demo and the test site built with the oldest Hugo the theme
+  # supports (hugo.toml's [module.hugoVersion] min), so a template feature
+  # newer than that fails here and not on a site that uses the theme.
+  # Warnings fail it too.
   build-min:
     name: Build with the minimum Hugo
     runs-on: ubuntu-latest
@@ -120,7 +131,9 @@ jobs:
   deploy:
     name: Publish to GitHub Pages
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: [check, build]
+    # Every check, the minimum-Hugo build included, passes before the demo
+    # is published.
+    needs: [check, build, build-min]
     runs-on: ubuntu-latest
     permissions:
       pages: write

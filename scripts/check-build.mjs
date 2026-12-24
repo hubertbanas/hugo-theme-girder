@@ -1,5 +1,6 @@
-// Checks the demo site's build (exampleSite/public/) before it's published:
-// - every page in exampleSite/content/ was built, plus the 404 page,
+// Checks the demo site's build (exampleSite/public/) before it's published,
+// or another site's in this repo (SITE_DIR=tests/minimal: its public/):
+// - every page in its content/ was built, plus the 404 page,
 //   robots.txt (pointing at the sitemap) and the sitemap,
 // - the absolute addresses (canonical links, the sitemap) are on SITE_URL,
 //   and nothing links to localhost,
@@ -11,6 +12,7 @@
 // - no file is over GitHub Pages' 100 MiB limit for one file.
 // Run after a build with the same baseURL:
 //   SITE_URL=https://example.org/hugo-theme-girder/ npm run check:build
+//   SITE_URL=… SITE_DIR=tests/minimal npm run check:build
 import { access, readFile, readdir, stat } from 'node:fs/promises';
 
 const SITE = process.env.SITE_URL;
@@ -20,8 +22,9 @@ if (!SITE || !/^https:\/\/[^/]+\/([^?#]*\/)?$/.test(SITE)) {
 }
 const BASE_PATH = new URL(SITE).pathname; // "/" or "/hugo-theme-girder/"
 
-const root = new URL('../exampleSite/public/', import.meta.url);
-const content = new URL('../exampleSite/content/', import.meta.url);
+const SITE_DIR = (process.env.SITE_DIR || 'exampleSite').replace(/\/+$/, '');
+const root = new URL(`../${SITE_DIR}/public/`, import.meta.url);
+const content = new URL(`../${SITE_DIR}/content/`, import.meta.url);
 const problems = [];
 const read = (file) => readFile(new URL(file, root), 'utf8');
 const exists = (file) =>
@@ -150,6 +153,6 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(
-  `exampleSite/public/ looks right for ${SITE}: ${required.length} required files, ` +
+  `${SITE_DIR}/public/ looks right for ${SITE}: ${required.length} required files, ` +
     `${references} same-site references`,
 );
