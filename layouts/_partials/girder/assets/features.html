@@ -9,6 +9,7 @@
                          the block shortcode (_blocks.scss)
          shortcode-<name>  a page uses that shortcode (button, icon,
                          download; _shortcodes.scss)
+         charts          any page's front matter has charts (_charts.scss)
          slide-extras    a home page slide (in any language) has text or
                          buttons (_carousel.scss)
          title-band-small, title-band-none, title-image, subtitle
@@ -65,10 +66,12 @@
 {{- $sidebarPosts := false -}}
 {{- $search := false -}}
 {{- $extras := false -}}
+{{- $charts := false -}}
 {{- range hugo.Sites }}{{ range .Pages -}}
   {{- $page := . -}}
   {{- range .Params.blocks }}{{ $types = $types | append .type }}{{ end -}}
   {{- range $name, $used := $shortcodes }}{{ if and (not $used) ($page.HasShortcode $name) }}{{ $shortcodes = merge $shortcodes (dict $name true) }}{{ end }}{{ end -}}
+  {{- with .Params.charts }}{{ $charts = true }}{{ end -}}
   {{- with .Params.title_band }}{{ $bands = $bands | append . }}{{ end -}}
   {{- with .Params.title_image }}{{ $titleImage = true }}{{ end -}}
   {{- with .Params.subtitle }}{{ $subtitle = true }}{{ end -}}
@@ -111,5 +114,6 @@
   "sidebar-posts" $sidebarPosts
   "search" $search
   "slide-extras" $extras
+  "charts" $charts
 ) -}}
 {{- return $f -}}
