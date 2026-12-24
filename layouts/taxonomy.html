@@ -1,8 +1,8 @@
 {{/* A taxonomy's page (all the categories, or all the tags): its terms,
      A to Z, each with how many pages it has. */}}
 {{ define "main" }}
-{{ partial "page-title.html" . }}
-{{ partial "girder/content.html" (dict "page" . "body" (partial "inline/girder-taxonomy.html" .)) }}
+{{ partial "girder/page/page-title.html" . }}
+{{ partial "girder/page/content.html" (dict "page" . "body" (partial "inline/girder-taxonomy.html" .)) }}
 {{ end }}
 
 {{ define "_partials/inline/girder-taxonomy.html" }}

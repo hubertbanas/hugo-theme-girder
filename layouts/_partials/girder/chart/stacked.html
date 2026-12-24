@@ -1,0 +1,40 @@
+{{/* Stacked chart marks (chart.html): a legend of the series, then a row
+     per item, its label, then its bar cut into the series' parts, 2px
+     apart. Bars are as long as their totals (printed at the tip), or with
+     percent all full width. A part prints its value where it fits on a
+     375px-wide phone (the track about 185px there, 230px with percent; see
+     split.html), and none below 375px, so a stacked chart always has its
+     data table (chart.html). */}}
+{{ partial "girder/chart/legend.html" .series }}
+<div class="chart__rows">
+  {{ range .items }}
+    {{ $row := . }}
+    {{ $length := 100.0 }}
+    {{ $track := 2.3 }}
+    {{ if not $.percent }}
+      {{ $length = math.Min 100 (mul 100 (div .total $.scale)) }}
+      {{ $track = 1.85 }}
+    {{ end }}
+    <span class="chart__label">{{ .label }}</span>
+    <span class="chart__track{{ if $.percent }} chart__track--full{{ end }}">
+      <svg class="chart__stacked" width="{{ printf "%.2f" $length }}%" height="28" focusable="false">
+        {{- $x := 0.0 -}}
+        {{- range $k, $v := .values -}}
+          {{- if gt $v 0 -}}
+            {{- $w := mul 100 (div $v $row.total) -}}
+            {{- $text := index $row.texts $k -}}
+            {{- $fits := ge (mul $track (div (mul $length $w) 100)) (add 16 (mul 11.4 (len $text))) -}}
+            <svg x="{{ printf "%.2f" $x }}%" width="{{ printf "%.2f" $w }}%" height="28">
+              <rect class="chart__mark--{{ add $k 1 }} chart__part" width="100%" height="28" rx="4"></rect>
+              {{- if $fits -}}
+                <text class="chart__ink--{{ add $k 1 }}" x="8" y="14" dominant-baseline="central">{{ $text }}</text>
+              {{- end -}}
+            </svg>
+            {{- $x = add $x $w -}}
+          {{- end -}}
+        {{- end -}}
+      </svg>
+      {{ if not $.percent }}<span class="chart__value">{{ .totalText }}</span>{{ end }}
+    </span>
+  {{ end }}
+</div>

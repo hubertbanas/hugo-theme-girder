@@ -1,0 +1,4 @@
+{{- /* Whether a page has a sidebar: sidebar or sidebar_blocks is set, and
+       sidebar isn't false (which turns off one a section's cascade gives
+       it). For girder/page/content.html and features.html. Returns a bool. */ -}}
+{{- return and (ne .Params.sidebar false) (not (not (or .Params.sidebar .Params.sidebar_blocks))) -}}

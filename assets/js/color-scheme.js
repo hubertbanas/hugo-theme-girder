@@ -10,10 +10,10 @@
   var root = document.documentElement;
   // The button's label for each scheme ("Color scheme: automatic").
   var names = {
-    auto: '{{ partial "js-text.html" (T "color_scheme" (dict "scheme" (T "color_scheme_auto"))) }}',
+    auto: '{{ partial "girder/assets/js-text.html" (T "color_scheme" (dict "scheme" (T "color_scheme_auto"))) }}',
     light:
-      '{{ partial "js-text.html" (T "color_scheme" (dict "scheme" (T "color_scheme_light"))) }}',
-    dark: '{{ partial "js-text.html" (T "color_scheme" (dict "scheme" (T "color_scheme_dark"))) }}',
+      '{{ partial "girder/assets/js-text.html" (T "color_scheme" (dict "scheme" (T "color_scheme_light"))) }}',
+    dark: '{{ partial "girder/assets/js-text.html" (T "color_scheme" (dict "scheme" (T "color_scheme_dark"))) }}',
   };
   var device = window.matchMedia('(prefers-color-scheme: dark)');
   var current = 'auto';
@@ -46,7 +46,9 @@
     button.setAttribute('aria-label', name);
     button.title =
       name +
-      (current === 'auto' ? ' ({{ partial "js-text.html" (T "color_scheme_auto_hint") }})' : '');
+      (current === 'auto'
+        ? ' ({{ partial "girder/assets/js-text.html" (T "color_scheme_auto_hint") }})'
+        : '');
   }
 
   // The first press always changes what's on screen: automatic -> the

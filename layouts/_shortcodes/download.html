@@ -2,4 +2,4 @@
        {{< download file="brochure.pdf" title="Our brochure" >}}Optional
        text{{< /download >}}. file: in the page's bundle, under assets/, or
        a path or URL (then without a size). See download-box.html. */ -}}
-{{- partial "download-box.html" (dict "page" .Page "file" (.Get "file" | default (.Get 0)) "title" (.Get "title") "text" (strings.TrimSpace (.Inner | default ""))) -}}
+{{- partial "girder/blocks/download-box.html" (dict "page" .Page "file" (.Get "file" | default (.Get 0)) "title" (.Get "title") "text" (strings.TrimSpace (.Inner | default ""))) -}}

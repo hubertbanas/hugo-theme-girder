@@ -1,0 +1,303 @@
+{{/* A chart drawn at build time from data: HTML for the text, SVG for the
+     marks, colors from _charts.scss. No JavaScript, no inline styles. The
+     marks of each type are drawn by chart/<type>.html.
+     Params: chart (one entry of a page's charts), page.
+
+     A chart:
+       title          required: shown above the chart, and its name for
+                      screen readers
+       type           bar (the default): a horizontal bar per item
+                      column: a vertical bar per item
+                      line: a line through the items, in their order (e.g.
+                        years); with series, a line per series
+                      split: one whole cut into 2 to 6 parts, side by side
+                        in one bar
+                      stacked: a bar per item, each cut into its series
+                        (2 to 6), e.g. staff by discipline per year
+                      pie: one whole cut into 2 to 6 slices, beside a
+                        legend; donut: the same as a ring, with center
+                        (and center_label) in its middle
+       data           a list of {label, value}; with series (line, stacked)
+                      {label, values}, a value per series. Values are
+                      numbers of 0 or more.
+       data_file      instead of data: a CSV, JSON or YAML file beside the
+                      page (in its bundle) or under assets/. A CSV has a
+                      header row, then label and value, or label and a
+                      value per series (the header names the series). JSON
+                      and YAML hold the same list as data.
+       series         line and stacked: the series' names (default: a CSV's
+                      header)
+       percent        stacked: every bar full width, its parts as shares of
+                      it, instead of bars as long as their totals
+       center, center_label
+                      donut: a short text in the middle (e.g. "67%") and a
+                      line under it (e.g. "with a degree")
+       highlight      bar and column: a label, or a list of them, drawn in
+                      the palette's first color; the others go grey
+       prefix, unit   printed before and after each value, e.g. "$", "%"
+                      or " km"
+       decimals       how many decimals to print (default: as many as the
+                      data has); values get thousands separators in the
+                      site's language
+       max            bar, column and line: the value at full length
+                      (default: the largest value)
+       palette        primary, categorical or custom (_charts.scss); default
+                      [params.charts] palette, or primary
+       note           Markdown under the chart, e.g. where the numbers come
+                      from
+       table          the numbers as a table under a "Data" toggle
+                      ([params.charts] data_label): closed (the default),
+                      open (shown when the page loads) or none (no table
+                      when the chart shows every value; see below);
+                      default [params.charts] table, or closed
+       label_heading, value_heading
+                      the data table's column headings (default "Item" and
+                      "Value"); with series, the series' names follow the
+                      first
+       id             a name, to place the chart in the text with the chart
+                      shortcode
+
+     Screen readers get the title and every value as the chart's name. Bar,
+     column, split, pie and donut charts show every value; the others don't always, so
+     table: none still gives them a closed table there: stacked charts
+     (narrow parts print no value), lines with several series (a scale, no
+     values) and one-series lines whose values would be crowded on a phone
+     (only the first, last, highest and lowest are printed). So no value is
+     shown only to screen readers.
+
+     The build fails on a chart it can't draw, and warns when a split's
+     percentages don't add up to 100. */}}
+{{ $c := .chart }}
+{{ $page := .page }}
+{{ $file := $page.RelPermalink }}
+{{ with $page.File }}{{ $file = .Path }}{{ end }}
+{{ $where := printf "%s: chart %q" $file ($c.title | default "") }}
+{{ $type := $c.type | default "bar" }}
+{{ if not (in (slice "bar" "column" "line" "split" "stacked" "pie" "donut") $type) }}
+  {{ errorf "%s: type %q; use bar, column, line, split, stacked, pie or donut" $where $type }}
+{{ end }}
+{{ if not $c.title }}{{ errorf "%s: no title" $where }}{{ end }}
+{{ $settings := site.Params.charts | default dict }}
+
+{{/* The data, from front matter or a file. */}}
+{{ $raw := $c.data }}
+{{ $series := $c.series | default slice }}
+{{ with $c.data_file }}
+  {{ if $c.data }}{{ errorf "%s: both data and data_file; use one" $where }}{{ end }}
+  {{ $res := partial "girder/helpers/resource.html" (dict "page" $page "path" . "key" "data_file" "where" $where) }}
+  {{ if eq (path.Ext .) ".csv" }}
+    {{ $csv := transform.Unmarshal $res }}
+    {{ if lt (len $csv) 2 }}{{ errorf "%s: %s has no rows under its header" $where . }}{{ end }}
+    {{ $header := index $csv 0 }}
+    {{ $raw = slice }}
+    {{ if eq (len $header) 2 }}
+      {{ range after 1 $csv }}
+        {{ $raw = $raw | append (dict "label" (index . 0) "value" (index . 1)) }}
+      {{ end }}
+    {{ else }}
+      {{ if not $series }}{{ $series = after 1 $header }}{{ end }}
+      {{ range after 1 $csv }}
+        {{ $raw = $raw | append (dict "label" (index . 0) "values" (after 1 .)) }}
+      {{ end }}
+    {{ end }}
+  {{ else }}
+    {{ $raw = transform.Unmarshal $res }}
+  {{ end }}
+{{ end }}
+{{ if not $raw }}{{ errorf "%s: no data" $where }}{{ end }}
+
+{{ $multi := or (eq $type "stacked") (and (eq $type "line") (gt (len $series) 0)) }}
+{{ if and (eq $type "stacked") (or (lt (len $series) 2) (gt (len $series) 6)) }}
+  {{ errorf "%s: a stacked chart needs 2 to 6 series, not %d" $where (len $series) }}
+{{ end }}
+{{ if gt (len $series) 6 }}{{ errorf "%s: %d series; at most 6" $where (len $series) }}{{ end }}
+{{ if and (gt (len $series) 0) (not $multi) }}
+  {{ errorf "%s: series only go with line or stacked" $where }}
+{{ end }}
+
+{{/* Each row: label, values (floats; one without series), total. */}}
+{{ $rows := slice }}
+{{ $decimals := 0 }}
+{{ range $raw }}
+  {{ if not .label }}{{ errorf "%s: an item with no label" $where }}{{ end }}
+  {{ $label := .label }}
+  {{ $given := slice .value }}
+  {{ if $multi }}
+    {{ $given = .values | default slice }}
+    {{ if ne (len $given) (len $series) }}
+      {{ errorf "%s: %q has %d values for %d series" $where $label (len $given) (len $series) }}
+    {{ end }}
+  {{ end }}
+  {{ $values := slice }}
+  {{ $total := 0.0 }}
+  {{ range $given }}
+    {{ $n := partial "girder/chart/number.html" . }}
+    {{ if not $n.ok }}
+      {{ errorf "%s: %q has the value %v, not a number of 0 or more" $where $label . }}
+    {{ end }}
+    {{ $values = $values | append $n.n }}
+    {{ $total = add $total $n.n }}
+    {{ $decimals = math.Max $decimals $n.decimals }}
+  {{ end }}
+  {{ $rows = $rows | append (dict "label" $label "values" $values "total" $total) }}
+{{ end }}
+
+{{/* How values print. */}}
+{{ if isset $c "decimals" }}{{ $decimals = $c.decimals }}{{ end }}
+{{ $decimals = int $decimals }}
+{{ $prefix := $c.prefix | default "" }}
+{{ $unit := $c.unit | default "" }}
+
+{{ if and (or $c.center $c.center_label) (ne $type "donut") }}
+  {{ errorf "%s: center only goes with donut" $where }}
+{{ end }}
+
+{{/* Highlighted items (bar and column). */}}
+{{ $highlight := slice }}
+{{ with $c.highlight }}
+  {{ if not (in (slice "bar" "column") $type) }}
+    {{ errorf "%s: highlight only goes with bar or column" $where }}
+  {{ end }}
+  {{ $highlight = cond (reflect.IsSlice .) . (slice .) }}
+  {{ range $highlight }}
+    {{ if not (where $rows "label" .) }}
+      {{ errorf "%s: highlight %q isn't one of the labels" $where . }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ $max := 0.0 }}
+{{ $sum := 0.0 }}
+{{ $items := slice }}
+{{ $spoken := slice }}
+{{ range $rows }}
+  {{ $texts := slice }}
+  {{ range .values }}
+    {{ $texts = $texts | append (printf "%s%s%s" $prefix (lang.FormatNumber $decimals .) $unit) }}
+  {{ end }}
+  {{ $largest := .total }}
+  {{ if ne $type "stacked" }}
+    {{ $largest = 0.0 }}
+    {{ range .values }}{{ $largest = math.Max $largest . }}{{ end }}
+  {{ end }}
+  {{ $max = math.Max $max $largest }}
+  {{ $sum = add $sum .total }}
+  {{ $totalText := printf "%s%s%s" $prefix (lang.FormatNumber $decimals .total) $unit }}
+  {{ $items = $items | append (merge . (dict "texts" $texts "totalText" $totalText "highlight" (in $highlight .label))) }}
+  {{ if $multi }}
+    {{ $parts := slice }}
+    {{ range $k, $t := $texts }}
+      {{ $parts = $parts | append (printf "%s %s" (index $series $k) $t) }}
+    {{ end }}
+    {{ $spoken = $spoken | append (printf "%s: %s" .label (delimit $parts ", ")) }}
+  {{ else }}
+    {{ $spoken = $spoken | append (printf "%s: %s" .label (index $texts 0)) }}
+  {{ end }}
+{{ end }}
+
+{{ $parts := 1 }}
+{{ if in (slice "split" "pie" "donut") $type }}
+  {{ $parts = len $items }}
+  {{ if or (lt $parts 2) (gt $parts 6) }}
+    {{ errorf "%s: a %s needs 2 to 6 parts, not %d" $where $type $parts }}
+  {{ end }}
+  {{ if le $sum 0 }}{{ errorf "%s: the parts add up to 0" $where }}{{ end }}
+  {{ if and (eq $unit "%") (gt (math.Abs (sub $sum 100)) 0.5) }}
+    {{ warnf "%s: the parts add up to %v%%, not 100%%" $where $sum }}
+  {{ end }}
+{{ else if $multi }}
+  {{ $parts = len $series }}
+{{ end }}
+
+{{ $palette := $c.palette | default ($settings.palette | default "primary") }}
+{{ $class := "" }}
+{{ if eq $palette "primary" }}
+  {{ $class = printf "chart--primary-%d" $parts }}
+{{ else if eq $palette "categorical" }}
+  {{ $class = "chart--categorical" }}
+{{ else if eq $palette "custom" }}
+  {{ $colors := len ($settings.colors | default slice) }}
+  {{ if lt $colors $parts }}
+    {{ errorf "%s: the custom palette needs %d colors; [params.charts] colors has %d" $where $parts $colors }}
+  {{ end }}
+  {{ $class = "chart--custom" }}
+{{ else }}
+  {{ errorf "%s: palette %q; use primary, categorical or custom" $where $palette }}
+{{ end }}
+
+{{ $table := $c.table | default ($settings.table | default "closed") }}
+{{ if not (in (slice "closed" "open" "none") $table) }}
+  {{ errorf "%s: table %q; use closed, open or none" $where $table }}
+{{ end }}
+
+{{/* A one-series line's printed values: all of them, where they fit side
+     by side on a 375px-wide phone (345px, 6.6px a character of 12px text,
+     8px apart); else the first, last, highest and lowest. */}}
+{{ $labeled := slice }}
+{{ if and (eq $type "line") (not $multi) }}
+  {{ $n := len $items }}
+  {{ $longest := 0 }}
+  {{ $high := 0 }}
+  {{ $low := 0 }}
+  {{ range $i, $item := $items }}
+    {{ $longest = math.Max $longest (len (index .texts 0)) }}
+    {{ if gt (index .values 0) (index (index $items $high).values 0) }}{{ $high = $i }}{{ end }}
+    {{ if lt (index .values 0) (index (index $items $low).values 0) }}{{ $low = $i }}{{ end }}
+  {{ end }}
+  {{ if le (mul $n (add 8 (mul 6.6 $longest))) 345 }}
+    {{ $labeled = seq 0 (sub $n 1) }}
+  {{ else }}
+    {{ $labeled = uniq (slice 0 (sub $n 1) $high $low) }}
+  {{ end }}
+{{ end }}
+
+{{/* table: none only where every value is on the chart. */}}
+{{ if eq $table "none" }}
+  {{ $hides := or (eq $type "stacked") (and (eq $type "line") (or $multi (lt (len $labeled) (len $items)))) }}
+  {{ if $hides }}{{ $table = "closed" }}{{ end }}
+{{ end }}
+
+{{ $scale := float ($c.max | default $max) }}
+{{ if le $scale 0 }}{{ $scale = 1.0 }}{{ end }}
+
+{{ $ctx := dict
+  "where" $where "items" $items "series" $series "scale" $scale "sum" $sum
+  "decimals" $decimals "prefix" $prefix "unit" $unit "table" $table
+  "center" ($c.center | default "") "center_label" ($c.center_label | default "") "type" $type
+  "emphasis" (gt (len $highlight) 0) "percent" (eq $c.percent true) "labeled" $labeled
+}}
+
+<figure class="chart chart--{{ $type }} {{ $class }}">
+  <figcaption class="chart__title">{{ $c.title }}</figcaption>
+  <div class="chart__plot chart__plot--{{ $type }}" role="img" aria-label="{{ $c.title }}. {{ delimit $spoken `; ` }}">
+    {{ partial (printf "girder/chart/%s.html" (cond (eq $type "donut") "pie" $type)) $ctx }}
+  </div>
+  {{ with $c.note }}
+    <p class="chart__note">{{ . | $page.RenderString }}</p>
+  {{ end }}
+  {{ if ne $table "none" }}
+    <details class="chart__data"{{ if eq $table "open" }} open{{ end }}>
+      <summary>{{ $settings.data_label | default (T "chart_data") }}</summary>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{{ $c.label_heading | default (T "chart_item") }}</th>
+            {{ if $multi }}
+              {{ range $series }}<th scope="col">{{ . }}</th>{{ end }}
+            {{ else }}
+              <th scope="col">{{ $c.value_heading | default (T "chart_value") }}</th>
+            {{ end }}
+          </tr>
+        </thead>
+        <tbody>
+          {{ range $items }}
+            <tr>
+              <th scope="row">{{ .label }}</th>
+              {{ range .texts }}<td>{{ . }}</td>{{ end }}
+            </tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </details>
+  {{ end }}
+</figure>

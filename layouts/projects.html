@@ -7,15 +7,15 @@
      Give the projects themselves layout: project with the section's
      cascade (see layouts/project.html). */}}
 {{ define "main" }}
-{{ partial "page-title.html" . }}
-{{ partial "girder/content.html" (dict "page" . "body" (partial "inline/girder-projects.html" .)) }}
+{{ partial "girder/page/page-title.html" . }}
+{{ partial "girder/page/content.html" (dict "page" . "body" (partial "inline/girder-projects.html" .)) }}
 {{ end }}
 
 {{ define "_partials/inline/girder-projects.html" }}
-{{ partial "page-main-text.html" . }}
+{{ partial "girder/page/page-main-text.html" . }}
 {{ $projects := .Pages }}
 {{ $categories := slice }}
-{{ range $projects }}{{ range partial "project-categories.html" . }}{{ $categories = $categories | append . }}{{ end }}{{ end }}
+{{ range $projects }}{{ range partial "girder/projects/project-categories.html" . }}{{ $categories = $categories | append . }}{{ end }}{{ end }}
 {{ $categories = $categories | uniq | sort }}
 {{ $.Store.Set "girder-projects-filter" (and (ne .Params.filter false) (gt (len $categories) 1)) }}
 <div class="projects" data-projects>
@@ -31,11 +31,11 @@
   <ul class="project-grid">
     {{- range $projects }}
       {{- $project := . }}
-      {{- $cats := partial "project-categories.html" . }}
+      {{- $cats := partial "girder/projects/project-categories.html" . }}
       {{- $keys := slice }}{{ range $cats }}{{ $keys = $keys | append (urlize .) }}{{ end }}
     <li class="project-card" data-categories="{{ delimit $keys " " }}">
-      {{- with partial "project-image.html" . }}
-      <a class="project-card__picture" href="{{ $project.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "img.html" (dict "image" . "alt" "" "width" 360 "height" 240) }}</a>
+      {{- with partial "girder/projects/project-image.html" . }}
+      <a class="project-card__picture" href="{{ $project.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "girder/helpers/img.html" (dict "image" . "alt" "" "width" 360 "height" 240) }}</a>
       {{- end }}
       <h2 class="project-card__title"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
       {{- with $cats }}
@@ -52,6 +52,6 @@
 
 {{ define "scripts" }}
 {{ if .Store.Get "girder-projects-filter" }}
-  {{ partial "girder/script-tag.html" "projects" }}
+  {{ partial "girder/assets/script-tag.html" "projects" }}
 {{ end }}
 {{ end }}

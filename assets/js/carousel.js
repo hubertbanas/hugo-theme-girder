@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  // The home page hero (layouts/_partials/hero-carousel.html). Moves to the
+  // The home page hero (layouts/_partials/girder/home/hero-carousel.html). Moves to the
   // next slide every data-interval ms. It stops while the pointer is over the
   // carousel or focus is inside it, while the pause button says so, and
   // altogether for visitors who prefer reduced motion, or when the page
@@ -93,8 +93,8 @@
         pauseButton.setAttribute(
           'aria-label',
           paused
-            ? '{{ partial "js-text.html" (T "carousel_play") }}'
-            : '{{ partial "js-text.html" (T "carousel_pause") }}',
+            ? '{{ partial "girder/assets/js-text.html" (T "carousel_play") }}'
+            : '{{ partial "girder/assets/js-text.html" (T "carousel_pause") }}',
         );
       }
       schedule();

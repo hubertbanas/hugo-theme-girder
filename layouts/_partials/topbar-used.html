@@ -1,6 +1,0 @@
-{{- /* Whether the site has a top bar: [params.topbar] text, a "topbar"
-       menu, or the language links (language-switcher-used.html). Returns
-       true or false. */ -}}
-{{- $text := "" -}}
-{{- with site.Params.topbar }}{{ $text = .text | default "" }}{{ end -}}
-{{- return (or (ne $text "") (gt (len (site.Menus.topbar | default slice)) 0) (partialCached "language-switcher-used.html" . "language-switcher-used")) -}}

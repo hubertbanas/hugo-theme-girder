@@ -135,10 +135,10 @@
     list.hidden = results.length === 0;
     var text =
       results.length === 0
-        ? '{{ partial "js-text.html" (T "search_none") }}'
+        ? '{{ partial "girder/assets/js-text.html" (T "search_none") }}'
         : results.length === 1
-          ? '{{ partial "js-text.html" (T "search_results_one") }}'
-          : '{{ partial "js-text.html" (T "search_results") }}';
+          ? '{{ partial "girder/assets/js-text.html" (T "search_results_one") }}'
+          : '{{ partial "girder/assets/js-text.html" (T "search_results") }}';
     status.textContent = text.replace('{count}', results.length).replace('{query}', query);
   }
 
@@ -175,7 +175,7 @@
       function () {
         list.textContent = '';
         list.hidden = true;
-        status.textContent = '{{ partial "js-text.html" (T "search_error") }}';
+        status.textContent = '{{ partial "girder/assets/js-text.html" (T "search_error") }}';
       },
     );
   }

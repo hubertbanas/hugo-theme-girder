@@ -26,8 +26,11 @@
       if (status) {
         status.textContent =
           shown === 1
-            ? '{{ partial "js-text.html" (T "projects_shown_one") }}'
-            : '{{ partial "js-text.html" (T "projects_shown") }}'.replace('{count}', shown);
+            ? '{{ partial "girder/assets/js-text.html" (T "projects_shown_one") }}'
+            : '{{ partial "girder/assets/js-text.html" (T "projects_shown") }}'.replace(
+                '{count}',
+                shown,
+              );
       }
     }
 

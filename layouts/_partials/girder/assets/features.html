@@ -1,0 +1,115 @@
+{{- /* Which optional parts the site uses, so the stylesheet only carries
+       their rules (main-css.html hands each to Sass as feature-<name>).
+       Called through partialCached; returns a dict of booleans:
+         topbar, header-info, sticky-nav, footer-columns, footer-credit
+                         the header's and footer's options (_header.scss,
+                         _footer.scss)
+         blocks          any page's front matter has blocks
+         block-<type>    a block of that type, in front matter or through
+                         the block shortcode (_blocks.scss)
+         shortcode-<name>  a page uses that shortcode (button, icon,
+                         download; _shortcodes.scss)
+         slide-extras    a home page slide (in any language) has text or
+                         buttons (_carousel.scss)
+         title-band-small, title-band-none, title-image, subtitle
+                         a page's title band options (page-title.html,
+                         _title-band.scss)
+         sidebar, sidebar-download
+                         a page has a sidebar (with-sidebar.html,
+                         _sidebar.scss), and one with a download block
+         wide, background-none, background-image
+                         [params] width and background (_page-box.scss)
+         blank, countdown  a page with layout: blank, and one with a
+                         countdown (blank.html, _blank.scss)
+         projects, project  a page with layout: projects or layout:
+                         project (_projects.scss)
+         blog            a page with layout: blog or post, a term's page,
+                         or a taxonomy's page with terms (_blog.scss)
+         sidebar-posts   a sidebar with recent_posts or terms
+         search          a page with layout: search (_search.scss)
+         font-montserrat, font-source-sans
+                         the bundled fonts, unless [params.fonts] replaces
+                         them (heading, body, or system = true)
+         language-switcher  the top bar's links to other languages
+         rtl             a language written right to left: the stylesheet's
+                         left and right rules become start and end ones
+                         (_variables.scss's side mixins) */ -}}
+{{- $footer := site.Params.footer | default dict -}}
+{{- $fonts := site.Params.fonts | default dict -}}
+{{- $f := dict
+  "topbar" (partialCached "girder/header/topbar-used.html" . "topbar-used")
+  "header-info" (gt (len (site.Params.header_info | default slice)) 0)
+  "sticky-nav" (eq site.Params.sticky_nav true)
+  "footer-columns" (gt (len ($footer.columns | default slice)) 0)
+  "footer-credit" (ne ($footer.credit | default "") "")
+  "font-montserrat" (not (or $fonts.heading (eq $fonts.system true)))
+  "font-source-sans" (not (or $fonts.body (eq $fonts.system true)))
+  "language-switcher" (partialCached "girder/header/language-switcher-used.html" . "language-switcher-used")
+-}}
+{{- $rtl := false -}}
+{{- range hugo.Sites }}{{ if (partial "girder/helpers/language.html" .Language).rtl }}{{ $rtl = true }}{{ end }}{{ end -}}
+{{- $f = merge $f (dict "rtl" $rtl) -}}
+{{- /* One look through every page of every language. */ -}}
+{{- $types := slice -}}
+{{- $shortcodes := dict "button" false "icon" false "download" false -}}
+{{- $bands := slice (site.Params.title_band | default "normal") -}}
+{{- $titleImage := ne (site.Params.title_image | default "") "" -}}
+{{- $subtitle := false -}}
+{{- $sidebar := false -}}
+{{- $sidebarDownload := false -}}
+{{- $blank := false -}}
+{{- $countdown := false -}}
+{{- $projects := false -}}
+{{- $project := false -}}
+{{- $blog := false -}}
+{{- $sidebarPosts := false -}}
+{{- $search := false -}}
+{{- $extras := false -}}
+{{- range hugo.Sites }}{{ range .Pages -}}
+  {{- $page := . -}}
+  {{- range .Params.blocks }}{{ $types = $types | append .type }}{{ end -}}
+  {{- range $name, $used := $shortcodes }}{{ if and (not $used) ($page.HasShortcode $name) }}{{ $shortcodes = merge $shortcodes (dict $name true) }}{{ end }}{{ end -}}
+  {{- with .Params.title_band }}{{ $bands = $bands | append . }}{{ end -}}
+  {{- with .Params.title_image }}{{ $titleImage = true }}{{ end -}}
+  {{- with .Params.subtitle }}{{ $subtitle = true }}{{ end -}}
+  {{- $hasSidebar := partial "girder/sidebar/has-sidebar.html" . }}{{ if $hasSidebar }}{{ $sidebar = true }}{{ end -}}
+  {{- range (cond $hasSidebar .Params.sidebar_blocks (slice)) }}{{ if eq .type "download" }}{{ $sidebarDownload = true }}{{ end }}{{ if in (slice "recent_posts" "terms") .type }}{{ $sidebarPosts = true }}{{ end }}{{ end -}}
+  {{- /* A taxonomy's page only when it has terms: Hugo makes /categories/
+         and /tags/ on every site that doesn't turn them off. */ -}}
+  {{- if or (in (slice "blog" "post") .Layout) (eq .Kind "term") (and (eq .Kind "taxonomy") .Data.Terms) }}{{ $blog = true }}{{ end -}}
+  {{- if eq .Layout "search" }}{{ $search = true }}{{ end -}}
+  {{- if eq .Layout "projects" }}{{ $projects = true }}{{ end -}}
+  {{- if eq .Layout "project" }}{{ $project = true }}{{ end -}}
+  {{- if eq .Layout "blank" }}{{ $blank = true }}{{ with .Params.countdown }}{{ $countdown = true }}{{ end }}{{ end -}}
+  {{- if .IsHome }}{{ range .Params.slides }}{{ if or .text .buttons }}{{ $extras = true }}{{ end }}{{ end }}{{ end -}}
+{{- end }}{{ end -}}
+{{- $f = merge $f (dict "blocks" (gt (len $types) 0)) -}}
+{{- range partial "girder/blocks/block-types.html" -}}
+  {{- $f = merge $f (dict (printf "block-%s" (replace . "_" "-")) (in $types .)) -}}
+{{- end -}}
+{{- range $name, $used := $shortcodes -}}
+  {{- $f = merge $f (dict (printf "shortcode-%s" $name) $used) -}}
+{{- end -}}
+{{- $width := site.Params.width | default "boxed" -}}
+{{- if not (in (slice "boxed" "wide") $width) }}{{ errorf "[params] width is boxed or wide, not %q" $width }}{{ end -}}
+{{- $background := site.Params.background | default "pattern" -}}
+{{- $f = merge $f (dict
+  "title-band-small" (in $bands "small")
+  "title-band-none" (in $bands "none")
+  "title-image" $titleImage
+  "subtitle" $subtitle
+  "sidebar" $sidebar
+  "sidebar-download" $sidebarDownload
+  "wide" (eq $width "wide")
+  "background-none" (eq $background "none")
+  "background-image" (not (in (slice "pattern" "none") $background))
+  "blank" $blank
+  "countdown" $countdown
+  "projects" $projects
+  "project" $project
+  "blog" $blog
+  "sidebar-posts" $sidebarPosts
+  "search" $search
+  "slide-extras" $extras
+) -}}
+{{- return $f -}}

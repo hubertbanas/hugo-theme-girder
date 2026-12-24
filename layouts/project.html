@@ -12,12 +12,12 @@
      Photo captions and alt text come from the bundle's resources titles,
      as on a gallery page. */}}
 {{ define "main" }}
-{{ partial "page-title.html" . }}
-{{ partial "girder/content.html" (dict "page" . "body" (partial "inline/girder-project.html" .)) }}
+{{ partial "girder/page/page-title.html" . }}
+{{ partial "girder/page/content.html" (dict "page" . "body" (partial "inline/girder-project.html" .)) }}
 {{ end }}
 
 {{ define "_partials/inline/girder-project.html" }}
-{{ $cats := partial "project-categories.html" . }}
+{{ $cats := partial "girder/projects/project-categories.html" . }}
 <div class="project{{ if or $cats .Params.details }} project--with-details{{ end }}">
   <div class="project__text">
     {{ .Content }}
@@ -34,7 +34,7 @@
       {{- end }}
       {{- range .Params.details }}
       <div class="project-details__row">
-        <dt>{{ with .icon }}<span class="project-details__icon">{{ partial "icon.html" . }}</span>{{ end }}{{ .label }}</dt>
+        <dt>{{ with .icon }}<span class="project-details__icon">{{ partial "girder/helpers/icon.html" . }}</span>{{ end }}{{ .label }}</dt>
         <dd>{{ $.RenderString (printf "%v" .value) }}</dd>
       </div>
       {{- end }}
@@ -44,15 +44,15 @@
 </div>
 {{ with .Resources.ByType "image" }}
   <div class="project__gallery">
-    {{ partial "gallery-grid.html" (dict "images" . "rows" $.Params.gallery_rows "height" $.Params.gallery_height) }}
+    {{ partial "girder/gallery/gallery-grid.html" (dict "images" . "rows" $.Params.gallery_rows "height" $.Params.gallery_height) }}
   </div>
 {{ end }}
 {{/* The section's pages in their order (weight, then date, then title). */}}
-{{ partial "prev-next.html" (dict "class" "project-nav" "label" (T "project_nav") "pages" .CurrentSection.Pages "page" . "prev_label" (T "project_previous") "next_label" (T "project_next")) }}
+{{ partial "girder/page/prev-next.html" (dict "class" "project-nav" "label" (T "project_nav") "pages" .CurrentSection.Pages "page" . "prev_label" (T "project_previous") "next_label" (T "project_next")) }}
 {{ end }}
 
 {{ define "scripts" }}
 {{ if .Resources.ByType "image" }}
-{{ partial "girder/lightbox.html" . }}
+{{ partial "girder/gallery/lightbox.html" . }}
 {{ end }}
 {{ end }}

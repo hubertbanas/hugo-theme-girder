@@ -1,0 +1,34 @@
+{{- /* The page's body beside a sidebar, from front matter:
+       sidebar         left or right (the default); false: none
+       sidebar_blocks  what's in it, in order (default: section_nav), each
+                       a type:
+         section_nav   the pages of this page's section, this one marked
+         text          heading, text (Markdown)
+         links         heading, links [{title, link}]
+         download      file, title, text (see download-box.html)
+         contact       heading, and the details from [params.contact]
+         recent_posts  heading, section, count: a blog's latest posts
+         terms         heading, taxonomy (default categories): its terms
+         search        heading: the search box (needs a search page)
+     On phones and tablets the sidebar follows the body. A section's
+     cascade can set these for all its pages. Called by girder/page/content.html
+     when either is set, with a dict of page and body (the layout's HTML
+     beside the sidebar; when empty, page-body.html); or with the page
+     alone, for page-body.html. */ -}}
+{{- $page := . -}}
+{{- $body := "" -}}
+{{- if reflect.IsMap . }}{{ $page = .page }}{{ $body = .body }}{{ end -}}
+{{- $side := $page.Params.sidebar | default "right" -}}
+{{- if not (in (slice "left" "right") $side) }}{{ errorf "%s: sidebar is left or right, not %q" $page.Path $side }}{{ end -}}
+{{- $blocks := $page.Params.sidebar_blocks | default (slice (dict "type" "section_nav")) -}}
+<div class="with-sidebar with-sidebar--{{ $side }}">
+  <div class="with-sidebar__main">
+    {{ with $body }}{{ . }}{{ else }}{{ partial "girder/page/page-body.html" $page }}{{ end }}
+  </div>
+  <aside class="sidebar" aria-label="{{ T "sidebar_label" }}">
+    {{- range $blocks }}
+    {{ partial "girder/sidebar/sidebar-block.html" (dict "block" . "page" $page) }}
+    {{- end }}
+  </aside>
+</div>
+{{- /* chomp trailing newline */ -}}

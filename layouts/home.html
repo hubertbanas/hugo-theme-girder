@@ -1,5 +1,5 @@
 {{/* The home page, built from its front matter (all optional):
-       slides        the hero carousel (see _partials/hero-carousel.html)
+       slides        the hero carousel (see _partials/girder/home/hero-carousel.html)
        tagline       a line of text in a band under the hero, with
        buttons       [{label, link, style}] beside it (style: primary or
                      default)
@@ -11,39 +11,39 @@
        logos         [{image, name, link, width, height}]: a grid of logos,
                      four to a row
      and then the page's own content, if it has any. Each is drawn by its
-     block partial (_partials/block/). Or, instead of those keys:
-       blocks        any blocks, in any order (see _partials/blocks.html),
+     block partial (_partials/girder/blocks/types/). Or, instead of those keys:
+       blocks        any blocks, in any order (see _partials/girder/blocks/blocks.html),
                      the page's content last unless a content block places
                      it. */}}
 {{ define "main" }}
 <h1 class="sr-only">{{ site.Title }}</h1>
-{{ with .Params.slides }}{{ partial "hero-carousel.html" $ }}{{ end }}
+{{ with .Params.slides }}{{ partial "girder/home/hero-carousel.html" $ }}{{ end }}
 
 {{ with .Params.blocks }}
-{{ partial "blocks.html" (dict "page" $ "blocks" .) }}
+{{ partial "girder/blocks/blocks.html" (dict "page" $ "blocks" .) }}
 {{ else }}
-{{ with .Params.tagline }}{{ partial "block/tagline.html" (dict "page" $ "block" (dict "text" . "buttons" $.Params.buttons)) }}{{ end }}
+{{ with .Params.tagline }}{{ partial "girder/blocks/types/tagline.html" (dict "page" $ "block" (dict "text" . "buttons" $.Params.buttons)) }}{{ end }}
 
 <div class="home-content">
   {{ if or .Params.featured .Params.cards }}
-    {{ partial "block/cards.html" (dict "page" $ "block" (dict "featured" .Params.featured "cards" .Params.cards)) }}
+    {{ partial "girder/blocks/types/cards.html" (dict "page" $ "block" (dict "featured" .Params.featured "cards" .Params.cards)) }}
   {{ end }}
 
   {{ with .Params.banner }}
-    {{ partial "block/banner.html" (dict "page" $ "block" (dict "text" .)) }}
+    {{ partial "girder/blocks/types/banner.html" (dict "page" $ "block" (dict "text" .)) }}
   {{ end }}
 
   {{ with .Params.logos }}
-    {{ partial "block/logos.html" (dict "page" $ "block" (dict "logos" .)) }}
+    {{ partial "girder/blocks/types/logos.html" (dict "page" $ "block" (dict "logos" .)) }}
   {{ end }}
 
-  {{ partial "block/content.html" (dict "page" $) }}
+  {{ partial "girder/blocks/types/content.html" (dict "page" $) }}
 </div>
 {{ end }}
 {{ end }}
 
 {{ define "scripts" }}
 {{ if gt (len (.Params.slides | default slice)) 1 }}
-  {{ partial "girder/script-tag.html" "carousel" }}
+  {{ partial "girder/assets/script-tag.html" "carousel" }}
 {{ end }}
 {{ end }}

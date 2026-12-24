@@ -1,0 +1,16 @@
+{{- /* A blog's posts as cards, newest first, a page of them at a time,
+       after the page's own text (on the first page only). On a blog
+       section: every page under it; on a term's page: its pages. */ -}}
+{{- $pager := partial "girder/blog/blog-pager.html" . -}}
+<div class="blog">
+  {{- if eq $pager.PageNumber 1 }}
+  {{ .Content }}
+  {{- end }}
+  <div class="post-list">
+    {{- range $pager.Pages }}
+    {{ partial "girder/blog/post-card.html" . }}
+    {{- end }}
+  </div>
+  {{ partial "girder/blog/pagination.html" $pager }}
+</div>
+{{- /* chomp trailing newline */ -}}

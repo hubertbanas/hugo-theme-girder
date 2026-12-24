@@ -1,0 +1,17 @@
+{{- /* A grid of logos, four to a row: logos [{image, name, link, width,
+       height}]. Params: block, page. */ -}}
+{{- with .block -}}
+<div class="container">
+      <div class="home-grid home-grid--logos">
+        {{ range .logos }}
+          {{/* height only for an SVG (for a photo, img.html would crop to it) */}}
+          {{ $opts := dict "src" .image "alt" .name "class" "home-widget__img" "width" (.width | default 165) }}
+          {{ if strings.HasSuffix .image ".svg" }}{{ $opts = merge $opts (dict "height" .height) }}{{ end }}
+          {{ $img := partial "girder/helpers/img.html" $opts }}
+          <div class="home-widget">
+            {{ with .link }}{{ partial "girder/helpers/anchor.html" (dict "dest" . "content" $img) }}{{ else }}{{ $img }}{{ end }}
+          </div>
+        {{ end }}
+      </div>
+    </div>
+{{- end -}}

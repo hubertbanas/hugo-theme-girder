@@ -1,0 +1,5 @@
+{{- /* The <script> tag for a script from assets/js/: the name, without .js
+       (made ready by script.html). */ -}}
+{{- with partial "girder/assets/script.html" . -}}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{- end -}}

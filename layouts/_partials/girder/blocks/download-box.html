@@ -1,0 +1,22 @@
+{{- /* A file to download in a box: an icon for its type, a title (the link),
+       an optional line of text, and the file's type and size. Params:
+       page, file, title (default: the file's name), text (Markdown).
+       Used by the download block and the download shortcode. */ -}}
+{{- $info := partial "girder/blocks/file-info.html" (dict "page" .page "file" .file) -}}
+{{- $icons := dict "PDF" "file-earmark-pdf" "DOC" "file-earmark-word" "DOCX" "file-earmark-word" "XLS" "file-earmark-excel" "XLSX" "file-earmark-excel" "PPT" "file-earmark-ppt" "PPTX" "file-earmark-ppt" "ZIP" "file-earmark-zip" -}}
+<div class="download">
+  <span class="download__icon">{{ partial "girder/helpers/icon.html" (index $icons $info.type | default "file-earmark-arrow-down") }}</span>
+  <div class="download__body">
+    <p class="download__title"><a href="{{ $info.url }}">{{ .title | default $info.name }}</a></p>
+    {{- with .text }}
+    <div class="download__text">{{ $.page.RenderString (dict "display" "block") . }}</div>
+    {{- end }}
+    {{- $meta := slice }}
+    {{- with $info.type }}{{ $meta = $meta | append . }}{{ end }}
+    {{- with $info.size }}{{ $meta = $meta | append . }}{{ end }}
+    {{- with $meta }}
+    <p class="download__meta">{{ delimit . ", " }}</p>
+    {{- end }}
+  </div>
+</div>
+{{- /* chomp trailing newline */ -}}
