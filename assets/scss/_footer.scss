@@ -44,7 +44,7 @@
   .site-footer__inner {
     flex-direction: row;
     justify-content: space-between;
-    text-align: left;
+    @include text-align(left);
     padding: 19px 0;
   }
 }

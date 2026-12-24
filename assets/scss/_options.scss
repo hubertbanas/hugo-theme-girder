@@ -119,7 +119,7 @@ $ink-dark: #1a1a1a;
       display: flex;
       flex-wrap: wrap;
       gap: 0 20px;
-      margin: 0 0 0 auto;
+      @include sides(margin, 0, 0, 0, auto);
       padding: 0;
       list-style: none;
       @include link-list;
@@ -142,7 +142,50 @@ $ink-dark: #1a1a1a;
 
     .topbar__links {
       justify-content: center;
-      margin-left: 0;
+      @include side(margin-left, 0);
+    }
+  }
+}
+
+// The top bar's links to the site's other languages, after its menu: the
+// current one in bold (and aria-current for screen readers).
+@if hugo.$feature-language-switcher == 'true' {
+  // The menu and the language links together at the end of the bar.
+  .topbar__nav,
+  .language-switcher {
+    @include side(margin-left, auto);
+  }
+
+  .topbar__nav + .language-switcher {
+    @include side(margin-left, 0);
+    @include side(padding-left, 20px);
+    @include side(border-left, 1px solid currentColor);
+  }
+
+  .language-switcher__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    @include link-list;
+
+    a[aria-current='page'] {
+      font-weight: 700;
+    }
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    .language-switcher,
+    .topbar__nav + .language-switcher {
+      @include side(margin-left, 0);
+      @include side(padding-left, 0);
+      @include side(border-left, 0);
+    }
+
+    .language-switcher__list {
+      justify-content: center;
     }
   }
 }
@@ -168,8 +211,17 @@ $ink-dark: #1a1a1a;
       align-items: center;
       gap: 12px;
       color: $color-text;
-      text-align: left;
+      @include text-align(left);
       text-decoration: none;
+    }
+
+    // In right-to-left pages each line takes its direction from its own
+    // first letter, so a phone number or a time stays left to right.
+    &__title,
+    &__text {
+      @include rtl {
+        unicode-bidi: plaintext;
+      }
     }
 
     a.header-info__box:hover {
@@ -211,11 +263,11 @@ $ink-dark: #1a1a1a;
   @media (min-width: #{$breakpoint-mobile + 1}) {
     .header-info {
       justify-content: flex-end;
-      margin-left: auto;
+      @include side(margin-left, auto);
     }
 
     .header-info + .social-icons {
-      margin-left: 24px;
+      @include side(margin-left, 24px);
     }
   }
 
@@ -223,12 +275,12 @@ $ink-dark: #1a1a1a;
     // The stacked header (_header.scss): the boxes centred under the logo.
     .header-info {
       justify-content: center;
-      margin-left: 0;
+      @include side(margin-left, 0);
       padding-top: 20px;
     }
 
     .header-info + .social-icons {
-      margin-left: 0;
+      @include side(margin-left, 0);
     }
   }
 
@@ -302,7 +354,7 @@ $nav-dark: pick('dark', 'nav');
     color: var(--band-text);
     font-size: 15px;
     line-height: 1.6;
-    text-align: left;
+    @include text-align(left);
     @include band('footer');
     @include band-links;
 

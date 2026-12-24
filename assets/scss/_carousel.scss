@@ -42,12 +42,22 @@
       width: 100%;
     }
 
+    // In right-to-left pages the next slide comes from the left, and the
+    // one leaving goes right.
     &.is-next {
       transform: translateX(100%);
+
+      @include rtl {
+        transform: translateX(-100%);
+      }
     }
 
     &.is-prev {
       transform: translateX(-100%);
+
+      @include rtl {
+        transform: translateX(100%);
+      }
     }
 
     &.is-next.is-entering,
@@ -57,10 +67,18 @@
 
     &.is-active.is-leaving-left {
       transform: translateX(-100%);
+
+      @include rtl {
+        transform: translateX(100%);
+      }
     }
 
     &.is-active.is-leaving-right {
       transform: translateX(100%);
+
+      @include rtl {
+        transform: translateX(-100%);
+      }
     }
   }
 
@@ -74,8 +92,8 @@
   &__caption {
     position: absolute;
     top: 18%;
-    left: 0;
-    right: 0;
+    @include side(left, 0);
+    @include side(right, 0);
     width: 540px;
     margin: 0 auto;
     padding: 20px;
@@ -97,7 +115,7 @@
     &::after {
       content: '';
       position: absolute;
-      left: 0;
+      @include side(left, 0);
       bottom: -1px;
       width: 30px;
       height: 3px;
@@ -145,11 +163,11 @@
     margin-top: -22px;
 
     &--prev {
-      left: 5%;
+      @include side(left, 5%);
     }
 
     &--next {
-      right: 5%;
+      @include side(right, 5%);
     }
   }
 
@@ -162,12 +180,17 @@
     stroke-width: 2.75;
     stroke-linecap: round;
     stroke-linejoin: round;
+
+    // The previous arrow, now on the right, points right.
+    @include rtl {
+      transform: scaleX(-1);
+    }
   }
 
   // Centred under the previous arrow ((45px - 32px) / 2 in from its edge).
   &__pause {
     bottom: 20px;
-    left: calc(5% + 6.5px);
+    @include side(left, calc(5% + 6.5px));
     width: 32px;
     height: 32px;
 

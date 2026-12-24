@@ -99,3 +99,6 @@ search_results_one: '1 result for “{query}”'
 search_none: 'No results for “{query}”'
 search_error: Search isn't available right now. Please try again later.
 search_noscript: Search needs JavaScript, which is turned off in this browser.
+
+# The top bar's links to the site's other languages
+language_label: Language

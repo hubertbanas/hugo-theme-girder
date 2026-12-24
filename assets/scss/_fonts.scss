@@ -30,25 +30,31 @@ $subsets: (
   'latin': $latin,
 );
 
+// Each only while the site uses it: [params.fonts] can replace either
+// (features.html's font-montserrat and font-source-sans).
 @each $subset, $range in $subsets {
   // Montserrat is one variable font covering every weight the site uses.
-  @font-face {
-    font-family: 'Montserrat';
-    font-style: normal;
-    font-weight: 400 700;
-    font-display: swap;
-    src: url(font-url('montserrat-#{$subset}')) format('woff2');
-    unicode-range: $range;
+  @if hugo.$feature-font-montserrat == 'true' {
+    @font-face {
+      font-family: 'Montserrat';
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url(font-url('montserrat-#{$subset}')) format('woff2');
+      unicode-range: $range;
+    }
   }
 
-  @each $weight in (400, 600, 700) {
-    @font-face {
-      font-family: 'Source Sans Pro';
-      font-style: normal;
-      font-weight: $weight;
-      font-display: swap;
-      src: url(font-url('source-sans-pro-#{$weight}-#{$subset}')) format('woff2');
-      unicode-range: $range;
+  @if hugo.$feature-font-source-sans == 'true' {
+    @each $weight in (400, 600, 700) {
+      @font-face {
+        font-family: 'Source Sans Pro';
+        font-style: normal;
+        font-weight: $weight;
+        font-display: swap;
+        src: url(font-url('source-sans-pro-#{$weight}-#{$subset}')) format('woff2');
+        unicode-range: $range;
+      }
     }
   }
 }

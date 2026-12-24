@@ -1,0 +1,111 @@
+# The demo's Arabic version: the theme's texts (its i18n/en.yaml), in Arabic.
+# A site in another language puts its own copy in its i18n/ folder.
+
+# Every page
+skip_link: انتقل إلى المحتوى
+new_tab: يفتح في علامة تبويب جديدة
+nav_label: القائمة الرئيسية
+nav_menu: القائمة
+nav_submenu: 'إظهار القائمة الفرعية لـ {{ .name }}'
+breadcrumb_label: مسار التنقل
+topbar_label: روابط ثانوية
+
+# The color-scheme button
+color_scheme: 'نظام الألوان: {{ .scheme }}'
+color_scheme_auto: تلقائي
+color_scheme_light: فاتح
+color_scheme_dark: داكن
+color_scheme_auto_hint: حسب جهازك
+
+# Home page
+intro_label: مقدمة
+carousel_label: أبرز المحتوى
+carousel: عرض شرائح
+carousel_slide: شريحة
+carousel_slide_number: '{{ .number }} من {{ .count }}'
+carousel_pause: إيقاف الشرائح مؤقتًا
+carousel_play: تشغيل الشرائح
+carousel_previous: الشريحة السابقة
+carousel_next: الشريحة التالية
+
+# Pages
+facts_heading: حقائق سريعة
+links_heading: اعرف المزيد
+not_found_title: الصفحة غير موجودة
+not_found_text: 'عذرًا، الصفحة التي تبحث عنها غير موجودة. جرّب القائمة أعلاه، أو عُد إلى <a href="{{ .home }}">الصفحة الرئيسية</a>.'
+
+# Contact page
+contact_email: البريد الإلكتروني
+contact_hours: ساعات العمل
+map_label: خريطة
+map_link: عرض الخريطة على OpenStreetMap
+
+# Gallery
+lightbox_label: عارض الصور
+
+# Charts
+chart_data: البيانات
+chart_item: العنصر
+chart_value: القيمة
+
+# Blocks
+rating: 'التقييم {{ .rating }} من 5'
+
+# Sidebar
+sidebar_label: ذات صلة
+
+# Countdown (layout: blank)
+countdown_days: أيام
+countdown_hours: ساعات
+countdown_minutes: دقائق
+countdown_seconds: ثوانٍ
+
+# Projects
+projects_filter: تصفية المشاريع
+projects_all: الكل
+projects_shown: 'عدد المشاريع المعروضة: {count}'
+projects_shown_one: 'عدد المشاريع المعروضة: 1'
+project_details: تفاصيل المشروع
+project_category: الفئة
+project_nav: مشاريع أخرى
+project_previous: المشروع السابق
+project_next: المشروع التالي
+
+# Blog
+post_by: 'بقلم {{ .author }}'
+reading_time:
+  zero: 'قراءة في أقل من دقيقة'
+  one: قراءة في دقيقة واحدة
+  two: قراءة في دقيقتين
+  few: 'قراءة في {{ .Count }} دقائق'
+  many: 'قراءة في {{ .Count }} دقيقة'
+  other: 'قراءة في {{ .Count }} دقيقة'
+post_tags: الوسوم
+post_nav: مقالات أخرى
+post_previous: المقال السابق
+post_next: المقال التالي
+pagination_label: صفحات المقالات
+pagination_page: 'الصفحة {{ . }}'
+pagination_newer: مقالات أحدث
+pagination_older: مقالات أقدم
+posts_count:
+  zero: لا توجد مقالات
+  one: مقال واحد
+  two: مقالان
+  few: '{{ .Count }} مقالات'
+  many: '{{ .Count }} مقالًا'
+  other: '{{ .Count }} مقال'
+recent_posts: أحدث المقالات
+
+# Search
+search_label: البحث في الموقع
+search_placeholder: بحث
+search_button: بحث
+search_results: 'عدد النتائج لـ «{query}»: {count}'
+search_results_one: 'نتيجة واحدة لـ «{query}»'
+search_none: 'لا توجد نتائج لـ «{query}»'
+search_error: البحث غير متاح الآن. يُرجى المحاولة لاحقًا.
+search_noscript: يحتاج البحث إلى JavaScript، وهو معطّل في هذا المتصفح.
+
+# The top bar's links to the site's other languages
+language_label: اللغة

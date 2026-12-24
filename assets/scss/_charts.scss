@@ -290,7 +290,7 @@ $vars: meta.module-variables('hugo');
   display: flex;
   align-items: center;
   gap: 6px;
-  padding-right: 3.5em;
+  @include side(padding-right, 3.5em);
   min-height: 24px;
 
   svg {
@@ -299,7 +299,7 @@ $vars: meta.module-variables('hugo');
 
   // Stacked with percent: every bar full width, no total after it.
   &--full {
-    padding-right: 0;
+    @include side(padding-right, 0);
   }
 }
 
@@ -427,7 +427,7 @@ $vars: meta.module-variables('hugo');
 .chart__line--scale {
   .chart__area,
   .chart__axis {
-    margin-left: 4.5em;
+    @include side(margin-left, 4.5em);
   }
 }
 
@@ -521,7 +521,7 @@ $vars: meta.module-variables('hugo');
   }
 
   td {
-    text-align: right;
+    @include text-align(right);
     font-variant-numeric: tabular-nums;
   }
 }

@@ -38,7 +38,7 @@
             {{ range $i, $line := . }}{{ if $i }}<br>{{ end }}{{ $line }}{{ end }}<br><br>
           {{- end }}
           {{- range .phones }}
-            <span class="contact-details__icon">{{ partial "icon.html" (.icon | default "phone") }}</span><span class="sr-only">{{ .label }}: </span><b>{{ .number }}</b><br>
+            <span class="contact-details__icon">{{ partial "icon.html" (.icon | default "phone") }}</span><span class="sr-only">{{ .label }}: </span><b{{ if eq (partial "language.html" site.Language).direction "rtl" }} dir="ltr"{{ end }}>{{ .number }}</b><br>
           {{- end }}
           {{- with .email }}
             <span class="contact-details__icon">{{ partial "icon.html" "envelope" }}</span><span class="sr-only">{{ T "contact_email" }}: </span><a href="mailto:{{ . }}">{{ . }}</a><br>

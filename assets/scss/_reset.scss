@@ -125,10 +125,10 @@ table {
 // first and last children inside it.
 .container {
   display: flow-root;
-  margin-right: auto;
-  margin-left: auto;
-  padding-right: 15px;
-  padding-left: 15px;
+  @include side(margin-right, auto);
+  @include side(margin-left, auto);
+  @include side(padding-right, 15px);
+  @include side(padding-left, 15px);
 }
 
 @media (min-width: 768px) {

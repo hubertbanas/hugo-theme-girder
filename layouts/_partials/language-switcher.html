@@ -1,0 +1,19 @@
+{{- /* Links to the site's other languages, in the top bar (topbar.html),
+       when it has more than one and [params] language_switcher isn't false:
+       each to this page's translation, or to that language's home page
+       when it has none. The current language is marked (aria-current), and
+       each name is in its own language (lang). Returns nothing otherwise. */ -}}
+{{- if partialCached "language-switcher-used.html" . "language-switcher-used" -}}
+{{- $page := . }}
+    <nav class="language-switcher" aria-label="{{ T "language_label" }}">
+      <ul class="language-switcher__list">
+        {{- range hugo.Sites }}
+          {{- $lang := .Language }}
+          {{- $target := .Home }}
+          {{- range $page.AllTranslations }}{{ if eq .Language.Lang $lang.Lang }}{{ $target = . }}{{ end }}{{ end }}
+          {{- $info := partial "language.html" $lang }}
+        <li><a href="{{ $target.RelPermalink }}" lang="{{ $info.code }}" hreflang="{{ $info.code }}"{{ if eq $lang.Lang site.Language.Lang }} aria-current="page"{{ end }}>{{ $info.label }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+{{- end -}}

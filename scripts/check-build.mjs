@@ -32,11 +32,17 @@ const exists = (file) =>
 const MAX_FILE_BYTES = 100 * 1024 * 1024;
 
 // content/about/history.md -> about/history/index.html; _index.md and a
-// bundle's index.md -> <dir>/index.html.
+// bundle's index.md -> <dir>/index.html. A translation, history.ar.md,
+// is under its language's folder: ar/about/history/index.html.
 const pages = (await readdir(content, { recursive: true }))
   .map((f) => f.split('\\').join('/'))
   .filter((f) => f.endsWith('.md'))
-  .map((f) => f.replace(/(^|\/)(_?index)\.md$/, '$1').replace(/\.md$/, '/') + 'index.html');
+  .map((f) => {
+    const lang = /\.([a-z]{2,3})\.md$/.exec(f)?.[1];
+    const path = lang ? f.replace(`.${lang}.md`, '.md') : f;
+    const page = path.replace(/(^|\/)(_?index)\.md$/, '$1').replace(/\.md$/, '/') + 'index.html';
+    return lang ? `${lang}/${page}` : page;
+  });
 const required = [...pages, '404.html', 'robots.txt', 'sitemap.xml'];
 for (const file of required) {
   if (!(await exists(file))) problems.push(`${file}: missing`);

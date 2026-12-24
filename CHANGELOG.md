@@ -4,6 +4,11 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Fonts: `[params.fonts]` `heading` and `body` replace the font stacks, `system = true` uses the device's fonts, and `[[params.fonts.files]]` serves a site's own font files (with `preload`). Montserrat and Source Sans Pro are only loaded while a stack still uses them.
+- Languages: a site with more than one language gets links to the others in the top bar (`language_switcher = false` leaves them out) and `hreflang` links on translated pages.
+- Right-to-left languages (`direction = "rtl"`): `<html dir="rtl">` and a mirrored layout, including the menu, sidebar, breadcrumb, carousel and contact details. A site with only left-to-right languages gets the same stylesheet as before.
+- Demo: an Arabic version of four pages, with the theme's texts in Arabic.
+
 ## [0.9.0] - 2026-12-24
 
 - Blog: `layout: blog` on a section shows its posts, newest first, as cards a page at a time (`pager_size`), with a feed link when the section has an RSS output; `layout: post` shows a post's date, `author`, reading time (`reading_time: true`), categories, `image`, text, tags, and its previous and next posts. With taxonomies on, categories and tags link to their own pages, which list their posts.

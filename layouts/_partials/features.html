@@ -23,15 +23,29 @@
          blog            a page with layout: blog or post, or a taxonomy's
                          or term's page (_blog.scss)
          sidebar-posts   a sidebar with recent_posts or terms
-         search          a page with layout: search (_search.scss) */ -}}
+         search          a page with layout: search (_search.scss)
+         font-montserrat, font-source-sans
+                         the bundled fonts, unless [params.fonts] replaces
+                         them (heading, body, or system = true)
+         language-switcher  the top bar's links to other languages
+         rtl             a language written right to left: the stylesheet's
+                         left and right rules become start and end ones
+                         (_variables.scss's side mixins) */ -}}
 {{- $footer := site.Params.footer | default dict -}}
+{{- $fonts := site.Params.fonts | default dict -}}
 {{- $f := dict
   "topbar" (partialCached "topbar-used.html" . "topbar-used")
   "header-info" (gt (len (site.Params.header_info | default slice)) 0)
   "sticky-nav" (eq site.Params.sticky_nav true)
   "footer-columns" (gt (len ($footer.columns | default slice)) 0)
   "footer-credit" (ne ($footer.credit | default "") "")
+  "font-montserrat" (not (or $fonts.heading (eq $fonts.system true)))
+  "font-source-sans" (not (or $fonts.body (eq $fonts.system true)))
+  "language-switcher" (partialCached "language-switcher-used.html" . "language-switcher-used")
 -}}
+{{- $rtl := false -}}
+{{- range hugo.Sites }}{{ if eq (partial "language.html" .Language).direction "rtl" }}{{ $rtl = true }}{{ end }}{{ end -}}
+{{- $f = merge $f (dict "rtl" $rtl) -}}
 {{- $types := slice -}}
 {{- $raw := "" -}}
 {{- range hugo.Sites }}{{ range .Pages -}}
