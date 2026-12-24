@@ -4,6 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-24
+
 - Blog: `layout: blog` on a section shows its posts, newest first, as cards a page at a time (`pager_size`), with a feed link when the section has an RSS output; `layout: post` shows a post's date, `author`, reading time (`reading_time: true`), categories, `image`, text, tags, and its previous and next posts. With taxonomies on, categories and tags link to their own pages, which list their posts.
 - Search: a page with `layout: search` searches an index of the site's pages built with it, by a script, without a server or outside service; the 404 page gets a search box that sends to it.
 - Sidebar blocks `recent_posts`, `terms` (a taxonomy's terms) and `search`.
@@ -84,7 +86,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 - First version: boxed layout, hero carousel, three-level navigation, page, section, gallery and contact layouts, dark mode (automatic, with a light/dark/automatic button, and an optional dark-scheme logo and featured image), demo site published to GitHub Pages.
 
-[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.5.0...v0.6.0

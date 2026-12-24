@@ -1,6 +1,6 @@
 {
   "name": "hugo-theme-girder",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "A boxed, corporate Hugo theme for company sites.",
   "private": true,
   "type": "module",
