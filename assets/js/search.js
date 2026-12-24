@@ -15,8 +15,44 @@
   var list = root.querySelector('[data-search-results]');
   var index = null;
 
+  // Text as it's compared: in lower case, without accents (é is e), and
+  // without Arabic's and Hebrew's vowel marks and Arabic's stretching line
+  // (ـ), which writers often leave out: a word matches with or without them.
+  // In Arabic this also makes أ, إ and آ match ا.
+  var MARKS =
+    /[\u0300-\u036f\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7\u0610-\u061a\u064b-\u065f\u0670\u0640]/g;
+
   function fold(text) {
-    return (text || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    return (text || '').toLowerCase().normalize('NFD').replace(MARKS, '');
+  }
+
+  // Where the words are in a text, as [start, end] positions in the text
+  // itself (not in its folded copy), in order, overlapping ones joined.
+  function find(text, words) {
+    var folded = '';
+    var from = []; // for each character of folded, where it came from
+    for (var i = 0; i < text.length; i++) {
+      var part = fold(text[i]);
+      folded += part;
+      for (var j = 0; j < part.length; j++) from.push(i);
+    }
+    from.push(text.length);
+    var hits = [];
+    words.forEach(function (word) {
+      for (var at = folded.indexOf(word); at !== -1; at = folded.indexOf(word, at + word.length)) {
+        hits.push([from[at], from[at + word.length]]);
+      }
+    });
+    hits.sort(function (a, b) {
+      return a[0] - b[0];
+    });
+    var joined = [];
+    hits.forEach(function (hit) {
+      var last = joined[joined.length - 1];
+      if (last && hit[0] <= last[1]) last[1] = Math.max(last[1], hit[1]);
+      else joined.push(hit);
+    });
+    return joined;
   }
 
   function load() {
@@ -33,45 +69,44 @@
   // marked (built as text nodes, never as HTML).
   function snippet(item, words) {
     var text = item.c || item.d || '';
-    var lower = text.toLowerCase();
-    var at = -1;
-    words.forEach(function (word) {
-      var i = lower.indexOf(word);
-      if (i !== -1 && (at === -1 || i < at)) at = i;
-    });
-    if (at === -1) text = item.d || text.slice(0, 160);
-    else {
+    var hits = find(text, words);
+    var start = 0;
+    var end = text.length;
+    if (!hits.length) {
+      text = item.d || text.slice(0, 160);
+      hits = find(text, words);
+      end = text.length;
+    } else {
       // From about 60 characters before the word to about 180 after the
       // start, at spaces, so the snippet starts and ends on whole words.
-      var start = Math.max(0, at - 60);
+      var at = hits[0][0];
+      start = Math.max(0, at - 60);
       var space = text.indexOf(' ', start);
       if (start > 0 && space !== -1 && space < at) start = space + 1;
-      var end = Math.min(text.length, start + 180);
+      end = Math.min(text.length, start + 180);
       space = text.lastIndexOf(' ', end);
       if (end < text.length && space > at) end = space;
-      text = (start > 0 ? '… ' : '') + text.slice(start, end) + (end < text.length ? ' …' : '');
     }
     var p = document.createElement('p');
     p.className = 'search-results__text';
-    var pattern = new RegExp(
-      '(' +
-        words
-          .map(function (w) {
-            return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-          })
-          .join('|') +
-        ')',
-      'gi',
-    );
-    text.split(pattern).forEach(function (part, i) {
-      if (i % 2) {
-        var mark = document.createElement('mark');
-        mark.textContent = part;
-        p.appendChild(mark);
-      } else if (part) {
-        p.appendChild(document.createTextNode(part));
-      }
+    var done = start;
+    function add(to) {
+      if (to > done) p.appendChild(document.createTextNode(text.slice(done, to)));
+      done = Math.max(done, to);
+    }
+    if (start > 0) p.appendChild(document.createTextNode('… '));
+    hits.forEach(function (hit) {
+      var from = Math.max(hit[0], start);
+      var to = Math.min(hit[1], end);
+      if (from >= to) return;
+      add(from);
+      var mark = document.createElement('mark');
+      mark.textContent = text.slice(from, to);
+      p.appendChild(mark);
+      done = to;
     });
+    add(end);
+    if (end < text.length) p.appendChild(document.createTextNode(' …'));
     return p;
   }
 
@@ -135,7 +170,7 @@
         results.sort(function (a, b) {
           return b.score - a.score || a.order - b.order;
         });
-        show(query, results, query.toLowerCase().split(/\s+/).filter(Boolean));
+        show(query, results, words);
       },
       function () {
         list.textContent = '';
