@@ -52,6 +52,8 @@ hugo mod init github.com/you/your-site
 
 Then copy [`exampleSite/hugo.toml`](exampleSite/hugo.toml) as a starting point: it shows every setting, with comments. Use `pageRef` (not `url`) for menu entries to your own pages, so the links work under a sub-path.
 
+**Moving a site from WordPress?** [Coming from WordPress](docs/coming-from-wordpress.md) has the steps (exporting the content, images, menus, keeping the old addresses) and where each part of a WordPress theme (its options, widgets, page templates and shortcodes) is in Girder.
+
 ## Site settings
 
 All under `[params]` in your `hugo.toml`, all optional.

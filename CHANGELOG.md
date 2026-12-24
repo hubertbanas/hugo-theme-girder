@@ -4,6 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Docs: [Coming from WordPress](docs/coming-from-wordpress.md), a guide to moving a site from a WordPress theme: exporting and converting the content, images, menus, keeping old addresses, and each theme option, widget and page template with its Girder setting.
+
 ## [0.10.0] - 2026-12-24
 
 - Fonts: `[params.fonts]` `heading` and `body` replace the font stacks, `system = true` uses the device's fonts, and `[[params.fonts.files]]` serves a site's own font files (with `preload`). Montserrat and Source Sans Pro are only loaded while a stack still uses them.
