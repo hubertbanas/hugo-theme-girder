@@ -4,7 +4,7 @@
   [module.hugoVersion]
     # Image processing to WebP needs the extended edition.
     extended = true
-    min = "0.146.0"
+    min = "0.166.0"
 
   # The vendored libraries and fonts live in third-party/ folders, because Go
   # leaves every vendor/ folder out of a module's download: as a Hugo Module,
