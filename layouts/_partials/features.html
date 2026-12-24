@@ -8,7 +8,8 @@
                          the block shortcode (_blocks.scss)
          shortcode-<name>  a page uses that shortcode (button, icon,
                          download)
-         slide-extras    a home page slide has text or buttons
+         slide-extras    a home page slide (in any language) has text or
+                         buttons
          title-band-small, title-band-none, title-image, subtitle
                          a page's title band options (page-title.html)
          sidebar, sidebar-download
@@ -20,8 +21,8 @@
                          countdown (blank.html)
          projects, project  a page with layout: projects or layout:
                          project (_projects.scss)
-         blog            a page with layout: blog or post, or a taxonomy's
-                         or term's page (_blog.scss)
+         blog            a page with layout: blog or post, a term's page,
+                         or a taxonomy's page with terms (_blog.scss)
          sidebar-posts   a sidebar with recent_posts or terms
          search          a page with layout: search (_search.scss)
          font-montserrat, font-source-sans
@@ -46,19 +47,9 @@
 {{- $rtl := false -}}
 {{- range hugo.Sites }}{{ if (partial "language.html" .Language).rtl }}{{ $rtl = true }}{{ end }}{{ end -}}
 {{- $f = merge $f (dict "rtl" $rtl) -}}
+{{- /* One look through every page of every language. */ -}}
 {{- $types := slice -}}
-{{- $raw := "" -}}
-{{- range hugo.Sites }}{{ range .Pages -}}
-  {{- range .Params.blocks }}{{ $types = $types | append .type }}{{ end -}}
-  {{- $raw = printf "%s\n%s" $raw .RawContent -}}
-{{- end }}{{ end -}}
-{{- $f = merge $f (dict "blocks" (gt (len $types) 0)) -}}
-{{- range slice "tagline" "cards" "banner" "logos" "content" "text" "features" "testimonials" "cta" "download" "featured_pages" -}}
-  {{- $f = merge $f (dict (printf "block-%s" (replace . "_" "-")) (in $types .)) -}}
-{{- end -}}
-{{- range slice "button" "icon" "download" -}}
-  {{- $f = merge $f (dict (printf "shortcode-%s" .) (ne (len (findRE (printf `\{\{[<%%]\s*%s[\s>%%]` .) $raw 1)) 0)) -}}
-{{- end -}}
+{{- $shortcodes := dict "button" false "icon" false "download" false -}}
 {{- $bands := slice (site.Params.title_band | default "normal") -}}
 {{- $titleImage := ne (site.Params.title_image | default "") "" -}}
 {{- $subtitle := false -}}
@@ -71,18 +62,32 @@
 {{- $blog := false -}}
 {{- $sidebarPosts := false -}}
 {{- $search := false -}}
+{{- $extras := false -}}
 {{- range hugo.Sites }}{{ range .Pages -}}
+  {{- $page := . -}}
+  {{- range .Params.blocks }}{{ $types = $types | append .type }}{{ end -}}
+  {{- range $name, $used := $shortcodes }}{{ if and (not $used) ($page.HasShortcode $name) }}{{ $shortcodes = merge $shortcodes (dict $name true) }}{{ end }}{{ end -}}
   {{- with .Params.title_band }}{{ $bands = $bands | append . }}{{ end -}}
   {{- with .Params.title_image }}{{ $titleImage = true }}{{ end -}}
   {{- with .Params.subtitle }}{{ $subtitle = true }}{{ end -}}
   {{- if or .Params.sidebar .Params.sidebar_blocks }}{{ $sidebar = true }}{{ end -}}
   {{- range .Params.sidebar_blocks }}{{ if eq .type "download" }}{{ $sidebarDownload = true }}{{ end }}{{ if in (slice "recent_posts" "terms") .type }}{{ $sidebarPosts = true }}{{ end }}{{ end -}}
-  {{- if or (in (slice "blog" "post") .Layout) (in (slice "taxonomy" "term") .Kind) }}{{ $blog = true }}{{ end -}}
+  {{- /* A taxonomy's page only when it has terms: Hugo makes /categories/
+         and /tags/ on every site that doesn't turn them off. */ -}}
+  {{- if or (in (slice "blog" "post") .Layout) (eq .Kind "term") (and (eq .Kind "taxonomy") .Data.Terms) }}{{ $blog = true }}{{ end -}}
   {{- if eq .Layout "search" }}{{ $search = true }}{{ end -}}
   {{- if eq .Layout "projects" }}{{ $projects = true }}{{ end -}}
   {{- if eq .Layout "project" }}{{ $project = true }}{{ end -}}
   {{- if eq .Layout "blank" }}{{ $blank = true }}{{ with .Params.countdown }}{{ $countdown = true }}{{ end }}{{ end -}}
+  {{- if .IsHome }}{{ range .Params.slides }}{{ if or .text .buttons }}{{ $extras = true }}{{ end }}{{ end }}{{ end -}}
 {{- end }}{{ end -}}
+{{- $f = merge $f (dict "blocks" (gt (len $types) 0)) -}}
+{{- range partial "girder/block-types.html" -}}
+  {{- $f = merge $f (dict (printf "block-%s" (replace . "_" "-")) (in $types .)) -}}
+{{- end -}}
+{{- range $name, $used := $shortcodes -}}
+  {{- $f = merge $f (dict (printf "shortcode-%s" $name) $used) -}}
+{{- end -}}
 {{- $width := site.Params.width | default "boxed" -}}
 {{- if not (in (slice "boxed" "wide") $width) }}{{ errorf "[params] width is boxed or wide, not %q" $width }}{{ end -}}
 {{- $background := site.Params.background | default "pattern" -}}
@@ -103,8 +108,6 @@
   "blog" $blog
   "sidebar-posts" $sidebarPosts
   "search" $search
+  "slide-extras" $extras
 ) -}}
-{{- $extras := false -}}
-{{- range site.Home.Params.slides }}{{ if or .text .buttons }}{{ $extras = true }}{{ end }}{{ end -}}
-{{- $f = merge $f (dict "slide-extras" $extras) -}}
 {{- return $f -}}

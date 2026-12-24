@@ -2,7 +2,7 @@
        block/<type>.html. Params: block (one entry of a page's blocks),
        page, inline (true: placed in the text by the block shortcode). The
        build fails on a block it can't draw. */ -}}
-{{- $types := slice "tagline" "cards" "banner" "logos" "content" "text" "features" "testimonials" "cta" "download" "featured_pages" -}}
+{{- $types := partial "girder/block-types.html" -}}
 {{- $type := .block.type | default "" -}}
 {{- if not (in $types $type) -}}
   {{- errorf "%s: block type %q isn't one of %s" .page.Path $type (delimit $types ", ") -}}
