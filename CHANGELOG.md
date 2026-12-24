@@ -4,6 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-24
+
 - Contact page: its heading, when `[params.contact]` has no `heading`, is now the `contact_heading` text ("Contact us"), so a site can change or translate it like the theme's other texts.
 - Stylesheets: the optional parts' rules are now beside the part they style: the top bar, info boxes, sticky menu and menu bar color at the end of `_header.scss`, the footer's columns and credit in `_footer.scss`, a slide's text and buttons in `_carousel.scss`; `_layout.scss` is now `_title-band.scss`, `_sidebar.scss`, `_page-box.scss` and `_blank.scss`; the shortcodes' rules are in `_shortcodes.scss`, and the bands' shared functions and mixins in `_bands.scss`. `_options.scss` and `_layout.scss` are gone: a site that kept its own copy of either should move its changes to `_custom.scss`. Screen widths and a few repeated colors are variables in `_variables.scss` (`$breakpoint-phone`, `$breakpoint-tablet`, `$breakpoint-wide`, `$color-ink-dark`, `$color-on-dark-muted`, `$color-on-dark-hover`). Pages look the same.
 - Faster builds on big sites: the check for which optional parts a site uses (so the stylesheet only carries their rules) looks through the pages once, and asks Hugo which shortcodes a page uses instead of searching every page's text joined into one. A site of 2,000 posts builds in 0.9 s instead of 4 s.
@@ -108,7 +110,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 - First version: boxed layout, hero carousel, three-level navigation, page, section, gallery and contact layouts, dark mode (automatic, with a light/dark/automatic button, and an optional dark-scheme logo and featured image), demo site published to GitHub Pages.
 
-[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.10.1...HEAD
+[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.10.1...v0.11.0
 [0.10.1]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.8.0...v0.9.0
