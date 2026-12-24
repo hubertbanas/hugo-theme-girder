@@ -1,0 +1,32 @@
+{
+  "libraries": [
+    {
+      "name": "Leaflet",
+      "datasource": "npm",
+      "package": "leaflet",
+      "version": "1.9.4",
+      "folders": ["assets/third-party/leaflet/", "static/third-party/leaflet/"],
+      "mentions": ["assets/third-party/leaflet/leaflet.js", "CREDITS.md"]
+    },
+    {
+      "name": "GLightbox",
+      "datasource": "npm",
+      "package": "glightbox",
+      "version": "3.3.1",
+      "folders": ["assets/third-party/glightbox/", "static/third-party/glightbox/"],
+      "mentions": ["assets/third-party/glightbox/glightbox.min.js", "CREDITS.md"]
+    },
+    {
+      "name": "Bootstrap Icons",
+      "datasource": "npm",
+      "package": "bootstrap-icons",
+      "version": "1.13.1",
+      "folders": ["assets/third-party/bootstrap-icons/", "static/third-party/bootstrap-icons/"],
+      "mentions": [
+        "CREDITS.md",
+        "layouts/_partials/girder/helpers/icon.html",
+        "layouts/_partials/girder/helpers/icon-file.html"
+      ]
+    }
+  ]
+}

@@ -32,6 +32,16 @@ A site that uses the theme can be checked the same way with `scripts/compare-bui
 2. Build it again with your Girder checkout: as a Hugo Module, with `HUGO_MODULE_REPLACEMENTS="github.com/hubertbanas/hugo-theme-girder -> /path/to/hugo-theme-girder"`; as a theme in `themes/`, with that folder pointing at the checkout.
 3. `node scripts/compare-builds.mjs /tmp/before /path/to/site/public` (from this repo): it exits 0 when the two are the same, 1 when they differ.
 
+## Vendored libraries
+
+Leaflet, GLightbox and Bootstrap Icons are copied into `assets/third-party/` (and their licenses into `static/third-party/`), so a site needs no npm and loads nothing from other hosts. Their versions are listed in `assets/third-party/versions.json`, which Renovate watches: a new release gets its own pull request that changes the version there and nothing else. `npm run check:third-party` (part of `npm run check`) then fails on it until the update is done, so it can't be merged half done:
+
+1. Replace the library's files under `assets/third-party/<library>/` (and `static/third-party/<library>/`: its license, and Leaflet's marker images) with the new release's, under the same names. `npm pack <package>@<version>` downloads the release (the package names are in `versions.json`); its files are under `package/`: `dist/` for Leaflet and GLightbox, `bootstrap-icons.svg` for Bootstrap Icons.
+2. Update each place `versions.json`'s `mentions` names (the library's row in `CREDITS.md`, a comment in a template), and anything else the release notes call for, such as a renamed option or a changed icon.
+3. `./site.sh check`, and try the part that uses it in the preview: the contact page's map, the gallery's photo viewer, or the icons.
+
+The fonts aren't watched: they rarely change.
+
 ## Keeping private data out
 
 This repo is public. Two checks keep private details (names, addresses, internal hosts) out of it, using a denylist that is never committed:

@@ -4,7 +4,7 @@ The theme's own templates, styles, scripts, the demo logo and the placeholder lo
 
 ## Libraries and fonts
 
-Vendored unmodified under `assets/third-party/`, with each license under `static/third-party/` (both published under `vendor/`).
+Vendored unmodified under `assets/third-party/`, with each license under `static/third-party/` (both published under `vendor/`). The libraries' versions are also in `assets/third-party/versions.json`, for update alerts ([Working on the theme](docs/development.md#vendored-libraries)).
 
 | What                                                                                                                                                                                                                                          | Version | License                                                                   | Files                                                                        |
 | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
