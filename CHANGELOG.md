@@ -6,17 +6,20 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 - **Breaking:** the settings deprecated before 1.0 are gone, and stop the build with the name of what to use instead: `dark_mode` and `dark_mode_toggle` (`color_scheme`, `color_scheme_toggle`), and the home page's `tagline`, `buttons`, `featured`, `cards`, `banner` and `logos` (`blocks`). [Upgrading](docs/upgrading.md) has the steps; a site that builds on 0.15 without warnings needs none.
 - Stylesheet: the tagline, cards, banner and logos blocks' rules are only in it when a page has `blocks`.
-- Development: browser tests of the theme's scripts and accessibility checks of the demo's pages, in CI and as `./site.sh test`.
-- Docs: [Upgrading](docs/upgrading.md) says what a site must change for 1.0, and what stays the same within 1.x. [Site settings](docs/settings.md) and [Page front matter](docs/pages.md) are in sections, with short tables and examples; `logo_alt`, `image_alt` and `share_image` are listed with the other page settings.
-- Stylesheet: the charts' rules are only in it when a page has `charts`. A site without any gets a stylesheet 28% smaller (44 KB to 32 KB with no settings), and no warnings about the contrast of chart colors it never shows.
+
+## [0.15.0] - 2026-12-24
+
 - Deprecated: `tagline`, `buttons`, `featured`, `cards`, `banner` and `logos` at the top level of the home page's front matter still work, with a build warning, and will be gone in 1.0. The same parts are blocks: [Upgrading](docs/upgrading.md) shows the move, after which the page looks the same. The demo's home pages use `blocks` now.
-- Blocks: `logos` are 60px below a `banner` (was 30px), and a home page that ends with them keeps the same space above the footer, as with the old keys.
+- A missing map `pin`, and a `justify` that isn't `paragraphs` or `paragraphs-and-lists`, stop the build, as other wrong settings do, instead of being ignored.
 - Fixed: a home page with `blocks` and no text of its own got an empty block at its end, with 30px of space.
 - Fixed: the contact details in the footer's columns and the sidebar show `&`, `<` and `>` in an address, a phone number or the hours as written, as the contact page did; `1 <Main> St` lost a word. HTML in them is no longer passed through.
 - Fixed: a phone number with an extension at its end (`555 0100 ext. 2`, `x2` or `#2`) links to the number and its extension (`tel:5550100;ext=2`), instead of adding the extension's digits to the number.
 - Fixed: a `mailto:` or `tel:` address in `[[params.social]]` no longer opens a new tab or says it does.
-- A missing map `pin`, and a `justify` that isn't `paragraphs` or `paragraphs-and-lists`, stop the build, as other wrong settings do, instead of being ignored.
+- Blocks: `logos` are 60px below a `banner` (was 30px), and a home page that ends with them keeps the same space above the footer, as with the old keys.
+- Stylesheet: the charts' rules are only in it when a page has `charts`. A site without any gets a stylesheet 28% smaller (44 KB to 32 KB with no settings), and no warnings about the contrast of chart colors it never shows.
 - Bootstrap Icons 1.13.2. Its sprite, the only file of it the theme uses, is the same as 1.13.1's (the release changed the icon font), so the icons are as before.
+- Docs: [Upgrading](docs/upgrading.md) says what a site must change for 1.0, and what stays the same within 1.x. [Site settings](docs/settings.md) and [Page front matter](docs/pages.md) are in sections, with short tables and examples; `logo_alt`, `image_alt` and `share_image` are listed with the other page settings.
+- Development: browser tests of the theme's scripts and accessibility checks of the demo's pages, in CI and as `./site.sh test`.
 - Development: `npm run check:vendored`, in CI and `./site.sh check`, downloads each vendored library's release from the npm registry and fails unless every vendored file is the release's own, byte for byte (`versions.json` now lists each file and the file in the release it comes from). `npm run check:third-party` only checked that the version was written everywhere, so an update that left a file unreplaced, such as Bootstrap Icons' sprite, which doesn't state its version, would have passed.
 
 ## [0.14.0] - 2026-12-24
@@ -164,7 +167,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 - First version: boxed layout, hero carousel, three-level navigation, page, section, gallery and contact layouts, dark mode (automatic, with a light/dark/automatic button, and an optional dark-scheme logo and featured image), demo site published to GitHub Pages.
 
-[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.14.0...HEAD
+[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.15.0...HEAD
+[0.15.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.11.0...v0.12.0
