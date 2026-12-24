@@ -40,8 +40,9 @@ disableKinds = ["taxonomy", "term", "rss"]
   hero_width = 1920
   hero_height = 580
 
-  # Social links in the header. icon: x, linkedin, facebook, github,
-  # instagram or youtube (default: the name, lower-cased).
+  # Social links in the header. icon: any Bootstrap Icons name (x, linkedin,
+  # facebook, github, instagram, youtube, mastodon, bluesky...) or an SVG file
+  # under assets/ (default: the name, lower-cased).
   [[params.social]]
     name = "GitHub"
     url = "https://github.com/hubertbanas/hugo-theme-girder"
@@ -102,6 +103,13 @@ disableKinds = ["taxonomy", "term", "rss"]
     zoom = 15
     title = "Head office"
     label = "Map of the head office"
+
+  # Tags for the preview a shared page gets (Open Graph and X cards). image:
+  # the picture for pages without one of their own (a file under assets/);
+  # x: the site's X account.
+  [params.share]
+    enabled = true
+    image = "images/hero/steel-bridge.jpg"
 
 [menus]
   [[menus.main]]

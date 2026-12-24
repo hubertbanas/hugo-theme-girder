@@ -13,5 +13,5 @@
     {{- $href = partial "link.html" .Destination -}}
   {{- end -}}
 {{- end -}}
-<a href="{{ $href | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .Text }}{{ if $external }}<span class="sr-only"> (opens in a new tab)</span>{{ end }}</a>
+<a href="{{ $href | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .Text }}{{ if $external }}<span class="sr-only"> ({{ T "new_tab" }})</span>{{ end }}</a>
 {{- /* chomp trailing newline */ -}}

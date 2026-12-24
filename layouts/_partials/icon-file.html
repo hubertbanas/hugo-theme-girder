@@ -1,0 +1,37 @@
+{{- /* An icon that icon.html doesn't draw itself (called through
+       partialCached, so each is looked up once per build):
+       - a path ending in .svg: the site's own SVG file under assets/, its
+         <svg> tag cleared of width, height, class and role, and hidden from
+         screen readers. Draw it in currentColor to follow the text color.
+       - any other name: that Bootstrap Icons icon, from the vendored sprite
+         (assets/third-party/bootstrap-icons/bootstrap-icons.svg, all 2,078
+         icons of 1.13.1). Only the icons a site uses end up in its pages. */ -}}
+{{- if strings.HasSuffix . ".svg" -}}
+  {{- with resources.Get . -}}
+    {{- $svg := .Content -}}
+    {{- with findRE `(?s)<svg\b.*</svg>` $svg 1 }}{{ $svg = index . 0 }}{{ end -}}
+    {{- with findRE `<svg\b[^>]*>` $svg 1 -}}
+      {{- $tag := index . 0 -}}
+      {{- $new := replaceRE `\s(?:width|height|class|role|aria-hidden|aria-label|focusable)="[^"]*"` "" $tag -}}
+      {{- $new = replace $new "<svg" `<svg aria-hidden="true" focusable="false"` 1 -}}
+      {{- replace $svg $tag $new 1 | safeHTML -}}
+    {{- else -}}
+      {{- errorf "icon: %q isn't an SVG file" $ -}}
+    {{- end -}}
+  {{- else -}}
+    {{- errorf "icon: no file %q under assets/" . -}}
+  {{- end -}}
+{{- else -}}
+  {{- $name := lower . -}}
+  {{- $match := slice -}}
+  {{- if findRE `^[a-z0-9-]+$` $name -}}
+    {{- $sprite := resources.Get "vendor/bootstrap-icons/bootstrap-icons.svg" -}}
+    {{- $match = findRESubmatch (printf `<symbol class="[^"]*" viewBox="([^"]*)" id="%s">(.*?)</symbol>` $name) $sprite.Content 1 -}}
+  {{- end -}}
+  {{- with $match -}}
+    {{- $symbol := index . 0 -}}
+<svg viewBox="{{ index $symbol 1 }}" fill="currentColor" aria-hidden="true" focusable="false">{{ index $symbol 2 | safeHTML }}</svg>
+  {{- else -}}
+    {{- warnf "icon.html: no icon named %q (names: https://icons.getbootstrap.com/)" . -}}
+  {{- end -}}
+{{- end -}}

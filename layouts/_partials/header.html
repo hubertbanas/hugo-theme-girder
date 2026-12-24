@@ -28,10 +28,10 @@
         {{ if or site.Params.social $toggle }}
           <div class="social-icons">
             {{ range site.Params.social }}
-              <a href="{{ .url }}" target="_blank" rel="noopener"><span class="sr-only">{{ .name }} (opens in a new tab)</span>{{ partial "icon.html" (.icon | default .name) }}</a>
+              <a href="{{ .url }}" target="_blank" rel="noopener"><span class="sr-only">{{ .name }} ({{ T "new_tab" }})</span>{{ partial "icon.html" (.icon | default .name) }}</a>
             {{ end }}
             {{ if $toggle }}
-              <button type="button" class="scheme-toggle" aria-label="Color scheme: automatic" hidden>
+              <button type="button" class="scheme-toggle" aria-label="{{ T "color_scheme" (dict "scheme" (T "color_scheme_auto")) }}" hidden>
                 <span class="scheme-toggle__icon scheme-toggle__icon--auto">{{ partial "icon.html" "circle-half" }}</span>
                 <span class="scheme-toggle__icon scheme-toggle__icon--light">{{ partial "icon.html" "sun" }}</span>
                 <span class="scheme-toggle__icon scheme-toggle__icon--dark">{{ partial "icon.html" "moon" }}</span>
@@ -41,13 +41,13 @@
           </div>
         {{ end }}
         <button type="button" class="navbar__toggle" aria-controls="primary-menu" aria-expanded="false">
-          <span class="navbar__toggle-text">MENU</span>
+          <span class="navbar__toggle-text">{{ T "nav_menu" }}</span>
           <svg class="navbar__toggle-bars" viewBox="0 0 18 15" aria-hidden="true" focusable="false"><rect width="18" height="3" rx="1"/><rect y="6" width="18" height="3" rx="1"/><rect y="12" width="18" height="3" rx="1"/></svg>
         </button>
       </div>
     </div>
   </div>
-  <nav class="navbar" aria-label="Primary">
+  <nav class="navbar" aria-label="{{ T "nav_label" }}">
     <div class="container navbar__inner">
       {{ $page := . }}
       <ul id="primary-menu" class="navbar__menu">
@@ -61,7 +61,7 @@
             {{ partial "menu-link.html" (dict "entry" . "page" $page "class" "navbar__link" "caret" .HasChildren) }}
             {{ if .HasChildren }}
               {{/* Phones only: opens and closes the submenu. */}}
-              <button type="button" class="navbar__caret" aria-label="Show {{ .Name }} submenu" aria-expanded="false">
+              <button type="button" class="navbar__caret" aria-label="{{ T "nav_submenu" (dict "name" .Name) }}" aria-expanded="false">
                 <span class="navbar__caret-chevron">{{ partial "icon.html" "chevron-down" }}</span>
               </button>
               <ul class="navbar__submenu">

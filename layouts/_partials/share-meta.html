@@ -1,0 +1,48 @@
+{{- /* Open Graph and X (Twitter) card tags, for the preview a page gets
+       when it's shared on social sites and in chat apps. Only with
+       [params.share] enabled = true:
+         image   the preview picture when a page has none of its own, a file
+                 under assets/
+         x       the site's X account ("@name"), as twitter:site
+       A page's own picture is its share_image, else its image (the photo
+       beside the text), else its first slide's. A JPEG or PNG is cropped
+       to 1200 x 630 (an SVG is left out: the sites don't show it). */ -}}
+{{- with site.Params.share -}}
+{{- if .enabled -}}
+{{- $site := . -}}
+{{- $image := "" -}}
+{{- $alt := "" -}}
+{{- with $.Params.share_image }}{{ $image = . }}
+{{- else with $.Params.image }}{{ $image = . }}{{ $alt = $.Params.image_alt }}
+{{- else with $.Params.slides }}{{ $image = (index . 0).image }}{{ $alt = (index . 0).alt }}
+{{- else with $site.image }}{{ $image = . }}
+{{- end -}}
+{{- $picture := "" -}}
+{{- with $image -}}
+  {{- $file := or ($.Resources.Get .) (resources.Get .) -}}
+  {{- if not $file }}{{ errorf "share: no image %q under assets/ (or in the page's bundle)" . }}{{ end -}}
+  {{- if in (slice "jpeg" "png" "webp") $file.MediaType.SubType -}}
+    {{- $picture = $file.Fill "1200x630 jpg q85" -}}
+  {{- end -}}
+{{- end }}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ if $.IsHome }}{{ site.Title }}{{ else }}{{ $.Title }}{{ end }}">
+{{- with or $.Description site.Params.description }}
+<meta property="og:description" content="{{ . }}">
+{{- end }}
+<meta property="og:url" content="{{ $.Permalink }}">
+{{- with $picture }}
+<meta property="og:image" content="{{ .Permalink }}">
+<meta property="og:image:width" content="{{ .Width }}">
+<meta property="og:image:height" content="{{ .Height }}">
+{{- with $alt }}
+<meta property="og:image:alt" content="{{ . }}">
+{{- end }}
+{{- end }}
+<meta name="twitter:card" content="{{ if $picture }}summary_large_image{{ else }}summary{{ end }}">
+{{- with $site.x }}
+<meta name="twitter:site" content="{{ . }}">
+{{- end }}
+{{ end -}}
+{{- end -}}

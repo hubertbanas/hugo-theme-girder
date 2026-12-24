@@ -281,15 +281,15 @@
   {{ end }}
   {{ if ne $table "none" }}
     <details class="chart__data"{{ if eq $table "open" }} open{{ end }}>
-      <summary>{{ $settings.data_label | default "Data" }}</summary>
+      <summary>{{ $settings.data_label | default (T "chart_data") }}</summary>
       <table>
         <thead>
           <tr>
-            <th scope="col">{{ $c.label_heading | default "Item" }}</th>
+            <th scope="col">{{ $c.label_heading | default (T "chart_item") }}</th>
             {{ if $multi }}
               {{ range $series }}<th scope="col">{{ . }}</th>{{ end }}
             {{ else }}
-              <th scope="col">{{ $c.value_heading | default "Value" }}</th>
+              <th scope="col">{{ $c.value_heading | default (T "chart_value") }}</th>
             {{ end }}
           </tr>
         </thead>

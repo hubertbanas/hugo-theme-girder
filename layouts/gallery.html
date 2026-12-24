@@ -35,6 +35,6 @@
 {{ with partial "asset.html" "vendor/glightbox/glightbox.min.js" }}
 <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
 {{ end }}
-{{ $gallery := resources.Get "js/gallery.js" | resources.Minify | resources.Fingerprint }}
+{{ $gallery := partial "script.html" "gallery" }}
 <script src="{{ $gallery.RelPermalink }}" integrity="{{ $gallery.Data.Integrity }}"></script>
 {{ end }}

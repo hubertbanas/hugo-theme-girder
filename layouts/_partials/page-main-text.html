@@ -1,7 +1,7 @@
 {{/* The page's content, then its facts and links lists (see page-body.html). */}}
 {{ .Content }}
 {{ with .Params.facts }}
-  <h2>{{ $.Params.facts_heading | default "Quick facts" }}</h2>
+  <h2>{{ $.Params.facts_heading | default (T "facts_heading") }}</h2>
   <ul>
     {{ range . }}
       <li>{{ . | $.RenderString }}</li>
@@ -10,7 +10,7 @@
 {{ end }}
 {{ with .Params.links }}
   {{/* links_heading: "" leaves the heading out (a page that's only links). */}}
-  {{ $heading := "Learn more" }}
+  {{ $heading := T "links_heading" }}
   {{ if isset $.Params "links_heading" }}
     {{ $heading = $.Params.links_heading }}
   {{ end }}

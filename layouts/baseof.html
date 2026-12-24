@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="{{ site.Language.Lang | default "en" }}">
 <head>
-  {{ partial "head-meta.html" . }}
+  {{ partial "head-meta.html" . }}{{ partial "hooks/head-end.html" . }}
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">{{ T "skip_link" }}</a>
   <div class="boxed-container">
     {{ partial "header.html" . }}
     <main id="main" tabindex="-1">
@@ -13,6 +13,6 @@
     {{ partial "footer.html" . }}
   </div>
   {{ partial "scripts.html" . }}
-  {{ block "scripts" . }}{{ end }}
+  {{ block "scripts" . }}{{ end }}{{ partial "hooks/body-end.html" . }}
 </body>
 </html>

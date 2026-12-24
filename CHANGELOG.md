@@ -4,6 +4,12 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Every text the theme prints is in `i18n/en.yaml`, so a site can change any of them, or translate the theme, with its own `i18n/<language>.yaml`; the scripts' texts too (the slides' pause button, the color-scheme button, the photo viewer). A multilingual site gets each script once per language. English output doesn't change.
+- Icons: wherever a setting takes an `icon` (social links, contact phones), any of the 2,078 Bootstrap Icons by name, or the site's own SVG file under `assets/`. Only the icons a page uses are in it. An unknown name now warns and draws nothing; a missing file stops the build.
+- `[params.share]`: Open Graph and X card tags for the preview a shared page gets, with a picture cropped to 1200 x 630 (the page's `share_image`, its `image` or first slide, or the site's `image`). Off unless `enabled = true`.
+- Hooks: `layouts/_partials/hooks/head-end.html` and `body-end.html` in a site add its own HTML at the end of every page's `<head>` and `<body>` (analytics, a script), without copying `baseof.html`.
+- Fixed: a home page without `slides` failed the build.
+
 ## [0.5.0] - 2026-12-23
 
 - Charts: two new types. `line` draws the items in order (e.g. years), one series with the value at each point, or several (`series`) with a legend, a scale of round steps and grid lines. `stacked` draws a bar per item cut into its series (2 to 6), as long as its total or, with `percent`, full width.

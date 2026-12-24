@@ -89,7 +89,12 @@
       pausedByUser = paused;
       root.classList.toggle('is-paused', paused);
       if (pauseButton) {
-        pauseButton.setAttribute('aria-label', paused ? 'Play slides' : 'Pause slides');
+        pauseButton.setAttribute(
+          'aria-label',
+          paused
+            ? '{{ partial "js-text.html" (T "carousel_play") }}'
+            : '{{ partial "js-text.html" (T "carousel_pause") }}',
+        );
       }
       schedule();
     }
