@@ -165,13 +165,15 @@ case "${1:-help}" in
     compare "${2:-}"
     ;;
   check)
-    # What CI runs: format, lint, spelling, the private-terms scan, then the
-    # demo's and the test site's builds and the checks on their output, and
-    # the builds with the minimum Hugo. Needs Node 22+ for the tools.
+    # What CI runs: format, lint, spelling, the private-terms scan, the
+    # vendored libraries against their releases (needs the network), then
+    # the demo's and the test site's builds and the checks on their output,
+    # and the builds with the minimum Hugo. Needs Node 22+ for the tools.
     command -v npm >/dev/null || { echo "npm not found (Node 22+ is needed)." >&2; exit 1; }
     [ -d node_modules ] || npm ci --no-audit --no-fund
     npm run check
     npm run check:private
+    npm run check:vendored
     build
     SITE_URL="$SITE_URL" npm run check:build
     build_minimal
@@ -192,7 +194,7 @@ case "${1:-help}" in
   build-minimal  Build the test site with no settings into ./tests/minimal/public/
   build-min      Build the demo and test site with the oldest Hugo the theme supports (hugo.toml's min)
   compare [ref]  Show how the demo built from the working tree differs from ref's (default main)
-  check          Run CI's checks: format, lint, spelling, private terms, builds, build checks, minimum Hugo
+  check          Run CI's checks: format, lint, spelling, private terms, vendored files, builds, build checks, minimum Hugo
 
 Env: PORT=1314 ./site.sh start    (default port 1313)
      SITE_URL=https://example.org/ ./site.sh build    (default has a sub-path)

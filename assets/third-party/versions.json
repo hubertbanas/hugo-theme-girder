@@ -6,6 +6,16 @@
       "package": "leaflet",
       "version": "1.9.4",
       "folders": ["assets/third-party/leaflet/", "static/third-party/leaflet/"],
+      "files": {
+        "assets/third-party/leaflet/leaflet.js": "dist/leaflet.js",
+        "assets/third-party/leaflet/leaflet.css": "dist/leaflet.css",
+        "static/third-party/leaflet/LICENSE": "LICENSE",
+        "static/third-party/leaflet/images/layers.png": "dist/images/layers.png",
+        "static/third-party/leaflet/images/layers-2x.png": "dist/images/layers-2x.png",
+        "static/third-party/leaflet/images/marker-icon.png": "dist/images/marker-icon.png",
+        "static/third-party/leaflet/images/marker-icon-2x.png": "dist/images/marker-icon-2x.png",
+        "static/third-party/leaflet/images/marker-shadow.png": "dist/images/marker-shadow.png"
+      },
       "mentions": ["assets/third-party/leaflet/leaflet.js", "CREDITS.md"]
     },
     {
@@ -14,6 +24,11 @@
       "package": "glightbox",
       "version": "3.3.1",
       "folders": ["assets/third-party/glightbox/", "static/third-party/glightbox/"],
+      "files": {
+        "assets/third-party/glightbox/glightbox.min.js": "dist/js/glightbox.min.js",
+        "assets/third-party/glightbox/glightbox.min.css": "dist/css/glightbox.min.css",
+        "static/third-party/glightbox/LICENSE": "LICENSE.md"
+      },
       "mentions": ["assets/third-party/glightbox/glightbox.min.js", "CREDITS.md"]
     },
     {
@@ -22,6 +37,10 @@
       "package": "bootstrap-icons",
       "version": "1.13.1",
       "folders": ["assets/third-party/bootstrap-icons/", "static/third-party/bootstrap-icons/"],
+      "files": {
+        "assets/third-party/bootstrap-icons/bootstrap-icons.svg": "bootstrap-icons.svg",
+        "static/third-party/bootstrap-icons/LICENSE": "LICENSE"
+      },
       "mentions": [
         "CREDITS.md",
         "layouts/_partials/girder/helpers/icon.html",

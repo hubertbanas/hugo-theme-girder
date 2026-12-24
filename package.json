@@ -21,7 +21,8 @@
     "check:private": "node scripts/check-private-terms.mjs",
     "check:publish": "scripts/publish-check.sh",
     "check:patterns": "node scripts/make-patterns.mjs --check",
-    "check:third-party": "node scripts/check-third-party.mjs"
+    "check:third-party": "node scripts/check-third-party.mjs",
+    "check:vendored": "node scripts/check-third-party.mjs --release"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
