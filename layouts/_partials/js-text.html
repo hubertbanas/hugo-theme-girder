@@ -1,0 +1,4 @@
+{{- /* A text made safe inside a single-quoted JavaScript string, for the
+       scripts in assets/js/ (script.html runs them as templates). */ -}}
+{{- $text := . | jsonify | strings.TrimPrefix `"` | strings.TrimSuffix `"` -}}
+{{- return replace $text `'` `\'` -}}

@@ -1,0 +1,49 @@
+# The theme's texts. To change one, or to translate the theme, put the same
+# keys in your site's i18n/<language>.yaml (e.g. i18n/de.yaml): your values
+# win. Keys with {{ .name }} get that value filled in.
+
+# Every page
+skip_link: Skip to content
+new_tab: opens in a new tab
+nav_label: Primary
+nav_menu: MENU
+nav_submenu: 'Show {{ .name }} submenu'
+breadcrumb_label: Breadcrumb
+
+# The color-scheme button: "Color scheme: automatic", and so on.
+color_scheme: 'Color scheme: {{ .scheme }}'
+color_scheme_auto: automatic
+color_scheme_light: light
+color_scheme_dark: dark
+color_scheme_auto_hint: as your device
+
+# Home page
+intro_label: Introduction
+carousel_label: Highlights
+carousel: carousel
+carousel_slide: slide
+carousel_slide_number: '{{ .number }} of {{ .count }}'
+carousel_pause: Pause slides
+carousel_play: Play slides
+carousel_previous: Previous slide
+carousel_next: Next slide
+
+# Pages
+facts_heading: Quick facts
+links_heading: Learn more
+not_found_title: Page not found
+not_found_text: 'Sorry, the page you''re looking for doesn''t exist. Try the navigation above, or go back to the <a href="{{ .home }}">home page</a>.'
+
+# Contact page
+contact_email: Email
+contact_hours: Opening hours
+map_label: Map
+map_link: View the map on OpenStreetMap
+
+# Gallery
+lightbox_label: Photo viewer
+
+# Charts
+chart_data: Data
+chart_item: Item
+chart_value: Value

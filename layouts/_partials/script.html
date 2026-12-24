@@ -1,0 +1,8 @@
+{{- /* A script from assets/js/ (the name, without .js), ready to load:
+       run as a template, minified and fingerprinted. As a template, its
+       texts come from i18n/ ('{{ partial "js-text.html" (T "id") }}' inside
+       a string), so a multilingual site gets one copy per language. */ -}}
+{{- $target := printf "js/%s.js" . -}}
+{{- if hugo.IsMultilingual }}{{ $target = printf "js/%s.%s.js" . site.Language.Lang }}{{ end -}}
+{{- $script := resources.Get (printf "js/%s.js" .) | resources.ExecuteAsTemplate $target site | resources.Minify | resources.Fingerprint -}}
+{{- return $script -}}

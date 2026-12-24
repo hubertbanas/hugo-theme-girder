@@ -1,4 +1,4 @@
-<nav class="breadcrumb" aria-label="Breadcrumb">
+<nav class="breadcrumb" aria-label="{{ T "breadcrumb_label" }}">
   <ol>
     {{ range (where .Ancestors "IsHome" "!=" true).Reverse }}
       <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>

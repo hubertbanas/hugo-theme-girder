@@ -16,7 +16,7 @@
 {{ with .Params.slides }}{{ partial "hero-carousel.html" $ }}{{ end }}
 
 {{ with .Params.tagline }}
-<section class="tagline-band" aria-label="Introduction">
+<section class="tagline-band" aria-label="{{ T "intro_label" }}">
   <div class="container">
     <div class="tagline-band__inner">
       <p class="tagline-band__text">{{ . }}</p>
@@ -100,8 +100,8 @@
 {{ end }}
 
 {{ define "scripts" }}
-{{ if gt (len .Params.slides) 1 }}
-  {{ $carousel := resources.Get "js/carousel.js" | resources.Minify | resources.Fingerprint }}
+{{ if gt (len (.Params.slides | default slice)) 1 }}
+  {{ $carousel := partial "script.html" "carousel" }}
 <script src="{{ $carousel.RelPermalink }}" integrity="{{ $carousel.Data.Integrity }}"></script>
 {{ end }}
 {{ end }}
