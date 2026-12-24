@@ -28,7 +28,7 @@ So a site that copies a template to change it, or styles the theme's classes, sh
 
 ### `dark_mode` and `dark_mode_toggle`
 
-Deprecated since 0.2. In `[params]`:
+Deprecated in 0.2, removed in 1.0. In `[params]`:
 
 | Before                     | After                                |
 | -------------------------- | ------------------------------------ |
@@ -38,7 +38,7 @@ Deprecated since 0.2. In `[params]`:
 
 ### The home page's old keys
 
-Deprecated in 0.15, and gone in 1.0: `tagline`, `buttons`, `featured`, `cards`, `banner` and `logos` at the top level of the home page's front matter. The same parts are [blocks](blocks.md), which can go in any order and beside the other blocks. The build warns while a home page still has an old key. A home page with `blocks` already ignores the old keys.
+Deprecated in 0.15, removed in 1.0: `tagline`, `buttons`, `featured`, `cards`, `banner` and `logos` at the top level of the home page's front matter. The same parts are [blocks](blocks.md), which can go in any order and beside the other blocks. 0.15 warns while a home page still has an old key, and 1.0 stops the build.
 
 Move each one under `blocks`, in the order they were drawn:
 

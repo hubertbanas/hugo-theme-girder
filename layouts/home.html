@@ -3,37 +3,19 @@
        blocks        any blocks, in any order (see _partials/girder/blocks/blocks.html),
                      the page's own content last unless a content block
                      places it
-     Before blocks, a home page had these keys instead, drawn in this order
-     by the same block partials: tagline with buttons, featured with cards,
-     banner, logos. They're deprecated: they still work when blocks isn't
-     set, with a build warning, until 1.0 (docs/upgrading.md). */}}
+     The keys a home page had before blocks (until 1.0) stop the build:
+     ignored, they'd leave a page without its parts. */}}
 {{ define "main" }}
 <h1 class="sr-only">{{ site.Title }}</h1>
 {{ with .Params.slides }}{{ partial "girder/home/hero-carousel.html" $ }}{{ end }}
 
-{{ $old := slice }}
-{{ range slice "tagline" "buttons" "featured" "cards" "banner" "logos" }}{{ if isset $.Params . }}{{ $old = $old | append . }}{{ end }}{{ end }}
-{{ with $old }}
-  {{ warnidf "girder-home-keys" "girder: %s: %s: deprecated on the home page%s, and gone in 1.0; use blocks (https://github.com/hubertbanas/hugo-theme-girder/blob/main/docs/upgrading.md)" $.Path (delimit . ", ") (cond (gt (len ($.Params.blocks | default slice)) 0) " (and ignored here, since blocks is set)" "") }}
+{{ range slice "tagline" "buttons" "featured" "cards" "banner" "logos" }}
+  {{ if isset $.Params . }}{{ errorf "%s: %s: use blocks instead, since Girder 1.0 (https://github.com/hubertbanas/hugo-theme-girder/blob/main/docs/upgrading.md)" $.Path . }}{{ end }}
 {{ end }}
 {{ with .Params.blocks }}
 {{ partial "girder/blocks/blocks.html" (dict "page" $ "blocks" .) }}
 {{ else }}
-{{ with .Params.tagline }}{{ partial "girder/blocks/types/tagline.html" (dict "page" $ "block" (dict "text" . "buttons" $.Params.buttons)) }}{{ end }}
-
 <div class="home-content">
-  {{ if or .Params.featured .Params.cards }}
-    {{ partial "girder/blocks/types/cards.html" (dict "page" $ "block" (dict "featured" .Params.featured "cards" .Params.cards)) }}
-  {{ end }}
-
-  {{ with .Params.banner }}
-    {{ partial "girder/blocks/types/banner.html" (dict "page" $ "block" (dict "text" .)) }}
-  {{ end }}
-
-  {{ with .Params.logos }}
-    {{ partial "girder/blocks/types/logos.html" (dict "page" $ "block" (dict "logos" .)) }}
-  {{ end }}
-
   {{ partial "girder/blocks/types/content.html" (dict "page" $) }}
 </div>
 {{ end }}
