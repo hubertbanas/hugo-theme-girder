@@ -37,7 +37,7 @@
 <meta name="color-scheme" content="dark">
 {{ end }}
 {{ if $cs.toggle }}
-{{ partial "script-tag.html" "color-scheme" }}
+{{ partial "girder/script-tag.html" "color-scheme" }}
 {{ end }}
 {{ with partialCached "main-css.html" "main-css" }}
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">

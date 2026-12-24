@@ -84,7 +84,7 @@
 {{ $series := $c.series | default slice }}
 {{ with $c.data_file }}
   {{ if $c.data }}{{ errorf "%s: both data and data_file; use one" $where }}{{ end }}
-  {{ $res := partial "resource.html" (dict "page" $page "path" . "key" "data_file" "where" $where) }}
+  {{ $res := partial "girder/resource.html" (dict "page" $page "path" . "key" "data_file" "where" $where) }}
   {{ if eq (path.Ext .) ".csv" }}
     {{ $csv := transform.Unmarshal $res }}
     {{ if lt (len $csv) 2 }}{{ errorf "%s: %s has no rows under its header" $where . }}{{ end }}

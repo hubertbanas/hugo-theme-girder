@@ -8,7 +8,7 @@
                    (assets/js/countdown.js; without scripts, and once it's
                    past, just the date) */}}
 {{ define "main" }}
-{{- $image := partial "title-image.html" . }}
+{{- $image := partial "girder/title-image.html" . }}
 <div class="blank-page{{ if $image }} blank-page--image{{ end }}">
   {{- with $image }}
   {{ partial "img.html" (dict "image" . "alt" "" "class" "blank-page__image" "widths" (slice 640 1024 1536 1920) "sizes" "100vw" "eager" true) }}
@@ -18,7 +18,7 @@
       {{- /* On the darkened photo, logo_dark (made for dark backgrounds)
              alone; otherwise both, each shown in its scheme, as in the
              header. */}}
-      {{- with partial "logo.html" (dict "alt" site.Title "width" (site.Params.logo_width | default 200) "class" "blank-page__logo" "modifier" "blank-page__logo" "dark_only" $image) }}
+      {{- with partial "girder/logo.html" (dict "alt" site.Title "width" (site.Params.logo_width | default 200) "class" "blank-page__logo" "modifier" "blank-page__logo" "dark_only" $image) }}
       {{ partial "anchor.html" (dict "dest" "/" "content" .) }}
       {{- else }}
       {{ partial "anchor.html" (dict "dest" "/" "content" site.Title) }}
@@ -50,6 +50,6 @@
 
 {{ define "scripts" }}
 {{ with .Params.countdown }}
-  {{ partial "script-tag.html" "countdown" }}
+  {{ partial "girder/script-tag.html" "countdown" }}
 {{ end }}
 {{ end }}

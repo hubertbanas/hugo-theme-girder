@@ -44,6 +44,6 @@
 
 {{ define "scripts" }}
 {{ if gt (len (.Params.slides | default slice)) 1 }}
-  {{ partial "script-tag.html" "carousel" }}
+  {{ partial "girder/script-tag.html" "carousel" }}
 {{ end }}
 {{ end }}

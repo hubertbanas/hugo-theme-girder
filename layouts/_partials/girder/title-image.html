@@ -4,5 +4,5 @@
 {{- $src := site.Params.title_image -}}
 {{- if isset .Params "title_image" }}{{ $src = .Params.title_image }}{{ end -}}
 {{- $image := false -}}
-{{- with $src }}{{ $image = partial "resource.html" (dict "page" $ "path" . "key" "title_image") }}{{ end -}}
+{{- with $src }}{{ $image = partial "girder/resource.html" (dict "page" $ "path" . "key" "title_image") }}{{ end -}}
 {{- return $image -}}

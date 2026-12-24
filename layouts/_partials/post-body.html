@@ -2,7 +2,7 @@
        previous and next posts. */ -}}
 {{- $image := false -}}
 {{- with .Params.image -}}
-  {{- $image = partial "resource.html" (dict "page" $ "path" . "key" "image") -}}
+  {{- $image = partial "girder/resource.html" (dict "page" $ "path" . "key" "image") -}}
 {{- end -}}
 <article class="post">
   {{ partial "post-meta.html" . }}

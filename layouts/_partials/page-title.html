@@ -10,7 +10,7 @@
          subtitle     a line under the title */ -}}
 {{- $band := .Params.title_band | default site.Params.title_band | default "normal" -}}
 {{- if not (in (slice "normal" "small" "none") $band) }}{{ errorf "%s: title_band is normal, small or none, not %q" .Path $band }}{{ end -}}
-{{- $image := partial "title-image.html" . -}}
+{{- $image := partial "girder/title-image.html" . -}}
 {{- $subtitle := .Params.subtitle -}}
 {{- if eq $band "none" -}}
 <div class="breadcrumb-bar breadcrumb-bar--top">

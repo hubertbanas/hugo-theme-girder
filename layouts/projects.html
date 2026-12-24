@@ -52,6 +52,6 @@
 
 {{ define "scripts" }}
 {{ if .Store.Get "girder-projects-filter" }}
-  {{ partial "script-tag.html" "projects" }}
+  {{ partial "girder/script-tag.html" "projects" }}
 {{ end }}
 {{ end }}

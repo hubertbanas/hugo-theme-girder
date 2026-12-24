@@ -7,4 +7,4 @@
 {{- with partial "asset.html" "vendor/glightbox/glightbox.min.js" }}
 <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
 {{- end }}
-{{ partial "script-tag.html" "gallery" }}
+{{ partial "girder/script-tag.html" "gallery" }}

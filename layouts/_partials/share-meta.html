@@ -19,7 +19,7 @@
 {{- end -}}
 {{- $picture := "" -}}
 {{- with $image -}}
-  {{- $file := partial "resource.html" (dict "page" $ "path" . "key" "share image") -}}
+  {{- $file := partial "girder/resource.html" (dict "page" $ "path" . "key" "share image") -}}
   {{- if in (slice "jpeg" "png" "webp") $file.MediaType.SubType -}}
     {{- $picture = $file.Fill "1200x630 jpg q85" -}}
   {{- end -}}
