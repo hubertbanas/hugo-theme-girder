@@ -4,6 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-24
+
 - Projects: `layout: projects` on a section shows its pages as a grid of cards (picture, title, categories, description) with buttons that show one category at a time (`filter: false` leaves them out); `layout: project` shows a project's text beside its `details` (rows with a label, a value and an icon, after its `category`), the photos in its bundle with the photo viewer, and links to the previous and next projects.
 - Demo: the Projects page becomes a projects section of four project bundles, and Elements gains a Gallery page for `layout: gallery`.
 
@@ -77,7 +79,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 - First version: boxed layout, hero carousel, three-level navigation, page, section, gallery and contact layouts, dark mode (automatic, with a light/dark/automatic button, and an optional dark-scheme logo and featured image), demo site published to GitHub Pages.
 
-[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.4.0...v0.5.0
