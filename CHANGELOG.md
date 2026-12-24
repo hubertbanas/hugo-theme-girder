@@ -4,7 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
-- The README is now an overview: the features, requirements, quick start and a list of the documentation, whose reference parts moved to their own pages in `docs/`: [Site settings](docs/settings.md), [Page front matter](docs/pages.md), [Blocks and shortcodes](docs/blocks.md), [Charts](docs/charts.md), [Projects](docs/projects.md), [Blog and search](docs/blog.md), [Customizing](docs/customizing.md) and [Working on the theme](docs/development.md). The text is the same; links to a README section (`README.md#blocks`) now land at the top of the README.
+## [0.13.0] - 2026-12-24
+
 - **Breaking for sites that override a partial:** every partial of the theme's, except `hooks/`, has moved into a folder under `layouts/_partials/girder/`, by what it draws, and keeps its file name (`header.html` is now `girder/header/header.html`). A site's copy at the old path is no longer used, and its own partial with a common name can no longer replace the theme's by accident. Copy an override to its new path, and check it against the theme's file, since the calls inside it moved too. Where each one went (the `girder/` names from 0.11.0 and 0.12.0 included):
   - `girder/helpers/`: `anchor`, `link`, `img`, `icon`, `icon-file`, `language`, `color-scheme`, `girder/is-external`, `girder/resource`, `girder/layout-page`
   - `girder/head/`: `head-meta`, `share-meta`, `font-preloads`, `site-fonts`, `main-css`
@@ -22,6 +23,7 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
   - `girder/gallery/`: `gallery-grid`, `girder/lightbox`
   - `girder/contact/`: `contact-details`, `girder/phone`
   - `girder/search/`: `search-form`, `search-index`
+- The README is now an overview: the features, requirements, quick start and a list of the documentation, whose reference parts moved to their own pages in `docs/`: [Site settings](docs/settings.md), [Page front matter](docs/pages.md), [Blocks and shortcodes](docs/blocks.md), [Charts](docs/charts.md), [Projects](docs/projects.md), [Blog and search](docs/blog.md), [Customizing](docs/customizing.md) and [Working on the theme](docs/development.md). The text is the same; links to a README section (`README.md#blocks`) now land at the top of the README.
 - Requirements: Hugo 0.166.0 or later. The README and `theme.toml` said 0.146.0, but since 0.6.0 the theme has used template features older Hugo versions don't have (`hugo.Sites`, and since 0.8.0 a `return` inside an `if`), so they couldn't build it. The module's `hugoVersion` says 0.166.0 too, so an older Hugo now warns that the theme isn't compatible with it before the template error.
 - `theme.toml`: the description, tags and features list cover what the theme does now (blocks, sidebars, projects, the blog, search, charts, dark mode, several languages), and new screenshots of the demo's home page in `images/`.
 
@@ -138,7 +140,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 - First version: boxed layout, hero carousel, three-level navigation, page, section, gallery and contact layouts, dark mode (automatic, with a light/dark/automatic button, and an optional dark-scheme logo and featured image), demo site published to GitHub Pages.
 
-[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.12.0...HEAD
+[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.13.0...HEAD
+[0.13.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.10.1...v0.11.0
 [0.10.1]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.10.0...v0.10.1
