@@ -1,10 +1,10 @@
 {{/* layout: contact. A map ([params.map]) under the title, then the contact
      details ([params.contact]) and the page's own content. */}}
 {{ define "main" }}
-{{ partial "page-title.html" . }}
+{{ partial "girder/page/page-title.html" . }}
 {{ with site.Params.map }}
-  {{ $leafletCss := partial "asset.html" "vendor/leaflet/leaflet.css" }}
-  {{ $leafletJs := partial "asset.html" "vendor/leaflet/leaflet.js" }}
+  {{ $leafletCss := partial "girder/assets/asset.html" "vendor/leaflet/leaflet.css" }}
+  {{ $leafletJs := partial "girder/assets/asset.html" "vendor/leaflet/leaflet.js" }}
   {{ $tiles := .tiles | default "https://tile.openstreetmap.org/{z}/{x}/{y}.png" }}
   {{ $attribution := .attribution | default `© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors` }}
   <div class="contact-map-band">
@@ -18,7 +18,7 @@
            once; contact-map.js draws the live map on top after the page has
            loaded. */}}
       {{ with .snapshot }}
-        {{ partial "img.html" (dict "src" . "alt" "" "class" "contact-map__snapshot" "eager" true) }}
+        {{ partial "girder/helpers/img.html" (dict "src" . "alt" "" "class" "contact-map__snapshot" "eager" true) }}
       {{ end }}
       <p class="contact-map__credit">{{ $attribution | safeHTML }}</p>
       <noscript>
@@ -27,7 +27,7 @@
     </div>
   </div>
 {{ end }}
-{{ partial "girder/content.html" (dict "page" . "body" (partial "inline/girder-contact.html" .)) }}
+{{ partial "girder/page/content.html" (dict "page" . "body" (partial "inline/girder-contact.html" .)) }}
 {{ end }}
 
 {{ define "_partials/inline/girder-contact.html" }}
@@ -36,17 +36,17 @@
     <h2 class="contact-section__title">{{ .heading | default (T "contact_heading") }}</h2>
     <p class="contact-details">
       {{- with .address }}
-        <span class="contact-details__icon">{{ partial "icon.html" "home" }}</span>{{ with site.Params.contact.title }}<b>{{ . }}</b><br>{{ end }}
+        <span class="contact-details__icon">{{ partial "girder/helpers/icon.html" "home" }}</span>{{ with site.Params.contact.title }}<b>{{ . }}</b><br>{{ end }}
         {{ range $i, $line := . }}{{ if $i }}<br>{{ end }}{{ $line }}{{ end }}<br><br>
       {{- end }}
       {{- range .phones }}
-        <span class="contact-details__icon">{{ partial "icon.html" (.icon | default "phone") }}</span><span class="sr-only">{{ .label }}: </span><b>{{ partial "girder/phone.html" . }}</b><br>
+        <span class="contact-details__icon">{{ partial "girder/helpers/icon.html" (.icon | default "phone") }}</span><span class="sr-only">{{ .label }}: </span><b>{{ partial "girder/contact/phone.html" . }}</b><br>
       {{- end }}
       {{- with .email }}
-        <span class="contact-details__icon">{{ partial "icon.html" "envelope" }}</span><span class="sr-only">{{ T "contact_email" }}: </span><a href="mailto:{{ . }}">{{ . }}</a><br>
+        <span class="contact-details__icon">{{ partial "girder/helpers/icon.html" "envelope" }}</span><span class="sr-only">{{ T "contact_email" }}: </span><a href="mailto:{{ . }}">{{ . }}</a><br>
       {{- end }}
       {{- with .hours }}
-        <br><span class="contact-details__icon">{{ partial "icon.html" "clock" }}</span><span class="sr-only">{{ T "contact_hours" }}: </span>{{ range $i, $line := . }}{{ if $i }}<br>{{ end }}{{ if eq $i 0 }}<b>{{ $line }}</b>{{ else }}{{ $line }}{{ end }}{{ end }}
+        <br><span class="contact-details__icon">{{ partial "girder/helpers/icon.html" "clock" }}</span><span class="sr-only">{{ T "contact_hours" }}: </span>{{ range $i, $line := . }}{{ if $i }}<br>{{ end }}{{ if eq $i 0 }}<b>{{ $line }}</b>{{ else }}{{ $line }}{{ end }}{{ end }}
       {{- end }}
     </p>
   {{ end }}
@@ -56,6 +56,6 @@
 
 {{ define "scripts" }}
 {{ if site.Params.map }}
-  {{ partial "girder/script-tag.html" "contact-map" }}
+  {{ partial "girder/assets/script-tag.html" "contact-map" }}
 {{ end }}
 {{ end }}

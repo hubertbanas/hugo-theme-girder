@@ -1,6 +1,6 @@
 {{ define "main" }}
-{{ partial "page-title.html" . }}
-{{ partial "girder/content.html" (dict "page" . "body" (partial "inline/girder-gallery.html" .)) }}
+{{ partial "girder/page/page-title.html" . }}
+{{ partial "girder/page/content.html" (dict "page" . "body" (partial "inline/girder-gallery.html" .)) }}
 {{ end }}
 
 {{ define "_partials/inline/girder-gallery.html" }}
@@ -18,16 +18,16 @@
     </div>
     <div class="prose-with-photo__photo">
       <a href="{{ ($first | resources.Fingerprint).RelPermalink }}" class="glightbox" data-gallery="gallery" data-title="{{ $first.Title }}" data-alt="{{ $first.Title }}">
-        {{ partial "img.html" (dict "image" $first "alt" $first.Title "width" 450) }}
+        {{ partial "girder/helpers/img.html" (dict "image" $first "alt" $first.Title "width" 450) }}
       </a>
     </div>
   </div>
-  {{ partial "gallery-grid.html" (dict "images" (after 1 $images) "rows" .Params.gallery_rows "height" .Params.gallery_height) }}
+  {{ partial "girder/gallery/gallery-grid.html" (dict "images" (after 1 $images) "rows" .Params.gallery_rows "height" .Params.gallery_height) }}
 {{ else }}
   {{ .Content }}
 {{ end }}
 {{ end }}
 
 {{ define "scripts" }}
-{{ partial "girder/lightbox.html" . }}
+{{ partial "girder/gallery/lightbox.html" . }}
 {{ end }}

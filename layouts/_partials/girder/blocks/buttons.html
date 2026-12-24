@@ -1,0 +1,11 @@
+{{- /* Links shown as buttons: a list of {label, link, style}. style:
+       primary (the default) or default; on a colored band (on_band = true)
+       they're drawn to read on it, light or outlined. Params: buttons,
+       on_band, where (the page or shortcode, for an error message). */ -}}
+{{- $onBand := .on_band -}}
+{{- range .buttons }}
+  {{- $style := .style | default "primary" }}
+  {{- if not (in (slice "primary" "default") $style) }}{{ errorf "%s: button style %q isn't primary or default" $.where $style }}{{ end }}
+  {{- $class := cond $onBand (printf "btn btn-band-%s" $style) (printf "btn btn-%s" $style) }}
+            {{ partial "girder/helpers/anchor.html" (dict "dest" .link "content" .label "class" $class) }}
+{{- end }}

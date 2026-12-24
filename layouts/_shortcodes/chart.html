@@ -7,4 +7,4 @@
 {{ with where (.Page.Params.charts | default slice) "id" $id }}{{ $chart = index . 0 }}{{ end }}
 {{ if not $chart }}{{ errorf "%s: no chart with id %q in this page's charts" .Position $id }}{{ end }}
 {{ .Page.Store.Set (printf "girder-chart-%s" $id) true }}
-{{ partial "chart.html" (dict "chart" $chart "page" .Page) }}
+{{ partial "girder/chart/chart.html" (dict "chart" $chart "page" .Page) }}

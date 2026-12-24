@@ -8,4 +8,4 @@
 {{- if not $block }}{{ errorf "%s: no block with id %q in this page's blocks" .Position $id }}{{ end -}}
 {{- if eq $block.type "content" }}{{ errorf "%s: a content block can't go in the content" .Position }}{{ end -}}
 {{- .Page.Store.Set (printf "girder-block-%v" $id) true -}}
-{{ partial "block.html" (dict "block" $block "page" .Page "inline" true) }}
+{{ partial "girder/blocks/block.html" (dict "block" $block "page" .Page "inline" true) }}

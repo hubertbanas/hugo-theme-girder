@@ -1,0 +1,10 @@
+{{- /* The photo viewer's files, for a page of photos (gallery.html,
+       project.html): GLightbox's stylesheet and script, and gallery.js,
+       which sets it up. */ -}}
+{{- with partial "girder/assets/asset.html" "vendor/glightbox/glightbox.min.css" }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{- end }}
+{{- with partial "girder/assets/asset.html" "vendor/glightbox/glightbox.min.js" }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{- end }}
+{{ partial "girder/assets/script-tag.html" "gallery" }}

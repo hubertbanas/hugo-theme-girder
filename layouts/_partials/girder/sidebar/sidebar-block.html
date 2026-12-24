@@ -1,0 +1,73 @@
+{{- /* One block in a page's sidebar (see with-sidebar.html). Params:
+       block, page. */ -}}
+{{- $page := .page -}}
+{{- $type := .block.type | default "" -}}
+{{- $types := slice "section_nav" "text" "links" "download" "contact" "recent_posts" "terms" "search" -}}
+{{- if not (in $types $type) }}{{ errorf "%s: sidebar block type %q isn't one of %s" $page.Path $type (delimit $types ", ") }}{{ end -}}
+{{- with .block -}}
+<section class="sidebar-block sidebar-block--{{ replace $type "_" "-" }}">
+  {{- if eq $type "section_nav" }}
+    {{- $section := $page.CurrentSection }}
+    {{- if $section.IsHome }}{{ $section = $page }}{{ end }}
+  <h2 class="sidebar-block__heading">{{ .heading | default $section.LinkTitle }}</h2>
+  <nav aria-label="{{ .heading | default $section.LinkTitle }}">
+    <ul class="sidebar-nav">
+      <li><a href="{{ $section.RelPermalink }}"{{ if eq $section $page }} aria-current="page"{{ end }}>{{ $section.LinkTitle }}</a></li>
+      {{- range $section.Pages }}
+      <li><a href="{{ .RelPermalink }}"{{ if eq . $page }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a></li>
+      {{- end }}
+    </ul>
+  </nav>
+  {{- else if eq $type "recent_posts" }}
+    {{- $blog := false }}
+    {{- with .section }}
+      {{- $blog = site.GetPage . }}
+      {{- if not $blog }}{{ errorf "%s: recent_posts: no section %q" $page.Path . }}{{ end }}
+    {{- else }}
+      {{- $blog = partial "girder/blog/blog-section.html" $page }}
+      {{- if ne $blog.Layout "blog" }}{{ with partialCached "girder/helpers/layout-page.html" "blog" "blog" site.Language.Lang }}{{ $blog = . }}{{ end }}{{ end }}
+      {{- if ne $blog.Layout "blog" }}{{ errorf "%s: recent_posts: no page has layout: blog (or set the block's section)" $page.Path }}{{ end }}
+    {{- end }}
+  <h2 class="sidebar-block__heading">{{ .heading | default (T "recent_posts") }}</h2>
+  <ul class="sidebar-nav recent-posts">
+      {{- range first (int (.count | default 5)) $blog.RegularPagesRecursive.ByDate.Reverse }}
+    <li><a href="{{ .RelPermalink }}"{{ if eq . $page }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a><time class="recent-posts__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time></li>
+      {{- end }}
+  </ul>
+  {{- else if eq $type "terms" }}
+    {{- $tax := .taxonomy | default "categories" }}
+    {{- $taxPage := site.GetPage (printf "/%s" $tax) }}
+    {{- if not $taxPage }}{{ errorf "%s: terms: the site has no taxonomy %q (or its pages are turned off)" $page.Path $tax }}{{ end }}
+  <h2 class="sidebar-block__heading">{{ .heading | default $taxPage.LinkTitle }}</h2>
+  <ul class="sidebar-nav">
+      {{- range $taxPage.Data.Terms.Alphabetical }}
+    <li><a href="{{ .Page.RelPermalink }}"{{ if eq .Page $page }} aria-current="page"{{ end }}>{{ .Page.LinkTitle }}</a></li>
+      {{- end }}
+  </ul>
+  {{- else if eq $type "search" }}
+    {{- $search := partialCached "girder/helpers/layout-page.html" "search" "search" site.Language.Lang }}
+    {{- if not $search }}{{ errorf "%s: the search block needs a page with layout: search" $page.Path }}{{ end }}
+    {{- with .heading }}
+  <h2 class="sidebar-block__heading">{{ . }}</h2>
+    {{- end }}
+  {{ partial "girder/search/search-form.html" (dict "search" $search "id" "sidebar-search-query") }}
+  {{- else }}
+    {{- with .heading }}
+  <h2 class="sidebar-block__heading">{{ . }}</h2>
+    {{- end }}
+    {{- if eq $type "text" }}
+  {{ with .text }}{{ $page.RenderString (dict "display" "block") . }}{{ end }}
+    {{- else if eq $type "links" }}
+  <ul class="sidebar-nav">
+      {{- range .links }}
+    <li>{{ partial "girder/helpers/anchor.html" (dict "dest" .link "content" .title) }}</li>
+      {{- end }}
+  </ul>
+    {{- else if eq $type "download" }}
+  {{ partial "girder/blocks/download-box.html" (dict "page" $page "file" .file "title" .title "text" .text) }}
+    {{- else if eq $type "contact" }}
+  {{ partial "girder/contact/contact-details.html" . }}
+    {{- end }}
+  {{- end }}
+</section>
+{{- end -}}

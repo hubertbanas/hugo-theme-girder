@@ -1,0 +1,19 @@
+{{- /* The contact details from [params.contact], as short paragraphs: the
+       address, the phones (girder/contact/phone.html), the email and the hours.
+       For the footer's columns and the sidebar's contact block. */ -}}
+{{- with site.Params.contact }}
+  {{- with .address }}
+<p>{{ delimit . "<br>" | safeHTML }}</p>
+  {{- end }}
+  {{- with .phones }}
+<p>
+    {{- range $i, $phone := . }}{{ if $i }}<br>{{ end }}{{ .label }}: {{ partial "girder/contact/phone.html" . }}{{ end -}}
+</p>
+  {{- end }}
+  {{- with .email }}
+<p><span class="sr-only">{{ T "contact_email" }}: </span><a href="mailto:{{ . }}">{{ . }}</a></p>
+  {{- end }}
+  {{- with .hours }}
+<p><span class="sr-only">{{ T "contact_hours" }}: </span>{{ delimit . "<br>" | safeHTML }}</p>
+  {{- end }}
+{{- end -}}

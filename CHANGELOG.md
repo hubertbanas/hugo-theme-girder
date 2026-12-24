@@ -4,6 +4,23 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- **Breaking for sites that override a partial:** every partial of the theme's, except `hooks/`, has moved into a folder under `layouts/_partials/girder/`, by what it draws, and keeps its file name (`header.html` is now `girder/header/header.html`). A site's copy at the old path is no longer used, and its own partial with a common name can no longer replace the theme's by accident. Copy an override to its new path, and check it against the theme's file, since the calls inside it moved too. Where each one went (the `girder/` names from 0.11.0 and 0.12.0 included):
+  - `girder/helpers/`: `anchor`, `link`, `img`, `icon`, `icon-file`, `language`, `color-scheme`, `girder/is-external`, `girder/resource`, `girder/layout-page`
+  - `girder/head/`: `head-meta`, `share-meta`, `font-preloads`, `site-fonts`, `main-css`
+  - `girder/assets/`: `asset`, `script`, `girder/script-tag`, `js-text`, `scripts`, `features`
+  - `girder/header/`: `header`, `topbar`, `topbar-used`, `header-info`, `language-switcher`, `language-switcher-used`, `menu-link`, `girder/logo`
+  - `girder/home/`: `hero-carousel`
+  - `girder/footer/`: `footer`, `footer-columns`
+  - `girder/page/`: `girder/content`, `page-title`, `girder/title-image`, `breadcrumb`, `page-body`, `page-main-text`, `prev-next`
+  - `girder/sidebar/`: `with-sidebar`, `sidebar-block`, `girder/has-sidebar`
+  - `girder/blocks/`: `block`, `blocks`, `girder/block-types`, `card`, `buttons`, `download-box`, `file-info`
+  - `girder/blocks/types/`: the block types, from `block/`
+  - `girder/chart/`: `chart`, and the chart kinds, from `chart/`
+  - `girder/blog/`: `blog-pager`, `blog-posts`, `blog-section`, `pagination`, `post-body`, `post-card`, `post-meta`, `post-terms`
+  - `girder/projects/`: `project-categories`, `project-image`
+  - `girder/gallery/`: `gallery-grid`, `girder/lightbox`
+  - `girder/contact/`: `contact-details`, `girder/phone`
+  - `girder/search/`: `search-form`, `search-index`
 - Requirements: Hugo 0.166.0 or later. The README and `theme.toml` said 0.146.0, but since 0.6.0 the theme has used template features older Hugo versions don't have (`hugo.Sites`, and since 0.8.0 a `return` inside an `if`), so they couldn't build it. The module's `hugoVersion` says 0.166.0 too, so an older Hugo now warns that the theme isn't compatible with it before the template error.
 - `theme.toml`: the description, tags and features list cover what the theme does now (blocks, sidebars, projects, the blog, search, charts, dark mode, several languages), and new screenshots of the demo's home page in `images/`.
 

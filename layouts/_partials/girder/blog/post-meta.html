@@ -1,0 +1,15 @@
+{{- /* A post's date, author, reading time (with reading_time: true) and
+       categories, in one line. */ -}}
+<p class="post-meta">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+  {{- with .Params.author }}
+  <span>{{ T "post_by" (dict "author" .) }}</span>
+  {{- end }}
+  {{- if .Params.reading_time }}
+  <span>{{ T "reading_time" .ReadingTime }}</span>
+  {{- end }}
+  {{- with partial "girder/blog/post-terms.html" (dict "page" . "taxonomy" "categories") }}
+  <span>{{ . }}</span>
+  {{- end }}
+</p>
+{{- /* chomp trailing newline */ -}}

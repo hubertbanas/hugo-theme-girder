@@ -1,0 +1,31 @@
+{{- /* An inline SVG icon, in the text color (currentColor), hidden from
+       screen readers (the text beside it says what it means). The argument
+       is any Bootstrap Icons name (https://icons.getbootstrap.com/), one of
+       the theme's own names below, or a path to the site's own SVG file
+       under assets/ (ending in .svg); icon-file.html draws those two.
+
+       The theme's names, for the icons it uses itself and the settings'
+       defaults (the contact details, the social links), each a Bootstrap
+       Icons icon: home, phone, fax, envelope, pause, play, sun, moon, and x
+       (or twitter). chevron-down is drawn here, thickened (a stroke on top
+       of its fill) to read at the menu's small size. Bootstrap Icons
+       1.13.1, MIT License (see static/third-party/bootstrap-icons/LICENSE). */ -}}
+{{- $name := lower . -}}
+{{- $aliases := dict
+  "home" "house-fill"
+  "phone" "telephone-fill"
+  "fax" "printer-fill"
+  "envelope" "envelope-fill"
+  "pause" "pause-fill"
+  "play" "play-fill"
+  "sun" "sun-fill"
+  "moon" "moon-stars-fill"
+  "x" "twitter-x"
+  "twitter" "twitter-x"
+-}}
+{{- if eq $name "chevron-down" -}}
+<svg viewBox="0 0 16 16" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/></svg>
+{{- else -}}
+  {{- $icon := index $aliases $name | default . -}}
+  {{- partialCached "girder/helpers/icon-file.html" $icon $icon -}}
+{{- end -}}

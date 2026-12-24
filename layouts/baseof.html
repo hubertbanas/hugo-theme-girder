@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="{{ site.Language.Lang | default "en" }}"{{ if (partial "language.html" site.Language).rtl }} dir="rtl"{{ end }}>
+<html lang="{{ site.Language.Lang | default "en" }}"{{ if (partial "girder/helpers/language.html" site.Language).rtl }} dir="rtl"{{ end }}>
 <head>
-  {{ partial "head-meta.html" . }}{{ partial "hooks/head-end.html" . }}
+  {{ partial "girder/head/head-meta.html" . }}{{ partial "hooks/head-end.html" . }}
 </head>
 <body>
   <a class="skip-link" href="#main">{{ T "skip_link" }}</a>
   <div class="boxed-container">
-    {{ if ne .Layout "blank" }}{{ partial "header.html" . }}{{ end }}
+    {{ if ne .Layout "blank" }}{{ partial "girder/header/header.html" . }}{{ end }}
     <main id="main" tabindex="-1">
       {{ block "main" . }}{{ end }}
     </main>
-    {{ if ne .Layout "blank" }}{{ partial "footer.html" . }}{{ end }}
+    {{ if ne .Layout "blank" }}{{ partial "girder/footer/footer.html" . }}{{ end }}
   </div>
-  {{ partial "scripts.html" . }}
+  {{ partial "girder/assets/scripts.html" . }}
   {{ block "scripts" . }}{{ end }}{{ partial "hooks/body-end.html" . }}
 </body>
 </html>

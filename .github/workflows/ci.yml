@@ -78,7 +78,7 @@ jobs:
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: exampleSite/resources/_gen
-          key: hugo-images-${{ hashFiles('exampleSite/assets/images/**', 'exampleSite/content/**/*.jpg', 'layouts/_partials/img.html') }}
+          key: hugo-images-${{ hashFiles('exampleSite/assets/images/**', 'exampleSite/content/**/*.jpg', 'layouts/_partials/girder/helpers/img.html') }}
           restore-keys: hugo-images-
 
       # The same Hugo image as the local preview (compose.yaml), so CI and

@@ -13,7 +13,7 @@
     var settings = lightbox.settings;
     settings.lightboxHTML = settings.lightboxHTML.replace(
       'role="dialog"',
-      'role="dialog" aria-modal="true" aria-label="{{ partial "js-text.html" (T "lightbox_label" | htmlEscape) }}"',
+      'role="dialog" aria-modal="true" aria-label="{{ partial "girder/assets/js-text.html" (T "lightbox_label" | htmlEscape) }}"',
     );
     settings.slideHTML = settings.slideHTML.replace(
       '<h4 class="gslide-title">',

@@ -1,0 +1,12 @@
+{{- /* The font files to fetch alongside the stylesheet: the bundled fonts'
+       latin files that every page uses at the top (when the site uses
+       them), and the site's own files with preload = true. Returns their
+       resources. */ -}}
+{{- $features := partialCached "girder/assets/features.html" . "features" -}}
+{{- $files := slice -}}
+{{- if index $features "font-montserrat" }}{{ $files = $files | append (partial "girder/assets/asset.html" "vendor/fonts/montserrat/montserrat-latin.woff2") }}{{ end -}}
+{{- if index $features "font-source-sans" }}{{ $files = $files | append (partial "girder/assets/asset.html" "vendor/fonts/source-sans-pro/source-sans-pro-400-latin.woff2") }}{{ end -}}
+{{- range (site.Params.fonts | default dict).files -}}
+  {{- if .preload }}{{ $files = $files | append (resources.Get .file | resources.Fingerprint) }}{{ end -}}
+{{- end -}}
+{{- return $files -}}

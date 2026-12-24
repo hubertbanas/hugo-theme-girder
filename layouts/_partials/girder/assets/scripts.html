@@ -1,0 +1,4 @@
+{{ partial "girder/assets/script-tag.html" "nav" }}
+{{- if eq site.Params.sticky_nav true }}
+{{ partial "girder/assets/script-tag.html" "sticky-nav" }}
+{{- end }}

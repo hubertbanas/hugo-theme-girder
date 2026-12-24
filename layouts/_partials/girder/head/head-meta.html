@@ -1,0 +1,44 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} – {{ site.Title }}{{ end }}</title>
+{{ with or .Description site.Params.description }}
+<meta name="description" content="{{ . }}">
+{{ end }}
+<link rel="canonical" href="{{ with partial "girder/blog/blog-pager.html" . }}{{ .URL | absURL }}{{ else }}{{ .Permalink }}{{ end }}">{{ if eq .Layout "blog" }}{{ with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}: {{ $.Title }}" href="{{ .Permalink }}">{{ end }}{{ end }}{{ if .IsTranslated }}{{ range .AllTranslations }}
+<link rel="alternate" hreflang="{{ (partial "girder/helpers/language.html" .Language).code }}" href="{{ .Permalink }}">{{ end }}{{ end }}
+{{ partial "girder/head/share-meta.html" . -}}
+{{/* Icons from the site's static/ folder ([params] favicon, apple_touch_icon). */}}
+{{ with site.Params.favicon }}
+<link rel="icon" href="{{ . | relURL }}"{{ if strings.HasSuffix . ".svg" }} type="image/svg+xml"{{ end }}>
+{{ end }}
+{{ with site.Params.apple_touch_icon }}
+<link rel="apple-touch-icon" href="{{ . | relURL }}">
+{{ end }}
+
+{{/* The web fonts are declared in assets/scss/_fonts.scss (and the site's
+     own in site-fonts.html). Every page uses these files at the top, so
+     fetch them alongside the stylesheet instead of after it. */}}
+{{ range partial "girder/head/font-preloads.html" . }}
+  {{ with . }}
+<link rel="preload" href="{{ .RelPermalink }}" as="font" type="font/woff2" crossorigin>
+  {{ end }}
+{{ end }}
+
+{{/* The color scheme ([params] color_scheme, color-scheme.html): the
+     browser draws its own parts (scroll bars, the blank page while loading)
+     in the same scheme. With the header's button, color-scheme.js applies a
+     scheme the visitor picked before the page is drawn, so it loads here,
+     not deferred; without the button there's nothing to pick, so no script. */}}
+{{ $cs := partialCached "girder/helpers/color-scheme.html" . "color-scheme" }}
+{{ if eq $cs.scheme "auto" }}
+<meta name="color-scheme" content="light dark">
+{{ else if eq $cs.scheme "dark" }}
+<meta name="color-scheme" content="dark">
+{{ end }}
+{{ if $cs.toggle }}
+{{ partial "girder/assets/script-tag.html" "color-scheme" }}
+{{ end }}
+{{ with partialCached "girder/head/main-css.html" "main-css" }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{ end }}

@@ -1,0 +1,16 @@
+{{- /* A line of text in a band, with buttons beside it: text, buttons
+       (see buttons.html). Params: block, page. */ -}}
+{{- with .block -}}
+<section class="tagline-band" aria-label="{{ T "intro_label" }}">
+  <div class="container">
+    <div class="tagline-band__inner">
+      <p class="tagline-band__text">{{ .text }}</p>
+      {{ with .buttons }}
+        <div class="tagline-band__ctas">
+          {{ partial "girder/blocks/buttons.html" (dict "buttons" . "where" $.page.Path) }}
+        </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{- end -}}

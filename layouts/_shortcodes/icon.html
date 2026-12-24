@@ -4,4 +4,4 @@
        icon that stands alone. */ -}}
 {{- $name := .Get 0 | default (.Get "name") -}}
 {{- if not $name }}{{ errorf "%s: the icon shortcode needs an icon name" .Position }}{{ end -}}
-<span class="icon-inline">{{ partial "icon.html" $name }}</span>{{ with .Get "label" }}<span class="sr-only">{{ . }}</span>{{ end -}}
+<span class="icon-inline">{{ partial "girder/helpers/icon.html" $name }}</span>{{ with .Get "label" }}<span class="sr-only">{{ . }}</span>{{ end -}}

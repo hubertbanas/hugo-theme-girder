@@ -4,8 +4,8 @@
      section's cascade (see layouts/post.html). Front matter:
        pager_size        posts on each page (default: the site's
                          [pagination] pagerSize, 10)
-     and justify, sidebar and blocks as on any page (girder/content.html). */}}
+     and justify, sidebar and blocks as on any page (girder/page/content.html). */}}
 {{ define "main" }}
-{{ partial "page-title.html" . }}
-{{ partial "girder/content.html" (dict "page" . "body" (partial "blog-posts.html" .)) }}
+{{ partial "girder/page/page-title.html" . }}
+{{ partial "girder/page/content.html" (dict "page" . "body" (partial "girder/blog/blog-posts.html" .)) }}
 {{ end }}

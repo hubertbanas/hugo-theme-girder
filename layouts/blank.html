@@ -8,20 +8,20 @@
                    (assets/js/countdown.js; without scripts, and once it's
                    past, just the date) */}}
 {{ define "main" }}
-{{- $image := partial "girder/title-image.html" . }}
+{{- $image := partial "girder/page/title-image.html" . }}
 <div class="blank-page{{ if $image }} blank-page--image{{ end }}">
   {{- with $image }}
-  {{ partial "img.html" (dict "image" . "alt" "" "class" "blank-page__image" "widths" (slice 640 1024 1536 1920) "sizes" "100vw" "eager" true) }}
+  {{ partial "girder/helpers/img.html" (dict "image" . "alt" "" "class" "blank-page__image" "widths" (slice 640 1024 1536 1920) "sizes" "100vw" "eager" true) }}
   {{- end }}
   <div class="container blank-page__inner">
     <p class="blank-page__brand">
       {{- /* On the darkened photo, logo_dark (made for dark backgrounds)
              alone; otherwise both, each shown in its scheme, as in the
              header. */}}
-      {{- with partial "girder/logo.html" (dict "alt" site.Title "width" (site.Params.logo_width | default 200) "class" "blank-page__logo" "modifier" "blank-page__logo" "dark_only" $image) }}
-      {{ partial "anchor.html" (dict "dest" "/" "content" .) }}
+      {{- with partial "girder/header/logo.html" (dict "alt" site.Title "width" (site.Params.logo_width | default 200) "class" "blank-page__logo" "modifier" "blank-page__logo" "dark_only" $image) }}
+      {{ partial "girder/helpers/anchor.html" (dict "dest" "/" "content" .) }}
       {{- else }}
-      {{ partial "anchor.html" (dict "dest" "/" "content" site.Title) }}
+      {{ partial "girder/helpers/anchor.html" (dict "dest" "/" "content" site.Title) }}
       {{- end }}
     </p>
     <h1 class="blank-page__title">{{ .Title }}</h1>
@@ -50,6 +50,6 @@
 
 {{ define "scripts" }}
 {{ with .Params.countdown }}
-  {{ partial "girder/script-tag.html" "countdown" }}
+  {{ partial "girder/assets/script-tag.html" "countdown" }}
 {{ end }}
 {{ end }}
