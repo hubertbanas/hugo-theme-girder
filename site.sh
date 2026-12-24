@@ -120,10 +120,11 @@ compare() {
 
 browser_tests() {
   # tests/browser/: the demo's build (exampleSite/public/) in Chromium. The
-  # browser is Playwright's own, downloaded once into its cache.
+  # browser is Playwright's own, downloaded once into its cache, which other
+  # projects share: without the variable, installing could delete theirs.
   [ -f exampleSite/public/index.html ] || { echo "No build yet: ./site.sh build" >&2; exit 1; }
   [ -d node_modules ] || npm ci --no-audit --no-fund
-  npx playwright install --only-shell chromium
+  PLAYWRIGHT_SKIP_BROWSER_GC=1 npx playwright install --only-shell chromium
   SITE_URL="$SITE_URL" npm run test:browser -- "$@"
 }
 
