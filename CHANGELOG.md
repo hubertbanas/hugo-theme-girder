@@ -4,7 +4,9 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
-- **For sites that override a partial:** `girder/projects/project-image.html`, which picks a project's or a post's picture for its card, is now `girder/helpers/card-image.html`; copy an override to the new path. The header's info boxes are drawn by the inline partial `inline/girder-header-info-box.html` (was `inline/header-info-box.html`), so a site's own inline partial of the old name can't replace it.
+## [0.14.0] - 2026-12-24
+
+- **Breaking for sites that override a partial:** `girder/projects/project-image.html`, which picks a project's or a post's picture for its card, is now `girder/helpers/card-image.html`; copy an override to the new path. The header's info boxes are drawn by the inline partial `inline/girder-header-info-box.html` (was `inline/header-info-box.html`), so a site's own inline partial of the old name can't replace it.
 - Templates: the hero's shape (`hero_height` over `hero_width`) is worked out in one place, `girder/helpers/hero-ratio.html`, for the carousel's crop and the stylesheet; a photo's link to the photo viewer is one partial, `girder/gallery/gallery-link.html`, for the gallery page, its grid and a project's photos; and `girder/helpers/language.html` no longer handles the language settings of Hugo before 0.158, which the theme's minimum of 0.166.0 doesn't need. The pages come out the same (`./site.sh compare`).
 - Credits: the Bootstrap Icons row names the sprite's folder and the partial that reads it; it still pointed at `layouts/_partials/icon.html`.
 - Development: the vendored libraries' versions are listed in `assets/third-party/versions.json`, so Renovate opens a pull request for a new release of Leaflet, GLightbox or Bootstrap Icons (and of the gitleaks image `scripts/publish-check.sh` uses); `npm run check:third-party` fails on it until the files are replaced and every mention of the version is updated ([Vendored libraries](docs/development.md#vendored-libraries)).
@@ -147,7 +149,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 - First version: boxed layout, hero carousel, three-level navigation, page, section, gallery and contact layouts, dark mode (automatic, with a light/dark/automatic button, and an optional dark-scheme logo and featured image), demo site published to GitHub Pages.
 
-[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.13.0...HEAD
+[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.14.0...HEAD
+[0.14.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.10.1...v0.11.0
