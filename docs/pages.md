@@ -5,11 +5,9 @@ What a page's front matter can set: the home page, other pages and sections, sid
 **Home page** (`content/_index.md`), all optional; see [the demo's](../exampleSite/content/_index.md):
 
 - `slides`: the hero carousel, each `image` (under `assets/`), `kicker`, `heading`, `link`, `alt`, and optionally `text` (Markdown) and `buttons` (`label`, `link`, `style`); plus `slides_interval` (ms), `slides_label`, and `slides_autoplay: false` to start paused (visitors press play)
-- `tagline` and `buttons` (`label`, `link`, `style` `primary` or `default`): the band under the hero
-- `featured` (`heading`, `image`, `image_dark` for the dark scheme, `link`, `alt`) and `cards` (`title`, `text`, `image`, `link`)
-- `banner`: a line of text in a band of the primary color
-- `logos`: a grid of logos (`image`, `name`, `link`, `width`, `height`)
-- or, instead of the five above, `blocks`: any [blocks](blocks.md) in any order, the page's own content after them unless a `content` block places it
+- `blocks`: the parts under the hero, any [blocks](blocks.md) in any order: a tagline with buttons, cards, a banner, logos, icon boxes and so on. The page's own content comes after them unless a `content` block places it
+
+The older keys `tagline`, `buttons`, `featured`, `cards`, `banner` and `logos` are deprecated: [Upgrading](upgrading.md) shows how to move them into `blocks`.
 
 **Pages and sections**, all optional:
 

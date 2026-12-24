@@ -1,24 +1,21 @@
 {{/* The home page, built from its front matter (all optional):
        slides        the hero carousel (see _partials/girder/home/hero-carousel.html)
-       tagline       a line of text in a band under the hero, with
-       buttons       [{label, link, style}] beside it (style: primary or
-                     default)
-       featured      {heading, image, image_dark, link, alt}: an image
-                     block (image_dark, if set, replaces it in the dark
-                     scheme), beside
-       cards         [{title, text, image, link}]: small linked cards
-       banner        a line of text in a full-width colored band
-       logos         [{image, name, link, width, height}]: a grid of logos,
-                     four to a row
-     and then the page's own content, if it has any. Each is drawn by its
-     block partial (_partials/girder/blocks/types/). Or, instead of those keys:
        blocks        any blocks, in any order (see _partials/girder/blocks/blocks.html),
-                     the page's content last unless a content block places
-                     it. */}}
+                     the page's own content last unless a content block
+                     places it
+     Before blocks, a home page had these keys instead, drawn in this order
+     by the same block partials: tagline with buttons, featured with cards,
+     banner, logos. They're deprecated: they still work when blocks isn't
+     set, with a build warning, until 1.0 (docs/upgrading.md). */}}
 {{ define "main" }}
 <h1 class="sr-only">{{ site.Title }}</h1>
 {{ with .Params.slides }}{{ partial "girder/home/hero-carousel.html" $ }}{{ end }}
 
+{{ $old := slice }}
+{{ range slice "tagline" "buttons" "featured" "cards" "banner" "logos" }}{{ if isset $.Params . }}{{ $old = $old | append . }}{{ end }}{{ end }}
+{{ with $old }}
+  {{ warnidf "girder-home-keys" "girder: %s: %s: deprecated on the home page%s, and gone in 1.0; use blocks (https://github.com/hubertbanas/hugo-theme-girder/blob/main/docs/upgrading.md)" $.Path (delimit . ", ") (cond (gt (len ($.Params.blocks | default slice)) 0) " (and ignored here, since blocks is set)" "") }}
+{{ end }}
 {{ with .Params.blocks }}
 {{ partial "girder/blocks/blocks.html" (dict "page" $ "blocks" .) }}
 {{ else }}
