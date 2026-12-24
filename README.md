@@ -63,6 +63,7 @@ Then copy [`exampleSite/hugo.toml`](exampleSite/hugo.toml) as a starting point: 
 - [Projects](docs/projects.md): a grid of project cards with category buttons, and a page per project
 - [Blog and search](docs/blog.md): posts, categories and tags, the feed, and the search page
 - [Customizing](docs/customizing.md): your own CSS and templates, texts and translations, more than one language, and icons
+- [Upgrading](docs/upgrading.md): what to change in a site for a newer Girder
 - [Coming from WordPress](docs/coming-from-wordpress.md): moving a site, and where each part of a WordPress theme is in Girder
 - [Working on the theme](docs/development.md): the demo site, the checks, and publishing the demo
 

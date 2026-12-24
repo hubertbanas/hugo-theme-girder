@@ -4,6 +4,9 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Deprecated: `tagline`, `buttons`, `featured`, `cards`, `banner` and `logos` at the top level of the home page's front matter still work, with a build warning, and will be gone in 1.0. The same parts are blocks: [Upgrading](docs/upgrading.md) shows the move, after which the page looks the same. The demo's home pages use `blocks` now.
+- Blocks: `logos` are 60px below a `banner` (was 30px), and a home page that ends with them keeps the same space above the footer, as with the old keys.
+- Fixed: a home page with `blocks` and no text of its own got an empty block at its end, with 30px of space.
 - Fixed: the contact details in the footer's columns and the sidebar show `&`, `<` and `>` in an address, a phone number or the hours as written, as the contact page did; `1 <Main> St` lost a word. HTML in them is no longer passed through.
 - Fixed: a phone number with an extension at its end (`555 0100 ext. 2`, `x2` or `#2`) links to the number and its extension (`tel:5550100;ext=2`), instead of adding the extension's digits to the number.
 - Fixed: a `mailto:` or `tel:` address in `[[params.social]]` no longer opens a new tab or says it does.

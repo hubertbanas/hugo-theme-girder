@@ -40,6 +40,20 @@
     padding-top: 0;
   }
 
+  // Logos are 60px below a banner, and at the end of the home page 90px
+  // above the footer: their grid is airier than the other blocks.
+  .block--banner + .block--logos {
+    padding-top: 60px;
+  }
+
+  .block--logos:last-child {
+    padding-bottom: 30px;
+
+    .page-content & {
+      padding-bottom: 0;
+    }
+  }
+
   // The parts' own outer margins are the blocks' gaps now.
   .block .home-grid,
   .block .banner-band {

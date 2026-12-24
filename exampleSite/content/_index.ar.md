@@ -21,26 +21,30 @@ slides:
     kicker: أو العديد من النصوص الأخرى
     heading: إضافة إلى زيادة عدد الحروف التي يولدها التطبيق
     link: /contact/
-tagline: هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة.
-buttons:
-  - label: اتصل بنا
-    link: /contact/
-    style: primary
-  - label: من نحن
-    link: /about/
-    style: default
-cards:
-  - title: من نحن
+blocks:
+  - type: tagline
     text: هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة.
-    image: images/cards/drawings.jpg
-    link: /about/
-  - title: قيمنا
-    text: لقد تم توليد هذا النص من مولد النص العربي.
-    image: images/cards/work-area.jpg
-    link: /about/values/
-  - title: اتصل بنا
-    text: حيث يمكنك أن تولد مثل هذا النص أو العديد من النصوص الأخرى.
-    image: images/cards/office.jpg
-    link: /contact/
-banner: إذا كنت تحتاج إلى عدد أكبر من الفقرات يتيح لك مولد النص العربي زيادة عدد الفقرات كما تريد.
+    buttons:
+      - label: اتصل بنا
+        link: /contact/
+        style: primary
+      - label: من نحن
+        link: /about/
+        style: default
+  - type: cards
+    cards:
+      - title: من نحن
+        text: هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة.
+        image: images/cards/drawings.jpg
+        link: /about/
+      - title: قيمنا
+        text: لقد تم توليد هذا النص من مولد النص العربي.
+        image: images/cards/work-area.jpg
+        link: /about/values/
+      - title: اتصل بنا
+        text: حيث يمكنك أن تولد مثل هذا النص أو العديد من النصوص الأخرى.
+        image: images/cards/office.jpg
+        link: /contact/
+  - type: banner
+    text: إذا كنت تحتاج إلى عدد أكبر من الفقرات يتيح لك مولد النص العربي زيادة عدد الفقرات كما تريد.
 ---
