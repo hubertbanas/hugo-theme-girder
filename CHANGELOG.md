@@ -4,6 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-23
+
 - Charts: two new types. `line` draws the items in order (e.g. years), one series with the value at each point, or several (`series`) with a legend, a scale of round steps and grid lines. `stacked` draws a bar per item cut into its series (2 to 6), as long as its total or, with `percent`, full width.
 - Charts: `data_file` reads the data from a CSV, JSON or YAML file beside the page or under `assets/`, instead of front matter; a CSV's header names the series.
 - Charts: `highlight` on a bar or column chart draws the named items in the palette's first color and the rest grey.
@@ -46,7 +48,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 - First version: boxed layout, hero carousel, three-level navigation, page, section, gallery and contact layouts, dark mode (automatic, with a light/dark/automatic button, and an optional dark-scheme logo and featured image), demo site published to GitHub Pages.
 
-[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.3.3...v0.4.0
 [0.3.3]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.3.1...v0.3.2
