@@ -4,6 +4,7 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Development: `./site.sh compare [ref]` shows how the demo built from the working tree differs from `main`'s (or another commit's), with hashes in file names masked; `scripts/compare-builds.mjs` compares any two builds, such as a site's before and after a theme change. A test site with no settings (`tests/minimal/`, `./site.sh build-minimal`) is built and checked in CI beside the demo, and with the minimum Hugo, so a template that needs a setting, or a stylesheet without the optional parts, fails there. The demo is only published once the minimum-Hugo build has passed too.
 - Development: CI also builds the demo with the minimum Hugo (`./site.sh build-min`, failing on any warning), and `npm run check` fails unless `hugo.toml`, `theme.toml` and the README state the same minimum, so the stated minimum can't drift from what the theme needs again.
 
 ## [0.13.0] - 2026-12-24

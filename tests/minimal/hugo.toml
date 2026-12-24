@@ -1,0 +1,15 @@
+# A site that sets none of the theme's settings, so none of its optional
+# parts are on: no logo, colors, menus, contact details, map, blocks or
+# sidebars. The demo (exampleSite/) turns on nearly all of them, so this
+# is what catches a template that needs a setting to be there, or a rule
+# the stylesheet leaves out when a part is off. CI builds it with any
+# warning failing the build, and checks its links (./site.sh build-minimal;
+# docs/development.md).
+baseURL = "https://example.org/"
+title = "Minimal"
+enableRobotsTXT = true
+
+# The theme is this repo: the clone's folder must be called
+# hugo-theme-girder, as for the demo.
+theme = "hugo-theme-girder"
+themesDir = "../../.."
