@@ -1,0 +1,25 @@
+{{- /* The search page's index of the site's pages and sections, as JSON
+       (one file per language): for each, t its title, u its URL, s its
+       section, d its description (else the start of its text) and c its
+       text (the first 3000 characters). Pages kept out of the sitemap,
+       and those with search: false, are left out. Returns the file. */ -}}
+{{- $items := slice -}}
+{{- range site.Pages -}}
+  {{- if and (in (slice "page" "section") .Kind) (ne .Layout "search") (ne .Params.search false) (not .Sitemap.Disable) (ne .RelPermalink "") -}}
+    {{- $section := "" -}}
+    {{- with .Parent }}{{ if not .IsHome }}{{ $section = .LinkTitle }}{{ end }}{{ end -}}
+    {{- /* Without the "(opens in a new tab)" that external links say to
+           screen readers. */ -}}
+    {{- $text := replace (.Plain | htmlUnescape) (printf " (%s)" (T "new_tab")) "" -}}
+    {{- $items = $items | append (dict
+      "t" .Title
+      "u" .RelPermalink
+      "s" $section
+      "d" (.Description | default ($text | truncate 160))
+      "c" ($text | truncate 3000 "")
+    ) -}}
+  {{- end -}}
+{{- end -}}
+{{- $name := "search-index.json" -}}
+{{- if hugo.IsMultilingual }}{{ $name = printf "search-index.%s.json" site.Language.Lang }}{{ end -}}
+{{- return (resources.FromString $name (jsonify $items) | resources.Fingerprint) -}}

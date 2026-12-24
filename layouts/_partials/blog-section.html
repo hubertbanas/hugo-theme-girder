@@ -1,0 +1,5 @@
+{{- /* The blog a page belongs to: its nearest ancestor with layout: blog,
+       else its section. Returns a page. */ -}}
+{{- $blog := false -}}
+{{- range .Ancestors }}{{ if and (not $blog) (eq .Layout "blog") }}{{ $blog = . }}{{ end }}{{ end -}}
+{{- return (or $blog .CurrentSection) -}}

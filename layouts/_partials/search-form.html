@@ -1,0 +1,8 @@
+{{- /* A search box that sends its words to the search page (params:
+       search, that page; id, the field's id, unique on the page). */ -}}
+<form class="search-form" role="search" action="{{ .search.RelPermalink }}" method="get">
+  <label class="sr-only" for="{{ .id }}">{{ T "search_label" }}</label>
+  <input class="search-form__input" type="search" id="{{ .id }}" name="q" placeholder="{{ T "search_placeholder" }}">
+  <button class="search-form__button" type="submit">{{ partial "icon.html" "search" }}<span class="sr-only">{{ T "search_button" }}</span></button>
+</form>
+{{- /* chomp trailing newline */ -}}

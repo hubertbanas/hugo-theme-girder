@@ -1,0 +1,200 @@
+// The blog: a section's posts as cards with pages of them (layout: blog,
+// and a taxonomy's and term's pages), a post (layout: post), and the
+// sidebar's recent posts and terms. Each is in the stylesheet only when the
+// site uses it (main-css.html's feature-* flags).
+@use 'hugo:vars' as hugo;
+@use 'variables' as *;
+
+@if hugo.$feature-blog == 'true' {
+  .page-content > .container > .blog:first-child,
+  .page-content > .container > .post:first-child {
+    margin-top: 60px;
+  }
+
+  .blog > :first-child,
+  .post > :first-child {
+    margin-top: 0;
+  }
+
+  // The cards, one to a row, each with its picture beside the text from
+  // tablets up and above it on phones.
+  .post-list {
+    margin-top: 30px;
+
+    .blog > &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  .post-card {
+    padding-bottom: 30px;
+
+    & + & {
+      padding-top: 30px;
+      border-top: 1px solid $color-border;
+    }
+
+    &--with-image {
+      display: grid;
+      gap: 15px 30px;
+
+      @media (min-width: 768px) {
+        grid-template-columns: 270px minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+
+    &__picture img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+    }
+
+    &__body {
+      min-width: 0;
+    }
+
+    .post-card__title {
+      @include plain-heading;
+      font-size: 20px;
+      line-height: 1.3;
+
+      a {
+        color: $color-text;
+        text-decoration: none;
+
+        &:hover {
+          color: $color-link;
+          text-decoration: underline;
+        }
+      }
+    }
+
+    .post-card__summary {
+      margin: 10px 0 0;
+    }
+  }
+
+  // The date, author, reading time and categories, each after a thin rule.
+  .page-content .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 0;
+    margin: 6px 0 0;
+    color: $color-muted;
+    font-size: 13px;
+    line-height: 20px;
+
+    > * + * {
+      margin-left: 10px;
+      padding-left: 10px;
+      border-left: 1px solid $color-border;
+    }
+  }
+
+  .post__image {
+    margin-top: 20px;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  .post__content {
+    margin-top: 20px;
+
+    > :first-child {
+      margin-top: 0;
+    }
+  }
+
+  .page-content .post-tags {
+    margin: 30px 0 0;
+    font-size: 14px;
+  }
+
+  .post-tags__label {
+    font-weight: 700;
+  }
+
+  .post-nav {
+    @include prev-next;
+  }
+
+  // Links to the pages of posts: boxes in a row, the current one filled.
+  .pagination {
+    margin-top: 40px;
+  }
+
+  .page-content .pagination__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .page-content .pagination__link {
+    display: block;
+    min-width: 36px;
+    padding: 8px 12px;
+    border: 2px solid $color-btn-border;
+    border-radius: 2px;
+    color: $color-text;
+    font-family: $font-heading;
+    font-size: 13px;
+    line-height: 16px;
+    text-align: center;
+    text-decoration: none;
+
+    &:hover {
+      border-color: $color-btn-border-hover;
+    }
+
+    &[aria-current='page'] {
+      border-color: $color-primary;
+      background: $color-primary;
+      color: $color-white;
+      font-weight: 700;
+    }
+  }
+
+  // A taxonomy's terms, each with its count.
+  .page-content .term-list {
+    padding: 0;
+    list-style: none;
+
+    li + li {
+      margin-top: 6px;
+    }
+  }
+
+  .term-list__count {
+    color: $color-muted;
+    font-size: 13px;
+  }
+}
+
+// The sidebar's recent posts (their dates under the titles) and terms.
+@if hugo.$feature-sidebar-posts == 'true' {
+  .page-content .recent-posts li {
+    padding-bottom: 8px;
+
+    a {
+      padding-bottom: 0;
+    }
+  }
+
+  .recent-posts__date {
+    display: block;
+    padding-left: 15px;
+    color: $color-muted;
+    font-size: 12px;
+    line-height: 18px;
+  }
+}

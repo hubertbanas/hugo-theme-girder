@@ -7,19 +7,27 @@
          links         heading, links [{title, link}]
          download      file, title, text (see download-box.html)
          contact       heading, and the details from [params.contact]
+         recent_posts  heading, section, count: a blog's latest posts
+         terms         heading, taxonomy (default categories): its terms
+         search        heading: the search box (needs a search page)
      On phones and tablets the sidebar follows the body. A section's
      cascade can set these for all its pages. Called by page.html and
-     list.html when either is set. */ -}}
-{{- $side := .Params.sidebar | default "right" -}}
-{{- if not (in (slice "left" "right") $side) }}{{ errorf "%s: sidebar is left or right, not %q" .Path $side }}{{ end -}}
-{{- $blocks := .Params.sidebar_blocks | default (slice (dict "type" "section_nav")) -}}
+     list.html when either is set, with the page; or with a dict of page
+     and body (the HTML beside the sidebar instead of page-body.html), by
+     the blog's layouts. */ -}}
+{{- $page := . -}}
+{{- $body := "" -}}
+{{- if reflect.IsMap . }}{{ $page = .page }}{{ $body = .body }}{{ end -}}
+{{- $side := $page.Params.sidebar | default "right" -}}
+{{- if not (in (slice "left" "right") $side) }}{{ errorf "%s: sidebar is left or right, not %q" $page.Path $side }}{{ end -}}
+{{- $blocks := $page.Params.sidebar_blocks | default (slice (dict "type" "section_nav")) -}}
 <div class="with-sidebar with-sidebar--{{ $side }}">
   <div class="with-sidebar__main">
-    {{ partial "page-body.html" . }}
+    {{ with $body }}{{ . }}{{ else }}{{ partial "page-body.html" $page }}{{ end }}
   </div>
   <aside class="sidebar" aria-label="{{ T "sidebar_label" }}">
     {{- range $blocks }}
-    {{ partial "sidebar-block.html" (dict "block" . "page" $) }}
+    {{ partial "sidebar-block.html" (dict "block" . "page" $page) }}
     {{- end }}
   </aside>
 </div>

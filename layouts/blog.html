@@ -1,0 +1,16 @@
+{{/* layout: blog, on a section's _index.md: the section's text, then its
+     posts (every page under it, newest first) as cards, a page of them at
+     a time (blog-posts.html). Give the posts layout: post with the
+     section's cascade (see layouts/post.html). Front matter:
+       pager_size        posts on each page (default: the site's
+                         [pagination] pagerSize, 10)
+       sidebar, sidebar_blocks  as on any page (with-sidebar.html) */}}
+{{ define "main" }}
+{{ partial "page-title.html" . }}
+<div class="page-content">
+  <div class="container">
+    {{ $body := partial "blog-posts.html" . }}
+    {{ if or .Params.sidebar .Params.sidebar_blocks }}{{ partial "with-sidebar.html" (dict "page" . "body" $body) }}{{ else }}{{ $body }}{{ end }}
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,10 @@
+{{/* A taxonomy term's page (a category or tag, when the site has
+     taxonomies): its pages as post cards, as on a blog. */}}
+{{ define "main" }}
+{{ partial "page-title.html" . }}
+<div class="page-content">
+  <div class="container">
+    {{ partial "blog-posts.html" . }}
+  </div>
+</div>
+{{ end }}

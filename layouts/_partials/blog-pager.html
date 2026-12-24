@@ -1,0 +1,12 @@
+{{- /* The pager of a blog's posts (layout: blog) or of a term's pages:
+       which posts the page being made shows, and its links to the others.
+       Returns it, or false on other pages. Called by blog-posts.html and,
+       for the canonical link, by head-meta.html (Hugo makes the pager
+       once per page, so both get the same one). */ -}}
+{{- $pager := false -}}
+{{- if or (eq .Layout "blog") (eq .Kind "term") -}}
+  {{- $pages := .RegularPagesRecursive -}}
+  {{- if eq .Kind "term" }}{{ $pages = .Pages }}{{ end -}}
+  {{- with .Params.pager_size }}{{ $pager = $.Paginate $pages.ByDate.Reverse (int .) }}{{ else }}{{ $pager = .Paginate $pages.ByDate.Reverse }}{{ end -}}
+{{- end -}}
+{{- return $pager -}}

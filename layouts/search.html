@@ -1,0 +1,25 @@
+{{/* layout: search: the site's search page. Its text, a search box, and
+     the results for what's typed (assets/js/search.js, from an index of
+     the site's pages built with the page: search-index.html). The 404
+     page and the sidebar's search block send their searches here.
+     Without scripts it says that search needs them. */}}
+{{ define "main" }}
+{{ partial "page-title.html" . }}
+{{ $index := partial "search-index.html" . }}
+<div class="page-content">
+  <div class="container">
+    <div class="search-page" data-search-index="{{ $index.RelPermalink }}">
+      {{ .Content }}
+      {{ partial "search-form.html" (dict "search" . "id" "search-page-query") }}
+      <p class="search-page__status" role="status" data-search-status></p>
+      <ol class="search-results" data-search-results hidden></ol>
+      <noscript><p>{{ T "search_noscript" }}</p></noscript>
+    </div>
+  </div>
+</div>
+{{ end }}
+
+{{ define "scripts" }}
+{{ $search := partial "script.html" "search" }}
+<script src="{{ $search.RelPermalink }}" integrity="{{ $search.Data.Integrity }}"></script>
+{{ end }}

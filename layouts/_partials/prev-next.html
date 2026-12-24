@@ -1,0 +1,14 @@
+{{- /* Links to the previous and next pages (params: class, label, prev,
+       next, prev_label, next_label), as <class>__link and its parts;
+       nothing when there are neither. */ -}}
+{{- if or .prev .next -}}
+{{- $c := .class -}}
+<nav class="{{ $c }}" aria-label="{{ .label }}">
+  {{- with .prev }}
+  <a class="{{ $c }}__link {{ $c }}__link--prev" href="{{ .RelPermalink }}" rel="prev"><span class="{{ $c }}__label">{{ $.prev_label }}</span><span class="{{ $c }}__title">{{ .LinkTitle }}</span></a>
+  {{- end }}
+  {{- with .next }}
+  <a class="{{ $c }}__link {{ $c }}__link--next" href="{{ .RelPermalink }}" rel="next"><span class="{{ $c }}__label">{{ $.next_label }}</span><span class="{{ $c }}__title">{{ .LinkTitle }}</span></a>
+  {{- end }}
+</nav>
+{{- end -}}

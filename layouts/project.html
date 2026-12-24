@@ -54,16 +54,7 @@
         {{ if lt (add $i 1) (len $pages) }}{{ $next = index $pages (add $i 1) }}{{ end }}
       {{ end }}
     {{ end }}
-    {{ if or $prev $next }}
-      <nav class="project-nav" aria-label="{{ T "project_nav" }}">
-        {{- with $prev }}
-        <a class="project-nav__link project-nav__link--prev" href="{{ .RelPermalink }}" rel="prev"><span class="project-nav__label">{{ T "project_previous" }}</span><span class="project-nav__title">{{ .LinkTitle }}</span></a>
-        {{- end }}
-        {{- with $next }}
-        <a class="project-nav__link project-nav__link--next" href="{{ .RelPermalink }}" rel="next"><span class="project-nav__label">{{ T "project_next" }}</span><span class="project-nav__title">{{ .LinkTitle }}</span></a>
-        {{- end }}
-      </nav>
-    {{ end }}
+    {{ partial "prev-next.html" (dict "class" "project-nav" "label" (T "project_nav") "prev" $prev "next" $next "prev_label" (T "project_previous") "next_label" (T "project_next")) }}
   </div>
 </div>
 {{ end }}

@@ -68,3 +68,57 @@ $hero-ratio: hugo.$hero-ratio;
     }
   }
 }
+
+// A heading inside a page's content without the content's h2 rule and bar.
+@mixin plain-heading {
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  &::after {
+    content: none;
+  }
+}
+
+// Links to the previous and next pages (prev-next.html), on a <nav> with
+// the block's class: either end of a row, above a rule.
+@mixin prev-next {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 15px 30px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid $color-border;
+
+  &__link {
+    display: flex;
+    flex-direction: column;
+    max-width: 100%;
+    text-decoration: none;
+  }
+
+  &__link:hover &__title {
+    text-decoration: underline;
+  }
+
+  &__link--next {
+    margin-left: auto;
+    text-align: right;
+  }
+
+  &__label {
+    color: $color-muted;
+    font-size: 12px;
+    line-height: 18px;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    color: $color-link;
+    font-family: $font-heading;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+}

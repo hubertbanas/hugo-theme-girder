@@ -80,9 +80,12 @@ for (const file of files.filter((f) => f.endsWith('.html'))) {
   const canonical = /<link rel=canonical href=([^\s>]+)|<link rel="canonical" href="([^"]+)"/.exec(
     html,
   );
+  // Hugo's redirect pages (a list's page/1/, aliases) name the page they
+  // send visitors to.
+  const refresh = /<meta http-equiv="?refresh"? content="0; url=([^"]+)"/.exec(html);
   if (file !== '404.html') {
     const href = canonical?.[1] ?? canonical?.[2];
-    const want = SITE + file.replace(/index\.html$/, '');
+    const want = refresh ? refresh[1] : SITE + file.replace(/index\.html$/, '');
     if (href !== want) problems.push(`${file}: canonical ${href}, expected ${want}`);
   }
 

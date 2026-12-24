@@ -14,6 +14,7 @@ A boxed, corporate [Hugo](https://gohugo.io/) theme for company sites: a hero ca
 - Content blocks on any page, in any order: icon boxes, testimonials, a call to action, downloads, featured pages, text; and shortcodes for buttons, icons and downloads
 - Page layouts: text beside a photo, quick-facts and link lists, figures, charts drawn from front-matter data, section listings, a photo gallery with a lightbox, and a contact page with an OpenStreetMap map
 - Projects: a grid of project cards with category buttons, and a page per project with its details, photos and links to the previous and next ones
+- A blog: posts with dates, authors, categories and tags, in pages of cards, with a feed; and a search page that needs no server or outside service
 - Responsive WebP images in several sizes, made by Hugo from your originals
 - Dark mode: follows the visitor's device, with an optional header button to pick automatic, light or dark (remembered, applied before the page is drawn); or the site stays light or dark for everyone
 - Colors for both schemes set in your site config; your own styles in one file
@@ -111,6 +112,9 @@ Menus: `main` is the navigation (up to three levels, with `parent`), `footer` th
   - `links`: `heading`, `links` (`title`, `link`)
   - `download`: `file`, `title`, `text`, as the [`download` block](#blocks)
   - `contact`: `heading`, and the details from `[params.contact]`
+  - `recent_posts`: `heading`, `count` (default 5), `section` (the blog's path; default: the page's blog, else the site's first): the latest posts, with their dates
+  - `terms`: `heading`, `taxonomy` (default `categories`): its terms, as links
+  - `search`: `heading`, and a search box (needs a [search page](#search))
 
   To give every page of a section the same sidebar, set these under `cascade` in the section's `_index.md` (see [the demo's Offices](exampleSite/content/about/offices/_index.md)).
 
@@ -147,6 +151,45 @@ resources: # photo captions, as on a gallery page
 - `layout: projects` lists the section's pages as cards: a picture, the title, the categories and the `description`. Buttons above them show one category at a time (with a script; without one every project shows, and there are no buttons). `filter: false` leaves the buttons out. Its own text comes first.
 - `layout: project` shows the text beside a "Project details" box: the categories, then each of `details`, with an optional [icon](#icons); `value` is Markdown. Below them: the photos in the bundle, as on a gallery page (`gallery_rows`, `gallery_height`), opening in the photo viewer; then links to the previous and next projects.
 - The card's picture is the project's `image` (a photo in the bundle, or a file under `assets/`), else its first photo.
+
+### Blog
+
+A section of posts (see [the demo's News](exampleSite/content/news/)):
+
+```yaml
+# content/news/_index.md
+title: News
+layout: blog
+pager_size: 5 # posts on each page (default: the site's pagination.pagerSize, 10)
+outputs: [html, rss] # a feed for the blog, linked from its page's head
+cascade:
+  layout: post # every post in the section
+  reading_time: true # "3 min read" beside each post's date
+  sidebar_blocks: # a sidebar on every post (give the blog its own too)
+    - type: search
+    - type: recent_posts
+    - type: terms
+```
+
+```yaml
+# content/news/a-new-contract.md (or a-new-contract/index.md, beside its photos)
+title: A new contract
+date: 2026-12-15
+author: Jane Lorem
+categories: [Company]
+tags: [bridges, contracts]
+image: images/bridge.jpg # above the text, on its card and when it's shared
+image_alt: A concrete arch bridge
+description: On its card; else the start of its text.
+```
+
+- `layout: blog` shows the section's text, then every post under it, newest first, as cards (picture, title, date, author, reading time, categories, description), a page of them at a time, with links to the other pages.
+- `layout: post` shows the date and the rest above the picture and the text, the tags below it, then links to the previous (older) and next (newer) posts.
+- Categories and tags link to their pages, which list their posts, when the site has taxonomies (Hugo's default); with `disableKinds = ["taxonomy", "term"]` they are plain text.
+
+### Search
+
+A page with `layout: search` (say `content/search.md`, with only a `title`) is the site's search page: a search box and its results, found by a script in an index of the site's pages that Hugo builds with the page. There's no server or outside service. The search box on the 404 page, and the `search` sidebar block, send their searches to it. Pages kept out of the sitemap, and those with `search: false`, aren't in the index. Without scripts, the page says that search needs them.
 
 ### Charts
 

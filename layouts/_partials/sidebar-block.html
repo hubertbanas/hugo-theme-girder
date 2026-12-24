@@ -2,7 +2,7 @@
        block, page. */ -}}
 {{- $page := .page -}}
 {{- $type := .block.type | default "" -}}
-{{- $types := slice "section_nav" "text" "links" "download" "contact" -}}
+{{- $types := slice "section_nav" "text" "links" "download" "contact" "recent_posts" "terms" "search" -}}
 {{- if not (in $types $type) }}{{ errorf "%s: sidebar block type %q isn't one of %s" $page.Path $type (delimit $types ", ") }}{{ end -}}
 {{- with .block -}}
 <section class="sidebar-block sidebar-block--{{ replace $type "_" "-" }}">
@@ -18,6 +18,39 @@
       {{- end }}
     </ul>
   </nav>
+  {{- else if eq $type "recent_posts" }}
+    {{- $blog := false }}
+    {{- with .section }}
+      {{- $blog = site.GetPage . }}
+      {{- if not $blog }}{{ errorf "%s: recent_posts: no section %q" $page.Path . }}{{ end }}
+    {{- else }}
+      {{- $blog = partial "blog-section.html" $page }}
+      {{- if ne $blog.Layout "blog" }}{{ range site.Pages }}{{ if and (ne $blog.Layout "blog") (eq .Layout "blog") }}{{ $blog = . }}{{ end }}{{ end }}{{ end }}
+      {{- if ne $blog.Layout "blog" }}{{ errorf "%s: recent_posts: no page has layout: blog (or set the block's section)" $page.Path }}{{ end }}
+    {{- end }}
+  <h2 class="sidebar-block__heading">{{ .heading | default (T "recent_posts") }}</h2>
+  <ul class="sidebar-nav recent-posts">
+      {{- range first (int (.count | default 5)) $blog.RegularPagesRecursive.ByDate.Reverse }}
+    <li>{{ if eq . $page }}<a href="{{ .RelPermalink }}" aria-current="page">{{ .LinkTitle }}</a>{{ else }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}<time class="recent-posts__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time></li>
+      {{- end }}
+  </ul>
+  {{- else if eq $type "terms" }}
+    {{- $tax := .taxonomy | default "categories" }}
+    {{- $taxPage := site.GetPage (printf "/%s" $tax) }}
+    {{- if not $taxPage }}{{ errorf "%s: terms: the site has no taxonomy %q (or its pages are turned off)" $page.Path $tax }}{{ end }}
+  <h2 class="sidebar-block__heading">{{ .heading | default $taxPage.LinkTitle }}</h2>
+  <ul class="sidebar-nav">
+      {{- range $taxPage.Data.Terms.Alphabetical }}
+    <li>{{ if eq .Page $page }}<a href="{{ .Page.RelPermalink }}" aria-current="page">{{ .Page.LinkTitle }}</a>{{ else }}<a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a>{{ end }}</li>
+      {{- end }}
+  </ul>
+  {{- else if eq $type "search" }}
+    {{- $search := partialCached "search-page.html" $page site.Language.Lang }}
+    {{- if not $search }}{{ errorf "%s: the search block needs a page with layout: search" $page.Path }}{{ end }}
+    {{- with .heading }}
+  <h2 class="sidebar-block__heading">{{ . }}</h2>
+    {{- end }}
+  {{ partial "search-form.html" (dict "search" $search "id" "sidebar-search-query") }}
   {{- else }}
     {{- with .heading }}
   <h2 class="sidebar-block__heading">{{ . }}</h2>

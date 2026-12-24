@@ -4,7 +4,8 @@
 {{ with or .Description site.Params.description }}
 <meta name="description" content="{{ . }}">
 {{ end }}
-<link rel="canonical" href="{{ .Permalink }}">
+<link rel="canonical" href="{{ with partial "blog-pager.html" . }}{{ .URL | absURL }}{{ else }}{{ .Permalink }}{{ end }}">{{ if eq .Layout "blog" }}{{ with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}: {{ $.Title }}" href="{{ .Permalink }}">{{ end }}{{ end }}
 {{ partial "share-meta.html" . -}}
 {{/* Icons from the site's static/ folder ([params] favicon, apple_touch_icon). */}}
 {{ with site.Params.favicon }}
