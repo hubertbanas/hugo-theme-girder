@@ -1,0 +1,82 @@
+{{/* layout: project (usually from the projects section's cascade): the
+     project's text beside its details, then the photos in its bundle
+     (gallery-grid.html, with the photo viewer; gallery_rows and
+     gallery_height as on a gallery page), then links to the previous and
+     next projects in the section. Front matter:
+       category   one name or a list (the projects page filters by them)
+       details    the rows of the details box, each {label, value
+                  (Markdown), icon (any icon.html name)}; the categories
+                  come first
+       image      the picture on the project's card (see
+                  project-image.html)
+     Photo captions and alt text come from the bundle's resources titles,
+     as on a gallery page. */}}
+{{ define "main" }}
+{{ partial "page-title.html" . }}
+<div class="page-content{{ with .Params.justify }} page-content--justify-{{ . }}{{ end }}">
+  <div class="container">
+    {{ $cats := partial "project-categories.html" . }}
+    <div class="project{{ if or $cats .Params.details }} project--with-details{{ end }}">
+      <div class="project__text">
+        {{ .Content }}
+      </div>
+      {{- if or $cats .Params.details }}
+      <aside class="project-details" aria-labelledby="project-details-heading">
+        <h2 class="project-details__heading" id="project-details-heading">{{ T "project_details" }}</h2>
+        <dl class="project-details__list">
+          {{- with $cats }}
+          <div class="project-details__row">
+            <dt>{{ T "project_category" }}</dt>
+            <dd>{{ delimit . ", " }}</dd>
+          </div>
+          {{- end }}
+          {{- range .Params.details }}
+          <div class="project-details__row">
+            <dt>{{ with .icon }}<span class="project-details__icon">{{ partial "icon.html" . }}</span>{{ end }}{{ .label }}</dt>
+            <dd>{{ $.RenderString (printf "%v" .value) }}</dd>
+          </div>
+          {{- end }}
+        </dl>
+      </aside>
+      {{- end }}
+    </div>
+    {{ with .Resources.ByType "image" }}
+      <div class="project__gallery">
+        {{ partial "gallery-grid.html" (dict "images" . "rows" $.Params.gallery_rows "height" $.Params.gallery_height) }}
+      </div>
+    {{ end }}
+    {{/* The section's pages in their order (weight, then date, then title). */}}
+    {{ $pages := .CurrentSection.Pages }}
+    {{ $prev := false }}{{ $next := false }}
+    {{ range $i, $p := $pages }}
+      {{ if eq $p $ }}
+        {{ if gt $i 0 }}{{ $prev = index $pages (sub $i 1) }}{{ end }}
+        {{ if lt (add $i 1) (len $pages) }}{{ $next = index $pages (add $i 1) }}{{ end }}
+      {{ end }}
+    {{ end }}
+    {{ if or $prev $next }}
+      <nav class="project-nav" aria-label="{{ T "project_nav" }}">
+        {{- with $prev }}
+        <a class="project-nav__link project-nav__link--prev" href="{{ .RelPermalink }}" rel="prev"><span class="project-nav__label">{{ T "project_previous" }}</span><span class="project-nav__title">{{ .LinkTitle }}</span></a>
+        {{- end }}
+        {{- with $next }}
+        <a class="project-nav__link project-nav__link--next" href="{{ .RelPermalink }}" rel="next"><span class="project-nav__label">{{ T "project_next" }}</span><span class="project-nav__title">{{ .LinkTitle }}</span></a>
+        {{- end }}
+      </nav>
+    {{ end }}
+  </div>
+</div>
+{{ end }}
+
+{{ define "scripts" }}
+{{ if .Resources.ByType "image" }}
+{{ with partial "asset.html" "vendor/glightbox/glightbox.min.css" }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{ end }}
+{{ with partial "asset.html" "vendor/glightbox/glightbox.min.js" }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{ end }}
+{{ $gallery := partial "script.html" "gallery" }}
+<script src="{{ $gallery.RelPermalink }}" integrity="{{ $gallery.Data.Integrity }}"></script>
+{{ end }}
+{{ end }}

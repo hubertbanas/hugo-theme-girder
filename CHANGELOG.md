@@ -4,6 +4,9 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Projects: `layout: projects` on a section shows its pages as a grid of cards (picture, title, categories, description) with buttons that show one category at a time (`filter: false` leaves them out); `layout: project` shows a project's text beside its `details` (rows with a label, a value and an icon, after its `category`), the photos in its bundle with the photo viewer, and links to the previous and next projects.
+- Demo: the Projects page becomes a projects section of four project bundles, and Elements gains a Gallery page for `layout: gallery`.
+
 ## [0.7.0] - 2026-12-24
 
 - Title band: `title_band` (site-wide, or per page) `small` for a shorter band or `none` for no band (the title then opens the content); `title_image`, a photo behind the band, darkened so the title reads on it; and `subtitle`, a line under the title.

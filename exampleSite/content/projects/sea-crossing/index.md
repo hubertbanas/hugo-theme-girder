@@ -1,27 +1,21 @@
 ---
-title: Projects
-description: A gallery of lorem ipsum projects.
-layout: gallery
-# Rows instead of square thumbnails: photos per row (the last number repeats)
-# and their height in px.
-# gallery_rows: [4, 3]
-# gallery_height: 400
-# Captions for the photos in this folder (the first match wins).
+title: Sea Crossing
+description: Lorem ipsum, a long bridge over open water.
+weight: 1
+category: Bridges
+details:
+  - { label: Client, value: Lorem Transit Authority, icon: building }
+  - { label: Location, value: Ipsum Bay, icon: geo-alt }
+  - { label: Completed, value: '2024', icon: calendar3 }
+  - { label: Length, value: 4.2 km, icon: rulers }
+# Captions for the photos in this folder.
 resources:
   - src: 01-sea-bridge.jpg
     title: Lorem ipsum, a long sea crossing
   - src: 02-under-the-bridge.jpg
     title: Dolor sit amet, steel deck from below
-  - src: 03-spiral-stair.jpg
-    title: Consectetur, a spiral stair
-  - src: 04-curved-facade.jpg
-    title: Adipiscing elit, a curved facade
   - src: 05-pier.jpg
     title: Sed do eiusmod, pier at sunset
-  - src: 06-old-campus.jpg
-    title: Tempor incididunt, an old campus
-  - src: 07-cranes.jpg
-    title: Ut labore, cranes on the skyline
 ---
 
 ## Lorem ipsum dolor sit amet

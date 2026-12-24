@@ -1,0 +1,5 @@
+{{- /* A project's categories: its front matter category, one name or a
+       list. Returns a slice of strings. */ -}}
+{{- $c := .Params.category | default slice -}}
+{{- if reflect.IsSlice $c }}{{ return $c }}{{ end -}}
+{{- return slice $c -}}
