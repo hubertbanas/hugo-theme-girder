@@ -4,6 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-24
+
 - Title band: `title_band` (site-wide, or per page) `small` for a shorter band or `none` for no band (the title then opens the content); `title_image`, a photo behind the band, darkened so the title reads on it; and `subtitle`, a line under the title.
 - Sidebars: `sidebar` (`left` or `right`) puts a column beside a page's text on desktop, and below it on smaller screens. `sidebar_blocks` fills it: `section_nav` (the section's pages, the current one marked), `text`, `links`, `download` and `contact`. A section's `cascade` gives all its pages the same sidebar.
 - `[params] width = "wide"`: the page as wide as the window, instead of a box; `background`: `none` for a plain background, or a picture under `assets/`, instead of the pattern.
@@ -72,7 +74,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 - First version: boxed layout, hero carousel, three-level navigation, page, section, gallery and contact layouts, dark mode (automatic, with a light/dark/automatic button, and an optional dark-scheme logo and featured image), demo site published to GitHub Pages.
 
-[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.3.3...v0.4.0
