@@ -138,415 +138,420 @@ $ink-dark: #141414;
   }
 }
 
-// The primary palette, for 1 to $max-parts parts. The single color is the
-// primary color (light) or the dark scheme's link color, which is the
-// primary color lightened.
-$primary-light: hugo.$light-primary;
-$primary-dark: hugo.$dark-primary;
-$one-dark: shade($primary-dark, 0.72);
-@if hugo.$dark-link != auto {
-  $one-dark: hugo.$dark-link;
-}
-$light-end: band-end($primary-light, 0.75, hugo.$light-background, -0.01);
-$dark-end: band-end($primary-dark, 0.52, hugo.$dark-background, 0.01);
-@for $n from 1 through $max-parts {
-  .chart--primary-#{$n} {
-    @include palette(
-      check(
-        ramp($primary-light, $n, 0.38, $light-end, $primary-light),
-        hugo.$light-background,
-        'primary (light)'
-      ),
-      check(
-        ramp($primary-dark, $n, 0.86, $dark-end, $one-dark),
-        hugo.$dark-background,
-        'primary (dark)'
-      )
-    );
+// The rules, only when a page has charts (features.html's charts): they're a
+// good part of the stylesheet, and the contrast checks would otherwise warn
+// on a site that draws none.
+@if hugo.$feature-charts == 'true' {
+  // The primary palette, for 1 to $max-parts parts. The single color is the
+  // primary color (light) or the dark scheme's link color, which is the
+  // primary color lightened.
+  $primary-light: hugo.$light-primary;
+  $primary-dark: hugo.$dark-primary;
+  $one-dark: shade($primary-dark, 0.72);
+  @if hugo.$dark-link != auto {
+    $one-dark: hugo.$dark-link;
   }
-}
-
-// Six distinct hues; the dark column is the same hues stepped for a dark
-// background.
-.chart--categorical {
-  @include palette(
-    (#257de0, #f47230, #00b894, #f2a600, #ee7fac, #008a17),
-    (#338ced, #e76624, #00a888, #d28e05, #e24d8b, #0aac23)
-  );
-}
-
-// The site's own colors ([params.charts] colors and colors_dark, handed in by
-// main-css.html as chart-light-1 … and chart-dark-1 …). The dark ones default
-// to the light ones.
-$custom-light: ();
-$custom-dark: ();
-$vars: meta.module-variables('hugo');
-@for $i from 1 through $max-parts {
-  $l: map.get($vars, 'chart-light-#{$i}');
-  @if $l {
-    $custom-light: list.append($custom-light, $l);
-    $custom-dark: list.append($custom-dark, map.get($vars, 'chart-dark-#{$i}') or $l);
-  }
-}
-@if list.length($custom-light) > 0 {
-  .chart--custom {
-    @include palette(
-      check($custom-light, hugo.$light-background, 'custom (light)', $own: true),
-      check($custom-dark, hugo.$dark-background, 'custom (dark)', $own: true)
-    );
-  }
-}
-
-@for $i from 1 through $max-parts {
-  .chart__mark--#{$i} {
-    fill: var(--chart-#{$i});
-  }
-
-  .chart__ink--#{$i} {
-    display: var(--chart-ink-#{$i}-display, none);
-    fill: var(--chart-ink-#{$i});
-  }
-}
-
-.chart__mark--rest {
-  fill: var(--chart-rest);
-}
-
-@for $i from 1 through $max-parts {
-  .chart__stroke--#{$i} {
-    stroke: var(--chart-#{$i});
-  }
-}
-
-.chart {
-  --chart-rest: #{check(
-      (whole(color.mix(hugo.$light-text, hugo.$light-background, 40%))),
-      hugo.$light-background,
-      'rest (light)'
-    )};
-
-  width: 100%;
-  margin: 5px 0;
-  color: $color-text;
-
-  @include dark {
-    --chart-rest: #{check(
-        (whole(color.mix(hugo.$dark-text, hugo.$dark-background, 35%))),
-        hugo.$dark-background,
-        'rest (dark)'
-      )};
-  }
-
-  // Placed in the text with the shortcode.
-  .page-content p + & {
-    margin: 20px 0 25px;
-  }
-
-  &__title {
-    margin-bottom: 15px;
-    font-family: $font-heading;
-    font-size: 14px;
-    font-weight: 700;
-  }
-
-  &__note {
-    margin: 10px 0 0;
-    color: $color-muted;
-    font-size: 13px;
-  }
-
-  &__value {
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-
-  // A highlighted item's label and value.
-  &__strong {
-    font-weight: 700;
-  }
-
-  svg {
-    display: block;
-    overflow: visible;
-  }
-}
-
-// Bar: a row per item, its label, then the bar with its value at the tip.
-// The track keeps room on its right for the value, so the longest bar's
-// value still fits; the bar's width is a percentage of what's left.
-.chart__plot--bar,
-.chart__rows {
-  display: grid;
-  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
-  gap: 10px 12px;
-  align-items: center;
-}
-
-.chart__label {
-  overflow-wrap: anywhere;
-}
-
-.chart__track {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  @include side(padding-right, 3.5em);
-  min-height: 24px;
-
-  svg {
-    flex: none;
-  }
-
-  // Stacked with percent: every bar full width, no total after it.
-  &--full {
-    @include side(padding-right, 0);
-  }
-}
-
-// Column: a column per item, from a shared baseline; the value on the cap,
-// the label under the baseline.
-.chart__plot--column {
-  display: grid;
-  grid-auto-columns: minmax(0, 1fr);
-  grid-auto-flow: column;
-}
-
-.chart__column {
-  display: grid;
-  grid-template-rows: 180px auto;
-  text-align: center;
-}
-
-.chart__stack {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 4px;
-  // Room above the tallest column for its value.
-  padding-top: 1.6em;
-  border-bottom: 1px solid $color-btn-border;
-
-  svg {
-    flex: none;
-  }
-}
-
-.chart__column .chart__label {
-  padding-top: 6px;
-}
-
-// Split: the parts side by side in one bar, 2px apart, then a legend.
-.chart__split {
-  display: flex;
-  gap: 2px;
-
-  svg {
-    flex: 0 1 auto;
-    min-width: 0;
-  }
-}
-
-// Stacked: each bar's parts 2px apart, by a 1px edge of background color
-// around each part.
-.chart__part {
-  stroke: $color-background;
-  stroke-width: 2px;
-}
-
-.chart__split,
-.chart__stacked,
-.chart__pie {
-  text {
-    font-size: 19px;
-    font-weight: 700;
-  }
-}
-
-// Too narrow for the values printed in the parts (split.html and
-// stacked.html size them for a 375px screen).
-@media (max-width: 374px) {
-  .chart .chart__split text,
-  .chart .chart__stacked text {
-    display: none;
-  }
-}
-
-// Pie and donut: the circle at its own size (204px), the legend beside it,
-// or under it where there's no room; a donut's center text over its hole
-// (120px across).
-.chart__pie {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 20px 30px;
-}
-
-.chart__disc {
-  position: relative;
-  flex: none;
-  width: 204px;
-  height: 204px;
-}
-
-.chart__center {
-  position: absolute;
-  inset: 46px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  line-height: 1.2;
-}
-
-.chart__center-value {
-  font-family: $font-heading;
-  font-size: 24px;
-  font-weight: 700;
-}
-
-.chart__center-label {
-  color: $color-muted;
-  font-size: 12px;
-}
-
-// Line: three SVG layers over one plot area (line.html), the labels in a
-// row of equal columns under it, each point over the middle of its label.
-// With a scale, room on the left for its numbers.
-.chart__area {
-  position: relative;
-  height: 200px;
-}
-
-.chart__layer {
-  position: absolute;
-  inset: 0;
-}
-
-.chart__line--scale {
-  .chart__area,
-  .chart__axis {
-    @include side(margin-left, 4.5em);
-  }
-}
-
-.chart__axis {
-  display: grid;
-  grid-auto-columns: minmax(0, 1fr);
-  grid-auto-flow: column;
-  padding-top: 6px;
-  text-align: center;
-}
-
-.chart__grid {
-  stroke: $color-border;
-  stroke-width: 1px;
-}
-
-.chart__baseline {
-  stroke: $color-btn-border;
-  stroke-width: 1px;
-}
-
-.chart__tick {
-  fill: $color-muted;
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-}
-
-.chart__point-value {
-  fill: $color-text;
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-}
-
-[class*='chart__stroke--'] {
-  fill: none;
-  stroke-width: 2px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-// A 2px ring of background color keeps each point clear of the lines.
-.chart__dot {
-  stroke: $color-background;
-  stroke-width: 2px;
-}
-
-.chart__legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 18px;
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
-
-  // Above a line or stacked chart, naming its series.
-  &--top {
-    margin: 0 0 12px;
-  }
-
-  // Beside a pie or donut, one part to a line.
-  &--side {
-    flex-direction: column;
-    margin: 0;
-  }
-
-  li {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-}
-
-// The numbers as a table, folded away under the chart.
-.chart__data {
-  margin-top: 12px;
-  font-size: 13px;
-
-  summary {
-    cursor: pointer;
-    color: $color-link;
-    text-decoration: underline;
-
-    &:hover {
-      color: $color-link-hover;
+  $light-end: band-end($primary-light, 0.75, hugo.$light-background, -0.01);
+  $dark-end: band-end($primary-dark, 0.52, hugo.$dark-background, 0.01);
+  @for $n from 1 through $max-parts {
+    .chart--primary-#{$n} {
+      @include palette(
+        check(
+          ramp($primary-light, $n, 0.38, $light-end, $primary-light),
+          hugo.$light-background,
+          'primary (light)'
+        ),
+        check(
+          ramp($primary-dark, $n, 0.86, $dark-end, $one-dark),
+          hugo.$dark-background,
+          'primary (dark)'
+        )
+      );
     }
   }
 
-  table {
-    width: auto;
-    margin: 8px 0 0;
+  // Six distinct hues; the dark column is the same hues stepped for a dark
+  // background.
+  .chart--categorical {
+    @include palette(
+      (#257de0, #f47230, #00b894, #f2a600, #ee7fac, #008a17),
+      (#338ced, #e76624, #00a888, #d28e05, #e24d8b, #0aac23)
+    );
   }
 
-  td {
-    @include text-align(right);
+  // The site's own colors ([params.charts] colors and colors_dark, handed in by
+  // main-css.html as chart-light-1 … and chart-dark-1 …). The dark ones default
+  // to the light ones.
+  $custom-light: ();
+  $custom-dark: ();
+  $vars: meta.module-variables('hugo');
+  @for $i from 1 through $max-parts {
+    $l: map.get($vars, 'chart-light-#{$i}');
+    @if $l {
+      $custom-light: list.append($custom-light, $l);
+      $custom-dark: list.append($custom-dark, map.get($vars, 'chart-dark-#{$i}') or $l);
+    }
+  }
+  @if list.length($custom-light) > 0 {
+    .chart--custom {
+      @include palette(
+        check($custom-light, hugo.$light-background, 'custom (light)', $own: true),
+        check($custom-dark, hugo.$dark-background, 'custom (dark)', $own: true)
+      );
+    }
+  }
+
+  @for $i from 1 through $max-parts {
+    .chart__mark--#{$i} {
+      fill: var(--chart-#{$i});
+    }
+
+    .chart__ink--#{$i} {
+      display: var(--chart-ink-#{$i}-display, none);
+      fill: var(--chart-ink-#{$i});
+    }
+  }
+
+  .chart__mark--rest {
+    fill: var(--chart-rest);
+  }
+
+  @for $i from 1 through $max-parts {
+    .chart__stroke--#{$i} {
+      stroke: var(--chart-#{$i});
+    }
+  }
+
+  .chart {
+    --chart-rest: #{check(
+        (whole(color.mix(hugo.$light-text, hugo.$light-background, 40%))),
+        hugo.$light-background,
+        'rest (light)'
+      )};
+
+    width: 100%;
+    margin: 5px 0;
+    color: $color-text;
+
+    @include dark {
+      --chart-rest: #{check(
+          (whole(color.mix(hugo.$dark-text, hugo.$dark-background, 35%))),
+          hugo.$dark-background,
+          'rest (dark)'
+        )};
+    }
+
+    // Placed in the text with the shortcode.
+    .page-content p + & {
+      margin: 20px 0 25px;
+    }
+
+    &__title {
+      margin-bottom: 15px;
+      font-family: $font-heading;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    &__note {
+      margin: 10px 0 0;
+      color: $color-muted;
+      font-size: 13px;
+    }
+
+    &__value {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    // A highlighted item's label and value.
+    &__strong {
+      font-weight: 700;
+    }
+
+    svg {
+      display: block;
+      overflow: visible;
+    }
+  }
+
+  // Bar: a row per item, its label, then the bar with its value at the tip.
+  // The track keeps room on its right for the value, so the longest bar's
+  // value still fits; the bar's width is a percentage of what's left.
+  .chart__plot--bar,
+  .chart__rows {
+    display: grid;
+    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+    gap: 10px 12px;
+    align-items: center;
+  }
+
+  .chart__label {
+    overflow-wrap: anywhere;
+  }
+
+  .chart__track {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    @include side(padding-right, 3.5em);
+    min-height: 24px;
+
+    svg {
+      flex: none;
+    }
+
+    // Stacked with percent: every bar full width, no total after it.
+    &--full {
+      @include side(padding-right, 0);
+    }
+  }
+
+  // Column: a column per item, from a shared baseline; the value on the cap,
+  // the label under the baseline.
+  .chart__plot--column {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+
+  .chart__column {
+    display: grid;
+    grid-template-rows: 180px auto;
+    text-align: center;
+  }
+
+  .chart__stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    // Room above the tallest column for its value.
+    padding-top: 1.6em;
+    border-bottom: 1px solid $color-btn-border;
+
+    svg {
+      flex: none;
+    }
+  }
+
+  .chart__column .chart__label {
+    padding-top: 6px;
+  }
+
+  // Split: the parts side by side in one bar, 2px apart, then a legend.
+  .chart__split {
+    display: flex;
+    gap: 2px;
+
+    svg {
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+  }
+
+  // Stacked: each bar's parts 2px apart, by a 1px edge of background color
+  // around each part.
+  .chart__part {
+    stroke: $color-background;
+    stroke-width: 2px;
+  }
+
+  .chart__split,
+  .chart__stacked,
+  .chart__pie {
+    text {
+      font-size: 19px;
+      font-weight: 700;
+    }
+  }
+
+  // Too narrow for the values printed in the parts (split.html and
+  // stacked.html size them for a 375px screen).
+  @media (max-width: 374px) {
+    .chart .chart__split text,
+    .chart .chart__stacked text {
+      display: none;
+    }
+  }
+
+  // Pie and donut: the circle at its own size (204px), the legend beside it,
+  // or under it where there's no room; a donut's center text over its hole
+  // (120px across).
+  .chart__pie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px 30px;
+  }
+
+  .chart__disc {
+    position: relative;
+    flex: none;
+    width: 204px;
+    height: 204px;
+  }
+
+  .chart__center {
+    position: absolute;
+    inset: 46px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .chart__center-value {
+    font-family: $font-heading;
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  .chart__center-label {
+    color: $color-muted;
+    font-size: 12px;
+  }
+
+  // Line: three SVG layers over one plot area (line.html), the labels in a
+  // row of equal columns under it, each point over the middle of its label.
+  // With a scale, room on the left for its numbers.
+  .chart__area {
+    position: relative;
+    height: 200px;
+  }
+
+  .chart__layer {
+    position: absolute;
+    inset: 0;
+  }
+
+  .chart__line--scale {
+    .chart__area,
+    .chart__axis {
+      @include side(margin-left, 4.5em);
+    }
+  }
+
+  .chart__axis {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    padding-top: 6px;
+    text-align: center;
+  }
+
+  .chart__grid {
+    stroke: $color-border;
+    stroke-width: 1px;
+  }
+
+  .chart__baseline {
+    stroke: $color-btn-border;
+    stroke-width: 1px;
+  }
+
+  .chart__tick {
+    fill: $color-muted;
+    font-size: 12px;
     font-variant-numeric: tabular-nums;
   }
-}
 
-// Windows high contrast and other forced colors: the marks in the text color,
-// parts told apart by the gaps, series by the legend's order, and the
-// printed values.
-@media (forced-colors: active) {
-  .chart [class*='chart__mark--'] {
-    fill: CanvasText;
+  .chart__point-value {
+    fill: $color-text;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
   }
 
-  .chart [class*='chart__ink--'] {
-    display: inline;
-    fill: Canvas;
+  [class*='chart__stroke--'] {
+    fill: none;
+    stroke-width: 2px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
-  .chart [class*='chart__stroke--'] {
-    stroke: CanvasText;
-  }
-
-  .chart__part,
+  // A 2px ring of background color keeps each point clear of the lines.
   .chart__dot {
-    stroke: Canvas;
+    stroke: $color-background;
+    stroke-width: 2px;
   }
-}
 
-// Printing always uses the light colors: nothing to do here.
+  .chart__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+
+    // Above a line or stacked chart, naming its series.
+    &--top {
+      margin: 0 0 12px;
+    }
+
+    // Beside a pie or donut, one part to a line.
+    &--side {
+      flex-direction: column;
+      margin: 0;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+  }
+
+  // The numbers as a table, folded away under the chart.
+  .chart__data {
+    margin-top: 12px;
+    font-size: 13px;
+
+    summary {
+      cursor: pointer;
+      color: $color-link;
+      text-decoration: underline;
+
+      &:hover {
+        color: $color-link-hover;
+      }
+    }
+
+    table {
+      width: auto;
+      margin: 8px 0 0;
+    }
+
+    td {
+      @include text-align(right);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  // Windows high contrast and other forced colors: the marks in the text color,
+  // parts told apart by the gaps, series by the legend's order, and the
+  // printed values.
+  @media (forced-colors: active) {
+    .chart [class*='chart__mark--'] {
+      fill: CanvasText;
+    }
+
+    .chart [class*='chart__ink--'] {
+      display: inline;
+      fill: Canvas;
+    }
+
+    .chart [class*='chart__stroke--'] {
+      stroke: CanvasText;
+    }
+
+    .chart__part,
+    .chart__dot {
+      stroke: Canvas;
+    }
+  }
+
+  // Printing always uses the light colors: nothing to do here.
+}
