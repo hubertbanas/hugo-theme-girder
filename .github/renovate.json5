@@ -6,7 +6,9 @@
   extends: ['config:best-practices'],
   schedule: ['on friday and saturday'],
   timezone: 'America/New_York',
-  lockFileMaintenance: { enabled: true, schedule: ['on friday and saturday'] },
+  // Early Friday only, so there is one lock file PR a week: with all day to run,
+  // a merged one was followed by the next as soon as a package had a new release.
+  lockFileMaintenance: { enabled: true, schedule: ['before 6am on friday'] },
   prConcurrentLimit: 5,
   assignees: ['hubertbanas'],
   customManagers: [
