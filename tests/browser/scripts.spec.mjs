@@ -120,6 +120,20 @@ test.describe('search', () => {
     await expect(page.locator('[data-search-status]')).toHaveText('No results for “zzzzzz”');
   });
 
+  test('shows the words as typed, whatever they are', async ({ page }) => {
+    await page.goto(`search/?q=${encodeURIComponent('$& zzzzzz')}`);
+    await expect(page.locator('[data-search-status]')).toHaveText('No results for “$& zzzzzz”');
+  });
+
+  test('tries again after its index failed to load', async ({ page }) => {
+    await page.route('**/search-index*.json', (route) => route.abort(), { times: 1 });
+    await page.goto('search/?q=bridge');
+    const status = page.locator('[data-search-status]');
+    await expect(status).toHaveText(/try again later/);
+    await page.locator('main').getByRole('button', { name: 'Search' }).click();
+    await expect(status).toHaveText(/^\d+ results? for “bridge”$/);
+  });
+
   test('works from the 404 page', async ({ page }) => {
     await page.goto('no-such-page/');
     await page.locator('main').getByRole('searchbox').fill('harbor');

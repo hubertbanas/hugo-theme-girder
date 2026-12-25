@@ -10,11 +10,12 @@ From 1.0, the version number says what a release can change ([Semantic Versionin
 - the block types and their keys, and the shortcodes
 - the two [hook partials](customizing.md), `hooks/head-end.html` and `hooks/body-end.html`
 - the text keys in `i18n/en.yaml`; new ones are added in English
-- the color and font variables and the `dark` mixin for your own `assets/scss/_custom.scss`
+- the `dark` mixin, and the color and font variables [listed for your own styles](customizing.md), in your `assets/scss/_custom.scss`
 
 These can change in any release, with a note in the changelog:
 
 - the partials under `layouts/_partials/girder/`, and the layouts' own markup
+- the other variables and mixins in the theme's stylesheets
 - the CSS class names, spacing and other details of the look
 - the oldest Hugo version the theme supports, in a minor release
 

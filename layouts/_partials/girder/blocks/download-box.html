@@ -1,13 +1,15 @@
 {{- /* A file to download in a box: an icon for its type, a title (the link),
        an optional line of text, and the file's type and size. Params:
-       page, file, title (default: the file's name), text (Markdown).
+       page, file, title (default: the file's name), text (Markdown). A file
+       on another site opens in a new tab, and says so, as other links do.
        Used by the download block and the download shortcode. */ -}}
 {{- $info := partial "girder/blocks/file-info.html" (dict "page" .page "file" .file) -}}
 {{- $icons := dict "PDF" "file-earmark-pdf" "DOC" "file-earmark-word" "DOCX" "file-earmark-word" "XLS" "file-earmark-excel" "XLSX" "file-earmark-excel" "PPT" "file-earmark-ppt" "PPTX" "file-earmark-ppt" "ZIP" "file-earmark-zip" -}}
+{{- $external := partial "girder/helpers/is-external.html" $info.url -}}
 <div class="download">
   <span class="download__icon">{{ partial "girder/helpers/icon.html" (index $icons $info.type | default "file-earmark-arrow-down") }}</span>
   <div class="download__body">
-    <p class="download__title"><a href="{{ $info.url }}">{{ .title | default $info.name }}</a></p>
+    <p class="download__title"><a href="{{ $info.url }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .title | default $info.name }}{{ if $external }}<span class="sr-only"> ({{ T "new_tab" }})</span>{{ end }}</a></p>
     {{- with .text }}
     <div class="download__text">{{ $.page.RenderString (dict "display" "block") . }}</div>
     {{- end }}

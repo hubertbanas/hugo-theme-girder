@@ -7,6 +7,19 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 - **Breaking:** the settings deprecated before 1.0 are gone, and stop the build with the name of what to use instead: `dark_mode` and `dark_mode_toggle` (`color_scheme`, `color_scheme_toggle`), and the home page's `tagline`, `buttons`, `featured`, `cards`, `banner` and `logos` (`blocks`). [Upgrading](docs/upgrading.md) has the steps; a site that builds on 0.15 without warnings needs none.
 - Stylesheet: the tagline, cards, banner and logos blocks' rules are only in it when a page has `blocks`.
 
+## [0.15.1] - 2026-12-25
+
+- Fixed: a Markdown link to a file in the page's bundle (`[Our brochure](brochure.pdf)`) went to the site's root, where there is no such file.
+- Fixed: a Markdown link to a page lost its query (`/search/?q=bridge` went to `/search/`).
+- Fixed: a Markdown image under `static/` (`![](/images/plan.png)`) lost the sub-path of a site that has one, such as a GitHub Pages project site. An image under `assets/` works in Markdown too.
+- Fixed: on a site whose languages each have font files of their own (`[params.fonts]`), every language got the first one's fonts and colors.
+- Fixed: a chart stopped the build on a number of a million or more in a JSON file, or with decimals in front matter (`1500000.5`).
+- Fixed: `<html lang>` is the site's `locale` when it's set, as in the `hreflang` links, not only the language's code: a site with just `locale = "de-DE"` said it was in English.
+- Fixed: a download on another site opens in a new tab, and says so, as other links do.
+- Fixed: the search page tries its index again after it failed to load, and shows a query with `$&` in it as typed.
+- Docs: [Customizing](docs/customizing.md) lists the color and font variables meant for a site's own styles. Those are the ones that stay the same within 1.x; the theme's others may change.
+- Development: a test site for single cases (`tests/cases/`, `./site.sh build-cases`), built and checked in CI, and with the minimum Hugo.
+
 ## [0.15.0] - 2026-12-24
 
 - Deprecated: `tagline`, `buttons`, `featured`, `cards`, `banner` and `logos` at the top level of the home page's front matter still work, with a build warning, and will be gone in 1.0. The same parts are blocks: [Upgrading](docs/upgrading.md) shows the move, after which the page looks the same. The demo's home pages use `blocks` now.
@@ -167,7 +180,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 - First version: boxed layout, hero carousel, three-level navigation, page, section, gallery and contact layouts, dark mode (automatic, with a light/dark/automatic button, and an optional dark-scheme logo and featured image), demo site published to GitHub Pages.
 
-[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.15.0...HEAD
+[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.15.1...HEAD
+[0.15.1]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.15.0...v0.15.1
 [0.15.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.12.0...v0.13.0
