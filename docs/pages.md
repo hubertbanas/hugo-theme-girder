@@ -122,4 +122,4 @@ cascade:
 
 ## Links
 
-Links in front matter and in Markdown can be page paths (`/services/`, `../history.md`), which the theme turns into the right URLs. Links to other sites open in a new tab, and say so to screen readers, wherever they're set.
+Links in front matter and in Markdown can be page paths (`/services/`, `../history.md`), which the theme turns into the right URLs. In Markdown, a link can also name a file in the page's bundle (`[Our brochure](brochure.pdf)`), and an image one in the bundle, under `assets/` or under `static/` (`![](/images/plan.png)`). Links to other sites open in a new tab, and say so to screen readers, wherever they're set.

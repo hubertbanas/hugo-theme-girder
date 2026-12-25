@@ -57,10 +57,15 @@
 
   function load() {
     if (!index) {
-      index = fetch(root.dataset.searchIndex).then(function (response) {
-        if (!response.ok) throw new Error(response.status);
-        return response.json();
-      });
+      index = fetch(root.dataset.searchIndex)
+        .then(function (response) {
+          if (!response.ok) throw new Error(response.status);
+          return response.json();
+        })
+        .catch(function (error) {
+          index = null; // so the next search tries again
+          throw error;
+        });
     }
     return index;
   }
@@ -139,7 +144,11 @@
         : results.length === 1
           ? '{{ partial "girder/assets/js-text.html" (T "search_results_one") }}'
           : '{{ partial "girder/assets/js-text.html" (T "search_results") }}';
-    status.textContent = text.replace('{count}', results.length).replace('{query}', query);
+    // The query through a function: in a plain replacement, $& and the like
+    // in it would mean something else.
+    status.textContent = text.replace('{count}', results.length).replace('{query}', function () {
+      return query;
+    });
   }
 
   function search(query) {

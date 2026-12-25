@@ -1,0 +1,20 @@
+---
+title: Files
+blocks:
+  - { type: download, file: https://example.com/report.pdf, title: Elsewhere }
+---
+
+- [Page with a query](/numbers/?q=a#b)
+- [Bundle file](notes.txt)
+- [Bundle file, dotted](./notes.txt#end)
+- [Static file](/images/static.svg)
+
+![Bundle "image" & more](photo.svg 'A title')
+
+![Bundle image with a space](<site plan.svg>)
+
+![Static image](/images/static.svg)
+
+![Assets image](images/asset.svg)
+
+{{< download file="notes.txt" title="Here" />}}

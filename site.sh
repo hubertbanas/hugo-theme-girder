@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Preview and build the theme's demo site (exampleSite/) with Hugo in Docker.
-# Usage: ./site.sh {start|stop|restart|status|logs|build|build-minimal|build-min|compare|test|check|help}
+# Usage: ./site.sh {start|stop|restart|status|logs|build|build-minimal|build-cases|build-min|compare|test|check|help}
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -70,8 +70,19 @@ build_minimal() {
     --gc --minify --panicOnWarning --baseURL "$SITE_URL"
 }
 
+build_cases() {
+  # The test site in tests/cases/: single cases that the demo doesn't have.
+  # Any warning fails it. Into tests/cases/public/, where
+  # scripts/check-cases.mjs checks what each came out as.
+  rm -rf tests/cases/public
+  compose run --rm --no-deps -w /work/hugo-theme-girder/tests/cases hugo \
+    --gc --minify --panicOnWarning --baseURL "$SITE_URL"
+  SITE_URL="$SITE_URL" SITE_DIR=tests/cases npm run check:build
+  SITE_URL="$SITE_URL" npm run check:cases
+}
+
 build_min() {
-  # The demo and the test site built with the oldest Hugo the theme
+  # The demo and the test sites built with the oldest Hugo the theme
   # supports, hugo.toml's [module.hugoVersion] min, from Hugo's official
   # image for that version. Any error or warning fails it, such as a
   # template function that Hugo didn't have yet. The output and resized
@@ -80,7 +91,7 @@ build_min() {
   local min site
   min="$(sed -nE 's/^[[:space:]]*min[[:space:]]*=[[:space:]]*"([0-9.]+)".*/\1/p' hugo.toml)"
   [ -n "$min" ] || { echo "No [module.hugoVersion] min in hugo.toml." >&2; exit 1; }
-  for site in exampleSite tests/minimal; do
+  for site in exampleSite tests/minimal tests/cases; do
     echo "Building $site with Hugo $min, the minimum"
     docker run --rm -u "$HOST_UID:$HOST_GID" -e HOME=/tmp -e HUGO_CACHEDIR=/tmp/hugo_cache -e HUGO_RESOURCEDIR=/tmp/resources \
       -v "$PWD:/work/hugo-theme-girder" -w "/work/hugo-theme-girder/$site" \
@@ -167,6 +178,9 @@ case "${1:-help}" in
     build_minimal
     echo "Built into ./tests/minimal/public/ for $SITE_URL"
     ;;
+  build-cases)
+    build_cases
+    ;;
   build-min)
     build_min
     echo "Builds with the minimum Hugo."
@@ -181,7 +195,7 @@ case "${1:-help}" in
   check)
     # What CI runs: format, lint, spelling, the private-terms scan, the
     # vendored libraries against their releases (needs the network), then
-    # the demo's and the test site's builds and the checks on their output,
+    # the demo's and the test sites' builds and the checks on their output,
     # the browser tests, and the builds with the minimum Hugo. Needs Node 22+ for the tools.
     command -v npm >/dev/null || { echo "npm not found (Node 22+ is needed)." >&2; exit 1; }
     [ -d node_modules ] || npm ci --no-audit --no-fund
@@ -192,6 +206,7 @@ case "${1:-help}" in
     SITE_URL="$SITE_URL" npm run check:build
     build_minimal
     SITE_URL="$SITE_URL" SITE_DIR=tests/minimal npm run check:build
+    build_cases
     browser_tests
     build_min
     echo "All checks passed."
@@ -207,7 +222,8 @@ case "${1:-help}" in
   logs           Follow the Hugo server logs (Ctrl+C to exit)
   build          Production build into ./exampleSite/public/
   build-minimal  Build the test site with no settings into ./tests/minimal/public/
-  build-min      Build the demo and test site with the oldest Hugo the theme supports (hugo.toml's min)
+  build-cases    Build the test site for single cases into ./tests/cases/public/, and check it
+  build-min      Build the demo and test sites with the oldest Hugo the theme supports (hugo.toml's min)
   compare [ref]  Show how the demo built from the working tree differs from ref's (default main)
   test [args]    Browser and accessibility tests on the demo's last build (args go to playwright test)
   check          Run CI's checks: format, lint, spelling, private terms, vendored files, builds, build checks, browser tests, minimum Hugo

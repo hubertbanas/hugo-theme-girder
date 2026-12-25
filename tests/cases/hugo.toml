@@ -1,0 +1,31 @@
+# Single cases that the demo (exampleSite/) doesn't have, most of them bugs
+# once. scripts/check-cases.mjs checks what each came out as
+# (./site.sh build-cases; docs/development.md).
+baseURL = "https://example.org/"
+title = "Cases"
+enableRobotsTXT = true
+defaultContentLanguage = "en"
+disableKinds = ["taxonomy", "term"]
+
+# The theme is this repo: the clone's folder must be called
+# hugo-theme-girder, as for the demo.
+theme = "hugo-theme-girder"
+themesDir = "../../.."
+
+# Two languages, each with colors and a font file of its own; one with a
+# locale, one without.
+[languages.en]
+  weight = 1
+  [languages.en.params.colors]
+    primary = "#112233"
+  [[languages.en.params.fonts.files]]
+    family = "First Font"
+    file = "vendor/fonts/montserrat/montserrat-latin.woff2"
+[languages.de]
+  weight = 2
+  locale = "de-DE"
+  [languages.de.params.colors]
+    primary = "#445566"
+  [[languages.de.params.fonts.files]]
+    family = "Second Font"
+    file = "vendor/fonts/montserrat/montserrat-latin.woff2"

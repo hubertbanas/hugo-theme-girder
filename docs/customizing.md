@@ -3,10 +3,17 @@
 Colors, your own CSS and templates, texts and translations, more than one language, and icons.
 
 - **Colors:** `[params.colors]` and `[params.colors_dark]`. Check the contrast of your own colors in both schemes: text and links at least 4.5:1 on their background, white text on `primary` too.
-- **Your own CSS:** create `assets/scss/_custom.scss` in your site. It's loaded last, and `@use 'variables' as *;` gives you the theme's colors (CSS custom properties, so they follow the scheme) and fonts, and `@include dark { … }` inside a rule styles it for the dark scheme only.
+- **Your own CSS:** create `assets/scss/_custom.scss` in your site. It's loaded last, and `@use 'variables' as *;` gives you the theme's colors (CSS custom properties, so they follow the scheme) and fonts, and `@include dark { … }` inside a rule styles it for the dark scheme only. These variables are meant for your styles, and keep their names and meaning:
+  - `$color-primary`, `$color-primary-dark`, `$color-link`, `$color-text`, `$color-muted`, `$color-background`, `$color-surface` and `$color-dark`: the [colors you can set](settings.md#colors)
+  - `$color-link-hover`, a link under the pointer, and `$color-border`, thin lines
+  - `$font-heading` and `$font-body`
+
+  The others in the theme's `_variables.scss` are its own, and may change in any release.
+
 - **Templates:** copy any file from the theme's `layouts/` into your site's `layouts/` at the same path and change it there. The theme's partials are all under `layouts/_partials/girder/`, in folders by what they draw (`header/`, `page/`, `blocks/`, `blog/`, `helpers/` and so on), so a partial of your site's with a common name (`logo.html`, `header.html`) can't replace one by accident. To change one on purpose, copy it to the same path under `girder/`; but its name, its parameters and the partials it calls may change from one release to the next, so check your copy against the theme's when you update. The hooks below are the parts meant for your own HTML, and stay where they are.
 - **Your own HTML in every page:** `layouts/_partials/hooks/head-end.html` in your site goes at the end of `<head>` (analytics, verification tags), `layouts/_partials/hooks/body-end.html` at the end of `<body>` (a script, a chat widget). The theme's copies are empty.
 - **Texts and translations:** every text the theme prints (the MENU button, the skip link, screen-reader labels, the 404 page, "Quick facts", the charts' "Data") is in [`i18n/en.yaml`](../i18n/en.yaml). To change one, or to translate the theme, put the same keys in your site's `i18n/<language>.yaml` (`i18n/en.yaml`, `i18n/de.yaml`): yours win, and a key you leave out stays in English.
+- **The language of a site in one language:** `defaultContentLanguage = "de"` picks the texts (`i18n/de.yaml`), and `locale = "de-DE"` is what the pages say they're in, for screen readers and search engines (without it, the language's code).
 
 ## Languages
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ site.Language.Lang | default "en" }}"{{ if (partial "girder/helpers/language.html" site.Language).rtl }} dir="rtl"{{ end }}>
+<html lang="{{ (partial "girder/helpers/language.html" site.Language).code }}"{{ if (partial "girder/helpers/language.html" site.Language).rtl }} dir="rtl"{{ end }}>
 <head>
   {{ partial "girder/head/head-meta.html" . }}{{ partial "hooks/head-end.html" . }}
 </head>

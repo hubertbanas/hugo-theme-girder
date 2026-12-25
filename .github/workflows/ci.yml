@@ -116,6 +116,13 @@ jobs:
         env:
           SITE_URL: ${{ steps.target.outputs.base_url }}
 
+      # Single cases that the demo doesn't have (tests/cases/), each checked
+      # for what it came out as (scripts/check-cases.mjs).
+      - name: Build and check the cases site
+        run: ./site.sh build-cases
+        env:
+          SITE_URL: ${{ steps.target.outputs.base_url }}
+
       # The demo in Chromium: what the scripts do, and axe's accessibility
       # rules on a page of each kind (tests/browser/).
       - name: Browser tests
@@ -131,7 +138,7 @@ jobs:
         with:
           path: exampleSite/public
 
-  # The demo and the test site built with the oldest Hugo the theme
+  # The demo and the test sites built with the oldest Hugo the theme
   # supports (hugo.toml's [module.hugoVersion] min), so a template feature
   # newer than that fails here and not on a site that uses the theme.
   # Warnings fail it too.

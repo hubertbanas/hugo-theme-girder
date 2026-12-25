@@ -9,6 +9,7 @@ The demo site in `exampleSite/` uses the theme from the repo itself. With [Docke
 ./site.sh stop
 ./site.sh build     # production build into exampleSite/public/
 ./site.sh build-minimal # the test site, with no settings, into tests/minimal/public/
+./site.sh build-cases # the test site for single cases, into tests/cases/public/, and its checks (needs Node 22+)
 ./site.sh build-min # the demo and test site built with the oldest Hugo the theme supports
 ./site.sh compare   # how the demo built from your working tree differs from main's
 ./site.sh test      # browser and accessibility tests on the demo's last build (needs Node 22+)
@@ -22,6 +23,8 @@ The oldest Hugo the theme supports is stated in three places, `hugo.toml`'s `[mo
 The build check (`npm run check:build`) builds under a sub-path (`https://example.org/hugo-theme-girder/` by default) and fails on any link, image, script or stylesheet that would break there.
 
 The demo turns on nearly every optional part of the theme. The test site in `tests/minimal/` sets none of the theme's settings, so it's the build with them all off: `./site.sh build-minimal` fails on any warning, and CI checks its build as it does the demo's (`SITE_DIR=tests/minimal npm run check:build`).
+
+`tests/cases/` is a third site, in two languages with their own colors and fonts, for single cases that the demo doesn't have: links and images to files of a page's bundle, or large numbers in a chart's data. `./site.sh build-cases` builds it, and `scripts/check-cases.mjs` checks what each came out as. A fixed template bug gets a case there.
 
 ## Browser tests
 

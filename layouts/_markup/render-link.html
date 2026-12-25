@@ -1,6 +1,7 @@
 {{- /* Links in Markdown content. A page path ("/services/", "design",
        "../about/history.md") becomes that page's URL, so links keep working
-       when the site lives under a sub-path (a GitHub Pages project site).
+       when the site lives under a sub-path (a GitHub Pages project site), and
+       so does the name of a file in the page's bundle ("brochure.pdf").
        Links to other sites open in a new tab, and say so to screen readers. */ -}}
 {{- $u := urls.Parse .Destination -}}
 {{- $href := .Destination -}}
@@ -8,6 +9,11 @@
 {{- if and (not $u.IsAbs) $u.Path -}}
   {{- with .PageInner.GetPage $u.Path -}}
     {{- $href = .RelPermalink -}}
+    {{- with $u.RawQuery }}{{ $href = printf "%s?%s" $href . }}{{ end -}}
+    {{- with $u.Fragment }}{{ $href = printf "%s#%s" $href . }}{{ end -}}
+  {{- else with .PageInner.Resources.Get (strings.TrimPrefix "./" $u.Path) -}}
+    {{- $href = .RelPermalink -}}
+    {{- with $u.RawQuery }}{{ $href = printf "%s?%s" $href . }}{{ end -}}
     {{- with $u.Fragment }}{{ $href = printf "%s#%s" $href . }}{{ end -}}
   {{- else -}}
     {{- $href = partial "girder/helpers/link.html" .Destination -}}
