@@ -4,6 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+## [0.15.1] - 2026-12-25
+
 - Fixed: a Markdown link to a file in the page's bundle (`[Our brochure](brochure.pdf)`) went to the site's root, where there is no such file.
 - Fixed: a Markdown link to a page lost its query (`/search/?q=bridge` went to `/search/`).
 - Fixed: a Markdown image under `static/` (`![](/images/plan.png)`) lost the sub-path of a site that has one, such as a GitHub Pages project site. An image under `assets/` works in Markdown too.
@@ -175,7 +177,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 - First version: boxed layout, hero carousel, three-level navigation, page, section, gallery and contact layouts, dark mode (automatic, with a light/dark/automatic button, and an optional dark-scheme logo and featured image), demo site published to GitHub Pages.
 
-[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.15.0...HEAD
+[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.15.1...HEAD
+[0.15.1]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.15.0...v0.15.1
 [0.15.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.12.0...v0.13.0
