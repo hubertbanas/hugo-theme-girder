@@ -4,6 +4,9 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- **Breaking:** the settings deprecated before 1.0 are gone, and stop the build with the name of what to use instead: `dark_mode` and `dark_mode_toggle` (`color_scheme`, `color_scheme_toggle`), and the home page's `tagline`, `buttons`, `featured`, `cards`, `banner` and `logos` (`blocks`). [Upgrading](docs/upgrading.md) has the steps; a site that builds on 0.15 without warnings needs none.
+- Stylesheet: the tagline, cards, banner and logos blocks' rules are only in it when a page has `blocks`.
+
 ## [0.15.1] - 2026-12-25
 
 - Fixed: a Markdown link to a file in the page's bundle (`[Our brochure](brochure.pdf)`) went to the site's root, where there is no such file.

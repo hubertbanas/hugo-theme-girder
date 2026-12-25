@@ -7,11 +7,11 @@
                on unless false, and only with "auto" (a fixed scheme has
                nothing to pick).
 
-     The 0.1.0 settings still work when color_scheme isn't set: dark_mode =
-     false is color_scheme = "light", and dark_mode_toggle = false is
-     color_scheme_toggle = false.
+     The names these had before 1.0, dark_mode and dark_mode_toggle, stop
+     the build: ignored, a site that turned the dark scheme off would get it
+     back.
 
-     Called with partialCached, so it runs (and warns) once per build. */}}
+     Called with partialCached, so it runs once per build. */}}
 {{ $p := site.Params }}
 {{ $scheme := "auto" }}
 {{ with $p.color_scheme }}
@@ -19,19 +19,15 @@
   {{ if not (in (slice "auto" "light" "dark") $scheme) }}
     {{ errorf "girder: [params] color_scheme is %q; use \"auto\", \"light\" or \"dark\"" . }}
   {{ end }}
-{{ else }}
-  {{ if eq $p.dark_mode false }}
-    {{ $scheme = "light" }}
-  {{ end }}
 {{ end }}
 {{ if isset $p "dark_mode" }}
-  {{ warnf "girder: [params] dark_mode is deprecated; use color_scheme = \"auto\", \"light\" or \"dark\"" }}
+  {{ errorf "girder: [params] dark_mode: use color_scheme instead, since Girder 1.0: \"light\" for dark_mode = false, \"auto\" for true" }}
+{{ end }}
+{{ if isset $p "dark_mode_toggle" }}
+  {{ errorf "girder: [params] dark_mode_toggle: use color_scheme_toggle instead, since Girder 1.0" }}
 {{ end }}
 {{ $toggle := true }}
 {{ if isset $p "color_scheme_toggle" }}
   {{ $toggle = not (eq $p.color_scheme_toggle false) }}
-{{ else if isset $p "dark_mode_toggle" }}
-  {{ $toggle = not (eq $p.dark_mode_toggle false) }}
-  {{ warnf "girder: [params] dark_mode_toggle is deprecated; use color_scheme_toggle" }}
 {{ end }}
 {{ return dict "scheme" $scheme "toggle" (and $toggle (eq $scheme "auto")) }}

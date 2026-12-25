@@ -1,8 +1,8 @@
 // Content blocks (front matter blocks, layouts/_partials/girder/blocks/types/). Each
 // part is in the stylesheet only when a page uses it (main-css.html's
 // feature-* flags), so a site that uses none gets the same stylesheet as
-// before they existed. The home page's tagline, cards, banner and logos
-// keep their styles in _home.scss.
+// before they existed. The tagline, cards, banner and logos have theirs in
+// _home.scss.
 @use 'hugo:vars' as hugo;
 @use 'bands' as *;
 @use 'variables' as *;
@@ -52,12 +52,6 @@
     .page-content & {
       padding-bottom: 0;
     }
-  }
-
-  // The parts' own outer margins are the blocks' gaps now.
-  .block .home-grid,
-  .block .banner-band {
-    margin-bottom: 0;
   }
 
   .block > .page-content {

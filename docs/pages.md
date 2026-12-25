@@ -38,7 +38,7 @@ blocks:
       - { label: CONTACT US, link: /contact/ }
 ```
 
-The older keys `tagline`, `buttons`, `featured`, `cards`, `banner` and `logos` are deprecated: [Upgrading](upgrading.md) shows how to move them into `blocks`.
+The keys `tagline`, `buttons`, `featured`, `cards`, `banner` and `logos` were removed in 1.0: [Upgrading](upgrading.md) shows how to move them into `blocks`.
 
 ## Any page
 
