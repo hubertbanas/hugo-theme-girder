@@ -1,0 +1,19 @@
+{{- /* Images in Markdown content, served as they are. A file in the page's
+       bundle ("photo.jpg") or under assets/ becomes its URL; a path from the
+       site's root ("/images/photo.jpg", a file under static/) gets the site's
+       sub-path, if it has one (a GitHub Pages project site). Anything else
+       is used as given. */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $src := .Destination -}}
+{{- if and (not $u.IsAbs) (not $u.Host) $u.Path -}}
+  {{- $path := strings.TrimPrefix "./" $u.Path -}}
+  {{- with or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
+    {{- $src = .RelPermalink -}}
+    {{- with $u.RawQuery }}{{ $src = printf "%s?%s" $src . }}{{ end -}}
+    {{- with $u.Fragment }}{{ $src = printf "%s#%s" $src . }}{{ end -}}
+  {{- else -}}
+    {{- if hasPrefix $src "/" }}{{ $src = strings.TrimPrefix "/" $src | relURL }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+<img src="{{ $src | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ range $name, $value := .Attributes }}{{ if $value }}{{ printf " %s=%q" $name (string $value | htmlEscape) | safeHTMLAttr }}{{ end }}{{ end }}>
+{{- /* chomp trailing newline */ -}}

@@ -112,7 +112,11 @@
 {{ $options := dict "transpiler" "dartsass" "vars" $vars "outputStyle" "compressed" "targetPath" "css/main.css" }}
 {{ $css := resources.Get "scss/main.scss" | css.Sass $options }}
 {{ with partial "girder/head/site-fonts.html" . }}
-  {{ $css = slice $css (resources.FromString "css/site-fonts.css" .) | resources.Concat "css/main.css" }}
+  {{/* Hugo keeps one joined file for each name, so each language gets its
+       own: their colors and fonts can differ. */}}
+  {{ $target := "css/main.css" }}
+  {{ if hugo.IsMultilingual }}{{ $target = printf "css/main.%s.css" site.Language.Lang }}{{ end }}
+  {{ $css = slice $css (resources.FromString "css/site-fonts.css" .) | resources.Concat $target }}
 {{ end }}
 {{ $css = $css | resources.Fingerprint }}
 {{ return $css }}

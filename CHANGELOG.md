@@ -4,6 +4,17 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Fixed: a Markdown link to a file in the page's bundle (`[Our brochure](brochure.pdf)`) went to the site's root, where there is no such file.
+- Fixed: a Markdown link to a page lost its query (`/search/?q=bridge` went to `/search/`).
+- Fixed: a Markdown image under `static/` (`![](/images/plan.png)`) lost the sub-path of a site that has one, such as a GitHub Pages project site. An image under `assets/` works in Markdown too.
+- Fixed: on a site whose languages each have font files of their own (`[params.fonts]`), every language got the first one's fonts and colors.
+- Fixed: a chart stopped the build on a number of a million or more in a JSON file, or with decimals in front matter (`1500000.5`).
+- Fixed: `<html lang>` is the site's `locale` when it's set, as in the `hreflang` links, not only the language's code: a site with just `locale = "de-DE"` said it was in English.
+- Fixed: a download on another site opens in a new tab, and says so, as other links do.
+- Fixed: the search page tries its index again after it failed to load, and shows a query with `$&` in it as typed.
+- Docs: [Customizing](docs/customizing.md) lists the color and font variables meant for a site's own styles. Those are the ones that stay the same within 1.x; the theme's others may change.
+- Development: a test site for single cases (`tests/cases/`, `./site.sh build-cases`), built and checked in CI, and with the minimum Hugo.
+
 ## [0.15.0] - 2026-12-24
 
 - Deprecated: `tagline`, `buttons`, `featured`, `cards`, `banner` and `logos` at the top level of the home page's front matter still work, with a build warning, and will be gone in 1.0. The same parts are blocks: [Upgrading](docs/upgrading.md) shows the move, after which the page looks the same. The demo's home pages use `blocks` now.

@@ -6,6 +6,13 @@
 {{ $s := "" }}
 {{ if in (slice "int" "int64" "uint64" "float64") (printf "%T" .) }}
   {{ $s = printf "%v" . }}
+  {{/* A float of a million or more (every number in a JSON file is one), or a
+       very small one, prints as 1.5e+06: written out, with the decimals its
+       digits need. */}}
+  {{ with findRESubmatch `^[0-9]+(?:\.([0-9]+))?e([+-][0-9]+)$` $s 1 }}
+    {{ $places := int (math.Max 0 (sub (len (index . 0 1)) (int (strings.TrimPrefix "+" (index . 0 2))))) }}
+    {{ $s = printf (printf "%%.%df" $places) $ }}
+  {{ end }}
 {{ else if eq (printf "%T" .) "string" }}
   {{ $s = replace (replace (trim . " ") "," "") " " "" }}
 {{ end }}
