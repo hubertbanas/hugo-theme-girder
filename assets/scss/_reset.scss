@@ -17,6 +17,8 @@ html {
 body {
   margin: 0;
   font-size: 14px;
+  // A word too long for its line breaks rather than widen the page.
+  overflow-wrap: break-word;
 }
 
 [hidden] {

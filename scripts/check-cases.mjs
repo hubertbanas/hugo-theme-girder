@@ -56,6 +56,17 @@ for (const [name, key] of [
   );
 }
 check(
+  'a card without a link has no link, and its picture none',
+  pictures.includes('page-box__title>Unlinked card<') &&
+    pictures.includes('<span class=page-box__picture>'),
+);
+check(
+  "an icon in a block's text brings its style",
+  (await read(/<link rel=stylesheet href=([^\s>]+)/.exec(pictures)[1].slice(base.length))).includes(
+    '.icon-inline',
+  ),
+);
+check(
   "a slide's image beside the home page",
   new RegExp(`<img src=${base}slide\\.[0-9a-f]+\\.svg`).test(await read('index.html')),
 );
@@ -64,6 +75,7 @@ check(
 const log = await read('log/index.html');
 const log2 = await read('log/page/2/index.html');
 check('a dated post shows its date', log.includes('datetime=2026-01-02'));
+check('a list of authors is joined', log.includes('By Ann, Bob<'));
 check('an undated post is on the second page', log2.includes('Undated post'));
 for (const [name, html] of [
   ['its card', log2],
@@ -77,6 +89,10 @@ check("a blog's second page says so", log2.includes('<title>Log – Page 2 – C
 const notFound = await read('404.html');
 check("the 404 page's title is the theme's", notFound.includes('<title>Page not found – Cases<'));
 check('no menu, no menu button or bar', !/navbar__toggle|<nav class=navbar/.test(log));
+check(
+  'a menu entry with no page is a heading that takes focus, not a link',
+  (await read('de/index.html')).includes('<a tabindex=0 class=navbar__link>Heading<'),
+);
 check(
   'a .ttf font is preloaded as one',
   /<link rel=preload href=[^ ]+\.ttf as=font type=font\/ttf/.test(await read('de/index.html')),

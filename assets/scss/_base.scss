@@ -179,6 +179,20 @@ main:focus {
   }
 }
 
+// Pictures, videos and embedded pages in Markdown text are never wider than
+// the column. In :where, so any other rule for a picture wins. Not the
+// gallery's rows, whose height attribute sets the photos' height.
+:where(.page-content, .blank-page__content, .footer-columns)
+  img:where(:not(.gallery-row__item img)),
+:where(.page-content, .blank-page__content, .footer-columns) video {
+  max-width: 100%;
+  height: auto;
+}
+
+:where(.page-content, .blank-page__content, .footer-columns) iframe {
+  max-width: 100%;
+}
+
 .page-content {
   padding: 0 0 60px;
   color: $color-muted;
@@ -203,9 +217,10 @@ main:focus {
   }
 
   // Links in running text are underlined, so they don't rely on color.
-  p a,
-  li a,
-  td a {
+  // Not a button, which can be in a block's text too.
+  p a:where(:not(.btn)),
+  li a:where(:not(.btn)),
+  td a:where(:not(.btn)) {
     text-decoration: underline;
   }
 
@@ -214,6 +229,7 @@ main:focus {
   > .container > p:first-child,
   > .container > ul:first-child,
   > .container > h2:first-child,
+  > .container > #{$text-starts}:first-child,
   > .container > .prose-with-photo:first-child {
     margin-top: 60px;
   }

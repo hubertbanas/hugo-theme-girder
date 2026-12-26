@@ -9,6 +9,9 @@ blocks:
     featured: { heading: Featured, image: featured.svg }
     cards:
       - { title: Card, text: A card., link: /files/, image: card.svg }
+      - { title: Unlinked card, text: No link., image: card.svg }
+  - type: text
+    text: 'Call us {{< icon "telephone" >}} now.'
   - type: logos
     logos:
       - { name: A logo, image: logo.svg, width: 40, height: 30 }

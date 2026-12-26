@@ -59,6 +59,14 @@
       var open = submenu.classList.toggle('is-open');
       caret.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
+    // A heading with no page of its own does what the button beside it does
+    // (phones only: on desktop there's no button, and it opens by itself).
+    var heading = caret.parentElement.querySelector(':scope > a:not([href])');
+    if (heading) {
+      heading.addEventListener('click', function () {
+        if (caret.offsetParent) caret.click();
+      });
+    }
   });
 
   // Escape closes a dropdown opened by hover or keyboard focus (WCAG 1.4.13).
