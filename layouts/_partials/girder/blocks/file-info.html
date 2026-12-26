@@ -1,17 +1,21 @@
 {{- /* A file to download, found from its path: a file in the page's bundle,
-       one under assets/ (published with a hash in its name), or any other
-       path or URL as it is. Params: page, file. Returns {url, name, type
+       one under assets/, or any other path or URL as it is. Params: page, file. Returns {url, name, type
        ("PDF"), size ("1.2 MB", or "" when unknown: a path under static/ or
        another site's file)}. */ -}}
 {{- $file := .file | default "" -}}
 {{- if not $file }}{{ errorf "%s: a download needs a file" .page.Path }}{{ end -}}
-{{- $url := partial "girder/helpers/link.html" $file -}}
+{{- $url := "" -}}
+{{- $name := "" -}}
 {{- $bytes := 0 -}}
 {{- with or (.page.Resources.Get $file) (resources.Get $file) -}}
   {{- $url = .RelPermalink -}}
+  {{- /* As it's called, so a # in the name stays part of it. */ -}}
+  {{- $name = path.Base $file -}}
   {{- $bytes = len .Content -}}
+{{- else -}}
+  {{- $url = partial "girder/helpers/link.html" $file -}}
+  {{- $name = path.Base (urls.Parse $file).Path -}}
 {{- end -}}
-{{- $name := path.Base (urls.Parse $file).Path -}}
 {{- $type := strings.TrimPrefix "." (path.Ext $name) | upper -}}
 {{- $size := "" -}}
 {{- if ge $bytes 1048576 -}}

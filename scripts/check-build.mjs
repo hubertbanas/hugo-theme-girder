@@ -116,13 +116,13 @@ for (const file of files.filter((f) => f.endsWith('.html'))) {
       for (const value of values.map((v) => v.trim().split(/\s+/)[0])) {
         const isLink = tag === 'a' || /\srel="?(canonical|alternate)/.test(element);
         if (value.startsWith(SITE)) continue;
-        if (/^(https?:|mailto:|tel:|sms:|#)/.test(value)) {
+        if (/^((https?:)?\/\/|mailto:|tel:|sms:|#)/.test(value)) {
           if (!isLink)
             problems.push(`${file}: <${tag} ${attr}="${value}"> loads from another host`);
           continue;
         }
         references++;
-        if (!value.startsWith('/') || value.startsWith('//')) {
+        if (!value.startsWith('/')) {
           problems.push(`${file}: <${tag} ${attr}="${value}"> is not a path from the site's root`);
         } else if (!(await resolves(value))) {
           problems.push(`${file}: <${tag} ${attr}="${value}"> doesn't exist under ${BASE_PATH}`);

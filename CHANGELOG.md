@@ -44,6 +44,15 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 - Fixed: a chart label or series written as a plain number, such as a year (`label: 2024`), was read out by screen readers as `%!s(int=2024)`.
 - Fixed: a chart label of `0` stopped the build, as if it were missing.
 - Fixed: a project's detail without a `value` left a comment in the page and a warning in the build. It's empty now.
+- Fixed: the titles in a section's list of pages (`list_pages`) had the rule and bar of a heading in the text, above each entry's own rule, and more space than meant.
+- Fixed: a `cards` block on a page other than the home page had its titles lower than their pictures, and a rule under the featured heading.
+- Fixed: a `tagline` block that isn't at the top of the home page touched what's above it.
+- Fixed: in a `features` block, an item without an icon was set in 15px from the edge.
+- Fixed: the buttons of `tagline` and `cta` blocks were 5px off on a site that also uses the `button` shortcode.
+- Fixed: a Markdown link to another site without its `https:` (`//example.com/about/`) went to this site's own page at that path, if it had one. Such links open in a new tab now, as others to other sites do.
+- Fixed: a download with a `#` in its file name lost the rest of its name, and its type.
+- Fixed: a photo caption with a `<` in it could lose text in the photo viewer, which took it as HTML.
+- Fixed: a chart's `highlight` written as a number, such as a year, didn't match the same label in a CSV file, and stopped the build.
 - No deprecation warning from Dart Sass 1.95 or later on a site with a right-to-left language.
 
 ## [0.15.2] - 2026-12-26

@@ -27,4 +27,7 @@ charts:
   - title: Thousands
     data:
       - { label: Text, value: '12,500' }
+  - title: Years
+    data_file: years.csv
+    highlight: 2024
 ---

@@ -7,7 +7,8 @@
        address. */ -}}
 {{- $u := urls.Parse .dest -}}
 {{- $href := .dest -}}
-{{- if and (not $u.IsAbs) $u.Path -}}
+{{- /* //example.com/about/ is another site's page, not this one's. */ -}}
+{{- if and (not $u.IsAbs) (not $u.Host) $u.Path -}}
   {{- with or (.page.GetPage $u.Path) (.page.Resources.Get (strings.TrimPrefix "./" $u.Path)) -}}
     {{- $href = .RelPermalink -}}
     {{- with $u.RawQuery }}{{ $href = printf "%s?%s" $href . }}{{ end -}}
