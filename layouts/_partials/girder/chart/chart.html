@@ -257,7 +257,10 @@
   {{ if $hides }}{{ $table = "closed" }}{{ end }}
 {{ end }}
 
+{{/* A bar or column over max stops at full length; a line would leave the
+     chart, so its scale goes up to its largest value at least. */}}
 {{ $scale := float ($c.max | default $max) }}
+{{ if eq $type "line" }}{{ $scale = math.Max $scale $max }}{{ end }}
 {{ if le $scale 0 }}{{ $scale = 1.0 }}{{ end }}
 
 {{ $ctx := dict

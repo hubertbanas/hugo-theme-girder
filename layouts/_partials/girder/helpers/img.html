@@ -25,12 +25,13 @@
 {{ if eq $img.MediaType.SubType "svg" }}
   <img src="{{ ($img | resources.Fingerprint).RelPermalink }}"{{ with .width }} width="{{ . }}"{{ end }}{{ with .height }} height="{{ . }}"{{ end }}{{ with .class }} class="{{ . }}"{{ end }} alt="{{ .alt | default "" }}"{{ if .eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }}>
 {{ else }}
-  {{ $w := int (.width | default $img.Width) }}
-  {{ $ratio := div (float $img.Height) $img.Width }}
-  {{ $maxW := $img.Width }}
+  {{ $own := partial "girder/helpers/oriented.html" (dict "image" $img) }}
+  {{ $w := int (.width | default $own.width) }}
+  {{ $ratio := div (float $own.height) $own.width }}
+  {{ $maxW := $own.width }}
   {{ with .height }}
     {{ $ratio = div (float .) $w }}
-    {{ $maxW = int (math.Min $img.Width (math.Floor (div $img.Height $ratio))) }}
+    {{ $maxW = int (math.Min $own.width (math.Floor (div $own.height $ratio))) }}
   {{ end }}
 
   {{ $candidates := .widths | default (slice $w (mul 2 $w)) }}
@@ -43,12 +44,9 @@
   {{ $srcset := slice }}
   {{ $src := "" }}
   {{ range $widths }}
-    {{ $r := "" }}
-    {{ if $.height }}
-      {{ $r = $img.Fill (printf "%dx%d webp q80" . (int (math.Round (mul . $ratio)))) }}
-    {{ else }}
-      {{ $r = $img.Resize (printf "%dx webp q80" .) }}
-    {{ end }}
+    {{ $spec := printf "resize %dx webp q80" . }}
+    {{ if $.height }}{{ $spec = printf "fill %dx%d webp q80" . (int (math.Round (mul . $ratio))) }}{{ end }}
+    {{ $r := (partial "girder/helpers/oriented.html" (dict "image" $img "spec" $spec)).image }}
     {{ $srcset = $srcset | append (printf "%s %dw" $r.RelPermalink $r.Width) }}
     {{/* src (for anything ignoring srcset): the 1x size */}}
     {{ if or (not $src) (le $r.Width $w) }}{{ $src = $r }}{{ end }}

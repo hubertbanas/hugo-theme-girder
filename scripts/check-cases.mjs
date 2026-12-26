@@ -76,6 +76,24 @@ for (const value of ['1,500,000<', '1,500,000.5<', '12,345,678.9<', '2,000,000.0
   check(`a chart prints ${value.slice(0, -1)}`, numbers.includes(value));
 }
 
+check(
+  "a line chart's scale prints every decimal of its steps",
+  ['0.00', '0.25', '0.50', '0.75', '1.00'].every((tick) => numbers.includes(`>${tick}</text>`)),
+);
+check('a line over its max stays on the chart', !/points=[^>]*,-/.test(numbers));
+check('a value can have thousands separators', numbers.includes('Text: 12,500'));
+check(
+  "a favicon with a slash in front keeps the site's sub-path",
+  files.includes(`<link rel=icon href=${base}images/static.svg`),
+);
+
+// A phone photo (400 x 200, EXIF orientation 6: to be turned to 200 x 400).
+const turned = await read('turned/index.html');
+check(
+  'a phone photo is turned as its EXIF says, and its shape with it',
+  /<img src=[^ ]+turned\/phone_hu_[0-9a-f]+\.webp width=200 height=400/.test(turned),
+);
+
 // Pictures in a page's own bundle, wherever its front matter names one.
 const pictures = await read('pictures/index.html');
 for (const [name, key] of [

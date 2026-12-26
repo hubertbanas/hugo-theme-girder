@@ -11,12 +11,13 @@
 <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}: {{ $.Title }}" href="{{ .Permalink }}">{{ end }}{{ end }}{{ if .IsTranslated }}{{ range .AllTranslations }}
 <link rel="alternate" hreflang="{{ (partial "girder/helpers/language.html" .Language).code }}" href="{{ .Permalink }}">{{ end }}{{ end }}
 {{ partial "girder/head/share-meta.html" . -}}
-{{/* Icons from the site's static/ folder ([params] favicon, apple_touch_icon). */}}
+{{/* Icons from the site's static/ folder ([params] favicon, apple_touch_icon),
+     with or without a slash in front (link.html adds the site's sub-path). */}}
 {{ with site.Params.favicon }}
-<link rel="icon" href="{{ . | relURL }}"{{ if strings.HasSuffix . ".svg" }} type="image/svg+xml"{{ end }}>
+<link rel="icon" href="{{ partial "girder/helpers/link.html" . }}"{{ if strings.HasSuffix . ".svg" }} type="image/svg+xml"{{ end }}>
 {{ end }}
 {{ with site.Params.apple_touch_icon }}
-<link rel="apple-touch-icon" href="{{ . | relURL }}">
+<link rel="apple-touch-icon" href="{{ partial "girder/helpers/link.html" . }}">
 {{ end }}
 
 {{/* The web fonts are declared in assets/scss/_fonts.scss (and the site's

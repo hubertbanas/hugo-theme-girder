@@ -1,5 +1,6 @@
 {{/* One chart value, from front matter (a number) or a data file (text,
-     which may have thousands separators: "12,500"). Returns a dict: ok
+     which may have thousands separators: "12,500"; a comma anywhere else,
+     as in "1,5", isn't a number). Returns a dict: ok
      (whether it's a number of 0 or more), n (as a float) and decimals (how
      many it was written with). */}}
 {{ $out := dict "ok" false "n" 0.0 "decimals" 0 }}
@@ -14,7 +15,8 @@
     {{ $s = printf (printf "%%.%df" $places) $ }}
   {{ end }}
 {{ else if eq (printf "%T" .) "string" }}
-  {{ $s = replace (replace (trim . " ") "," "") " " "" }}
+  {{ $s = replace . " " "" }}
+  {{ if findRE `^[0-9]{1,3}(,[0-9]{2,3})*,[0-9]{3}(\.|$)` $s 1 }}{{ $s = replace $s "," "" }}{{ end }}
 {{ end }}
 {{ if findRE `^[0-9]+(\.[0-9]+)?$` $s 1 }}
   {{ $decimals := 0 }}

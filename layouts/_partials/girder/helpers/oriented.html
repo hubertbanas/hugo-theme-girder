@@ -1,0 +1,21 @@
+{{- /* A photo as it's meant to be seen. A phone saves a photo as its sensor
+       took it, with a note (EXIF orientation) of how to turn it; a resized
+       copy has no such note, so the turn has to be made. Params: image (a
+       resource that isn't an SVG), and spec, how to process it ("resize
+       450x webp q80"; optional). Returns a dict: width and height, the
+       photo's own once turned, and image, the processed copy (without a
+       spec, the photo as it is). */ -}}
+{{- $img := .image -}}
+{{- $turn := 0 -}}
+{{- with $img.Meta }}{{ $turn = .Orientation }}{{ end -}}
+{{- $width := $img.Width -}}
+{{- $height := $img.Height -}}
+{{- if ge $turn 5 }}{{ $width = $img.Height }}{{ $height = $img.Width }}{{ end -}}
+{{- with .spec -}}
+  {{- if gt $turn 1 -}}
+    {{- $img = $img | images.Filter images.AutoOrient (images.Process .) -}}
+  {{- else -}}
+    {{- $img = $img.Process . -}}
+  {{- end -}}
+{{- end -}}
+{{- return dict "width" $width "height" $height "image" $img -}}
