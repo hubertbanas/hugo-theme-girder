@@ -1,0 +1,7 @@
+{{- /* A link's address, trusted as it is. Without this, Go's templates let
+       through only http:, https: and mailto:, and put "#ZgotmplZ" in place
+       of a tel: or sms: link. The schemes that Hugo's own link render hook
+       blocks (javascript: and the like) are left to that check, which blocks
+       them. Returns the address. */ -}}
+{{- $blocked := slice "javascript" "vbscript" "data" "file" -}}
+{{- return (cond (in $blocked (lower (urls.Parse .).Scheme)) . (safeURL .)) -}}

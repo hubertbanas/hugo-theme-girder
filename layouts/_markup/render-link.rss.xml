@@ -1,0 +1,5 @@
+{{- /* Links in a feed: as on the page (render-link.html), without the text
+       for screen readers, which a feed reader would show to everyone, since
+       it doesn't have the theme's styles. */ -}}
+<a href="{{ partial "girder/helpers/markdown-link.html" (dict "page" .PageInner "dest" .Destination) }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /* chomp trailing newline */ -}}

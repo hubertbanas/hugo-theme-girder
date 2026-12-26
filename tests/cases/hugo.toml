@@ -12,6 +12,14 @@ disableKinds = ["taxonomy", "term"]
 theme = "hugo-theme-girder"
 themesDir = "../../.."
 
+# Phone links, which Go's templates don't trust on their own.
+[[params.social]]
+  name = "Phone"
+  url = "tel:5550104"
+[[params.header_info]]
+  title = "Text us"
+  link = "sms:5550105"
+
 # Two languages, each with colors and a font file of its own; one with a
 # locale, one without.
 [languages.en]
@@ -34,6 +42,9 @@ themesDir = "../../.."
     name = "Start"
     pageRef = "/"
     parent = "heading"
+  [[languages.de.menus.main]]
+    name = "Anruf"
+    url = "tel:5550103"
   [[languages.de.params.fonts.files]]
     family = "Second Font"
     file = "vendor/fonts/montserrat/montserrat-latin.woff2"

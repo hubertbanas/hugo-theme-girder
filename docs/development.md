@@ -20,7 +20,7 @@ Another port: `PORT=1314 ./site.sh start`, or `PORT=1314` in a `.env` file. With
 
 The oldest Hugo the theme supports is stated in three places, `hugo.toml`'s `[module.hugoVersion] min`, `theme.toml`'s `min_version` and the README's Requirements, and `npm run check` fails unless they agree. `./site.sh build-min` builds the demo and the test site with Hugo's image for that version, and fails on any error or warning: raise the minimum, in all three, when the theme starts using something newer.
 
-The build check (`npm run check:build`) builds under a sub-path (`https://example.org/hugo-theme-girder/` by default) and fails on any link, image, script or stylesheet that would break there.
+The build check (`npm run check:build`) builds under a sub-path (`https://example.org/hugo-theme-girder/` by default) and fails on any link, image, script or stylesheet that would break there, and on anything [Hugo's site audit](https://gohugo.io/troubleshooting/audit/) looks for, such as an address the templates refused to write (`#ZgotmplZ`).
 
 The demo turns on nearly every optional part of the theme. The test site in `tests/minimal/` sets none of the theme's settings, so it's the build with them all off: `./site.sh build-minimal` fails on any warning, and CI checks its build as it does the demo's (`SITE_DIR=tests/minimal npm run check:build`).
 

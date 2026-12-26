@@ -1,0 +1,19 @@
+{{- /* Where a Markdown link goes, for the link render hooks
+       (_markup/render-link.html, and render-link.rss.xml in feeds). A page
+       path ("/services/", "design", "../about/history.md") becomes that
+       page's URL, so links keep working when the site lives under a sub-path
+       (a GitHub Pages project site), and so does the name of a file in the
+       page's bundle ("brochure.pdf"). Params: page, dest. Returns the
+       address. */ -}}
+{{- $u := urls.Parse .dest -}}
+{{- $href := .dest -}}
+{{- if and (not $u.IsAbs) $u.Path -}}
+  {{- with or (.page.GetPage $u.Path) (.page.Resources.Get (strings.TrimPrefix "./" $u.Path)) -}}
+    {{- $href = .RelPermalink -}}
+    {{- with $u.RawQuery }}{{ $href = printf "%s?%s" $href . }}{{ end -}}
+    {{- with $u.Fragment }}{{ $href = printf "%s#%s" $href . }}{{ end -}}
+  {{- else -}}
+    {{- $href = partial "girder/helpers/link.html" .dest -}}
+  {{- end -}}
+{{- end -}}
+{{- return partial "girder/helpers/safe-url.html" $href -}}

@@ -373,6 +373,17 @@
     visibility: visible;
   }
 
+  // One that would cross the window's edge opens towards the other side
+  // (nav.js).
+  .navbar__submenu--flip {
+    @include side(left, auto);
+    @include side(right, 0);
+  }
+
+  .navbar__submenu--nested.navbar__submenu--flip {
+    @include side(right, 100%);
+  }
+
   // Closed with Escape (nav.js): stays shut, even while hovered or focused,
   // until the pointer and focus have left it.
   .navbar__item--dropdown.is-dismissed > .navbar__submenu,

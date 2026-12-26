@@ -9,6 +9,10 @@
 //   of a GitHub Pages project site (/hugo-theme-girder/) fails here,
 // - pages load nothing from other hosts, and have no inline scripts, <style>
 //   elements or event handlers,
+// - no page or feed has what Hugo's site audit looks for
+//   (https://gohugo.io/troubleshooting/audit/): an address the templates
+//   refused to write (#ZgotmplZ), HTML left out of Markdown, an empty value,
+//   or a piece of a shortcode,
 // - no file is over GitHub Pages' 100 MiB limit for one file.
 // Run after a build with the same baseURL:
 //   SITE_URL=https://example.org/hugo-theme-girder/ npm run check:build
@@ -72,6 +76,10 @@ for (const file of files.filter((f) => /\.(html|xml|txt)$/.test(f))) {
   if (/\/\/(localhost|127\.0\.0\.1)[:/]/.test(await read(file))) {
     problems.push(`${file}: links to localhost`);
   }
+  const found = /ZgotmplZ|<!-- raw HTML omitted -->|\((<|&lt;)nil(>|&gt;)\)|%!\w?\(|hahahugo/i.exec(
+    await read(file),
+  );
+  if (found) problems.push(`${file}: "${found[0]}" (Hugo's site audit)`);
 }
 
 for (const [, loc] of (await read('sitemap.xml').catch(() => '')).matchAll(
@@ -106,7 +114,7 @@ for (const file of files.filter((f) => f.endsWith('.html'))) {
       for (const value of values.map((v) => v.trim().split(/\s+/)[0])) {
         const isLink = tag === 'a' || /\srel="?(canonical|alternate)/.test(element);
         if (value.startsWith(SITE)) continue;
-        if (/^(https?:|mailto:|tel:|#)/.test(value)) {
+        if (/^(https?:|mailto:|tel:|sms:|#)/.test(value)) {
           if (!isLink)
             problems.push(`${file}: <${tag} ${attr}="${value}"> loads from another host`);
           continue;

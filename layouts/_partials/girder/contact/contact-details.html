@@ -7,7 +7,7 @@
   {{- end }}
   {{- with .phones }}
 <p>
-    {{- range $i, $phone := . }}{{ if $i }}<br>{{ end }}{{ .label }}: {{ partial "girder/contact/phone.html" . }}{{ end -}}
+    {{- range $i, $phone := . }}{{ if $i }}<br>{{ end }}{{ with .label }}{{ . }}: {{ end }}{{ partial "girder/contact/phone.html" . }}{{ end -}}
 </p>
   {{- end }}
   {{- with .email }}
