@@ -26,6 +26,14 @@ themesDir = "../../.."
   locale = "de-DE"
   [languages.de.params.colors]
     primary = "#445566"
+  # A heading with no page of its own, over an entry with one.
+  [[languages.de.menus.main]]
+    identifier = "heading"
+    name = "Heading"
+  [[languages.de.menus.main]]
+    name = "Start"
+    pageRef = "/"
+    parent = "heading"
   [[languages.de.params.fonts.files]]
     family = "Second Font"
     file = "vendor/fonts/montserrat/montserrat-latin.woff2"

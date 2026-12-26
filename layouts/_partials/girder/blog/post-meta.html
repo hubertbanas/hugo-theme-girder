@@ -8,7 +8,7 @@
   <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
   {{- end }}
   {{- with .Params.author }}
-  <span>{{ T "post_by" (dict "author" .) }}</span>
+  <span>{{ T "post_by" (dict "author" (cond (reflect.IsSlice .) (delimit . ", ") .)) }}</span>
   {{- end }}
   {{- if .Params.reading_time }}
   <span>{{ T "reading_time" .ReadingTime }}</span>

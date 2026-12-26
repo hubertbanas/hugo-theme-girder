@@ -199,6 +199,11 @@
     }
   }
 
+  // A heading over a submenu, with no page of its own.
+  a:not([href]) {
+    cursor: default;
+  }
+
   &__caret {
     display: inline-flex;
     align-items: center;

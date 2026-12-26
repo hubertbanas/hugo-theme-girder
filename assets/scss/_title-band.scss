@@ -87,6 +87,7 @@
   .page-title + .page-content > .container > p:first-child,
   .page-title + .page-content > .container > ul:first-child,
   .page-title + .page-content > .container > h2:first-child,
+  .page-title + .page-content > .container > #{$text-starts}:first-child,
   .page-title + .page-content > .container > .prose-with-photo:first-child,
   .page-title + .page-content > .container > .with-sidebar:first-child {
     margin-top: 30px;

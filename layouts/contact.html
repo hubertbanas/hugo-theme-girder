@@ -3,6 +3,7 @@
 {{ define "main" }}
 {{ partial "girder/page/page-title.html" . }}
 {{ with site.Params.map }}
+  {{ if not (and (isset . "lat") (isset . "lng")) }}{{ errorf "[params.map] needs a lat and a lng" }}{{ end }}
   {{ $leafletCss := partial "girder/assets/asset.html" "vendor/leaflet/leaflet.css" }}
   {{ $leafletJs := partial "girder/assets/asset.html" "vendor/leaflet/leaflet.js" }}
   {{ $tiles := .tiles | default "https://tile.openstreetmap.org/{z}/{x}/{y}.png" }}

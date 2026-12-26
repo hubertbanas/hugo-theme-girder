@@ -35,6 +35,10 @@ Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliqu
 | Elit   | Sed do   |    20 |
 | Tempor | Incidunt |    30 |
 
+## Image
+
+![Steel cables of a suspension bridge](images/pages/bridge-cables.jpg)
+
 ## Code
 
 ```toml

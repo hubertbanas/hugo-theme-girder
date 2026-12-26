@@ -59,7 +59,8 @@
 
     > .container > p:first-child,
     > .container > ul:first-child,
-    > .container > h2:first-child {
+    > .container > h2:first-child,
+    > .container > #{$text-starts}:first-child {
       margin-top: 0;
     }
   }
