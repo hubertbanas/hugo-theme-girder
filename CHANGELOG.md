@@ -37,6 +37,13 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 - Fixed: the scale of a line chart with several series rounded its steps when they were small (0.25 showed as 0.3).
 - Fixed: a line chart's `max` under its largest value drew the line out of the chart. Its scale goes up to the largest value then.
 - Fixed: a chart value in a data file with a decimal comma ("1,5") was read as 15. It stops the build now; "12,500" is still 12500.
+- Fixed: on paper, the title of a page with a `title_image`, and all of a `layout: blank` page with one, was black text over the photo. They print without the photo now.
+- Fixed: a page whose text opens with a code block, a button, a download, a video, a `details` or a `block` shortcode had no space, or less, above it.
+- Fixed: with `title_band: none`, a blog, a post, a project and the search page started 60px below the title instead of 30px, as other pages do.
+- Fixed: a chart's note and legend sat right against the chart, and the numbers in its table were on the left: the page's own text styles replaced the chart's.
+- Fixed: a chart label or series written as a plain number, such as a year (`label: 2024`), was read out by screen readers as `%!s(int=2024)`.
+- Fixed: a chart label of `0` stopped the build, as if it were missing.
+- Fixed: a project's detail without a `value` left a comment in the page and a warning in the build. It's empty now.
 - No deprecation warning from Dart Sass 1.95 or later on a site with a right-to-left language.
 
 ## [0.15.2] - 2026-12-26

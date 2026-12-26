@@ -78,10 +78,9 @@
   }
 
   .blank-page--image {
-    @include photo-behind('blank-page__image');
-
     --color-focus: #{$on-photo};
     color: $on-photo;
+    @include photo-behind('blank-page__image');
 
     .blank-page__title,
     .blank-page__brand a {

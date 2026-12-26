@@ -20,6 +20,10 @@ charts:
     data:
       - { label: X, value: 100 }
       - { label: Y, value: 20 }
+  - title: A label of zero
+    data:
+      - { label: 0, value: 7 }
+      - { label: 1, value: 3 }
   - title: Thousands
     data:
       - { label: Text, value: '12,500' }
