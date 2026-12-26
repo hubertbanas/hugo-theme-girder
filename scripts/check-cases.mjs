@@ -35,6 +35,18 @@ check(
 );
 check('a download here opens in the same tab', files.includes(`notes.txt>Here</a>`));
 
+has('a phone link in Markdown', '<a href=tel:5550100>Call</a>');
+has('a phone link on a button', '<a href=tel:5550101 class=btn');
+has('a phone link on a card', '<a href=tel:5550102>');
+check(
+  'a menu entry can be a phone link',
+  (await read('de/index.html')).includes('<a href=tel:5550103'),
+);
+check(
+  'a social link and a header box can be phone links',
+  /<a href=tel:5550104>/.test(files) && /<a href=sms:5550105 class=header-info__box>/.test(files),
+);
+
 const numbers = await read('numbers/index.html');
 for (const value of ['1,500,000<', '1,500,000.5<', '12,345,678.9<', '2,000,000.0<']) {
   check(`a chart prints ${value.slice(0, -1)}`, numbers.includes(value));
@@ -71,6 +83,11 @@ check(
   new RegExp(`<img src=${base}slide\\.[0-9a-f]+\\.svg`).test(await read('index.html')),
 );
 
+check(
+  'a slide with only a picture has no heading and no caption',
+  !/carousel__(caption|heading)/.test(await read('de/index.html')),
+);
+
 // Pages without a date, and a blog's second page.
 const log = await read('log/index.html');
 const log2 = await read('log/page/2/index.html');
@@ -86,7 +103,22 @@ for (const [name, html] of [
 check("a blog's first page has a plain title", log.includes('<title>Log – Cases</title>'));
 check("a blog's second page says so", log2.includes('<title>Log – Page 2 – Cases</title>'));
 
+// Links to other sites say that they open in a new tab only to screen
+// readers, on the page itself.
+const feed = await read('log/index.xml');
+check('a feed has the posts', feed.includes('https://example.com/'));
+for (const [name, text] of [
+  ['a card', log],
+  ['a feed', feed],
+]) {
+  check(`${name} doesn't say (opens in a new tab)`, !text.includes('opens in a new tab)'));
+}
+
 const notFound = await read('404.html');
+check(
+  "the 404 page's sidebar lists the top pages, not every page",
+  notFound.includes(`<li><a href=${base}log/>`) && !notFound.includes('log/dated/'),
+);
 check("the 404 page's title is the theme's", notFound.includes('<title>Page not found – Cases<'));
 check('no menu, no menu button or bar', !/navbar__toggle|<nav class=navbar/.test(log));
 check(

@@ -9,7 +9,10 @@
   <div class="post-card__body">
     <h2 class="post-card__title"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
     {{ partial "girder/blog/post-meta.html" . }}
-    <p class="post-card__summary">{{ .Description | default (.Summary | plainify | htmlUnescape | truncate 220) }}</p>
+    {{- /* Without the "(opens in a new tab)" that external links say to
+           screen readers. */}}
+    {{- $start := replace (.Summary | plainify | htmlUnescape) (printf " (%s)" (T "new_tab")) "" }}
+    <p class="post-card__summary">{{ .Description | default ($start | truncate 220) }}</p>
   </div>
 </article>
 {{- /* chomp trailing newline */ -}}

@@ -16,4 +16,4 @@
   {{ with $u.RawQuery }}{{ $url = printf "%s?%s" $url . }}{{ end }}
   {{ with $u.Fragment }}{{ $url = printf "%s#%s" $url . }}{{ end }}
 {{ end }}
-{{ return $url }}
+{{ return partial "girder/helpers/safe-url.html" $url }}

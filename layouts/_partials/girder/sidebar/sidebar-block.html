@@ -9,6 +9,8 @@
   {{- if eq $type "section_nav" }}
     {{- $section := $page.CurrentSection }}
     {{- if $section.IsHome }}{{ $section = $page }}{{ end }}
+    {{- /* The 404 page has every page of the site as its own. */}}
+    {{- if eq $page.Kind "404" }}{{ $section = site.Home }}{{ end }}
   <h2 class="sidebar-block__heading">{{ .heading | default $section.LinkTitle }}</h2>
   <nav aria-label="{{ .heading | default $section.LinkTitle }}">
     <ul class="sidebar-nav">

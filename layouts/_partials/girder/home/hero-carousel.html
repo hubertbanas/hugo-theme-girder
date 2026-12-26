@@ -21,16 +21,16 @@
           {{/* Full width up to the 1230px box; the first slide is the page's
                largest image, so it loads at once. */}}
           {{ partial "girder/helpers/img.html" (dict "page" $ "src" $slide.image "alt" ($slide.alt | default "") "class" "carousel__image" "width" 1536 "height" (math.Round (mul 1536 $ratio)) "widths" (slice 480 768 1024 1536 1920) "sizes" "(max-width: 1230px) 100vw, 1230px" "eager" (eq $i 0)) }}
+          {{ if or $slide.kicker $slide.heading $slide.text $slide.buttons }}
           <div class="container">
             <div class="carousel__caption">
               {{ with $slide.kicker }}<div class="carousel__kicker">{{ . }}</div>{{ end }}
-              <h2 class="carousel__heading">
-                {{- with $slide.link }}{{ partial "girder/helpers/anchor.html" (dict "dest" . "content" $slide.heading) }}{{ else }}{{ $slide.heading }}{{ end -}}
-              </h2>{{ with $slide.text }}
+              {{ with $slide.heading }}<h2 class="carousel__heading">{{ partial "girder/helpers/anchor.html" (dict "dest" $slide.link "content" .) }}</h2>{{ end }}{{ with $slide.text }}
               <div class="carousel__text">{{ $.RenderString (dict "display" "block") . }}</div>{{ end }}{{ with $slide.buttons }}
               <div class="carousel__buttons">{{ partial "girder/blocks/buttons.html" (dict "buttons" . "on_band" true "where" $.Path) }}</div>{{ end }}
             </div>
           </div>
+          {{ end }}
         </div>
       {{ end }}
     </div>

@@ -1,23 +1,5 @@
-{{- /* Links in Markdown content. A page path ("/services/", "design",
-       "../about/history.md") becomes that page's URL, so links keep working
-       when the site lives under a sub-path (a GitHub Pages project site), and
-       so does the name of a file in the page's bundle ("brochure.pdf").
-       Links to other sites open in a new tab, and say so to screen readers. */ -}}
-{{- $u := urls.Parse .Destination -}}
-{{- $href := .Destination -}}
+{{- /* Links in Markdown content: the address from markdown-link.html. Links
+       to other sites open in a new tab, and say so to screen readers. */ -}}
 {{- $external := partial "girder/helpers/is-external.html" .Destination -}}
-{{- if and (not $u.IsAbs) $u.Path -}}
-  {{- with .PageInner.GetPage $u.Path -}}
-    {{- $href = .RelPermalink -}}
-    {{- with $u.RawQuery }}{{ $href = printf "%s?%s" $href . }}{{ end -}}
-    {{- with $u.Fragment }}{{ $href = printf "%s#%s" $href . }}{{ end -}}
-  {{- else with .PageInner.Resources.Get (strings.TrimPrefix "./" $u.Path) -}}
-    {{- $href = .RelPermalink -}}
-    {{- with $u.RawQuery }}{{ $href = printf "%s?%s" $href . }}{{ end -}}
-    {{- with $u.Fragment }}{{ $href = printf "%s#%s" $href . }}{{ end -}}
-  {{- else -}}
-    {{- $href = partial "girder/helpers/link.html" .Destination -}}
-  {{- end -}}
-{{- end -}}
-<a href="{{ $href | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .Text }}{{ if $external }}<span class="sr-only"> ({{ T "new_tab" }})</span>{{ end }}</a>
+<a href="{{ partial "girder/helpers/markdown-link.html" (dict "page" .PageInner "dest" .Destination) }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .Text }}{{ if $external }}<span class="sr-only"> ({{ T "new_tab" }})</span>{{ end }}</a>
 {{- /* chomp trailing newline */ -}}
