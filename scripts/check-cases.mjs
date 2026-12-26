@@ -21,6 +21,7 @@ has('a link to a page keeps its query', `href=${base}numbers/?q=a#b`);
 has('a link to a bundle file', `<a href=${base}files/notes.txt>Bundle file</a>`);
 has('a link to a bundle file with ./', `href=${base}files/notes.txt#end`);
 has('a link to a static file', `<a href=${base}images/static.svg>`);
+has('a link to a static file with %, # and a space in its name', `images/50%25%20C%23.svg>`);
 has('an image in the bundle', `<img src=${base}files/photo.svg`);
 has('an image with a space in its name', `<img src=${base}files/site%20plan.svg`);
 has('an image under static/', `<img src=${base}images/static.svg`);
@@ -45,6 +46,29 @@ check(
 check(
   'a social link and a header box can be phone links',
   /<a href=tel:5550104>/.test(files) && /<a href=sms:5550105 class=header-info__box>/.test(files),
+);
+
+const contact = await read('contact/index.html');
+for (const number of ['+442079460018', '5550106;ext=2', '5550107;ext=34', '5550108000;ext=5']) {
+  check(`a phone number dials ${number}`, contact.includes(`<a href=tel:${number}>`));
+}
+check(
+  "an SVG map pin is as tall as Leaflet's, in its own shape",
+  contact.includes('data-pin-width=27 data-pin-height=41'),
+);
+
+const work = await read('work/index.html');
+check(
+  'categories that differ only in a sign have a button each',
+  work.includes('data-category=C>') &&
+    work.includes('data-category=C%23>') &&
+    work.includes('data-categories=C C%23'),
+);
+check(
+  "a button in a project's details brings its style",
+  (await read(/<link rel=stylesheet href=([^\s>]+)/.exec(work)[1].slice(base.length))).includes(
+    '.page-content .btn{',
+  ),
 );
 
 const numbers = await read('numbers/index.html');

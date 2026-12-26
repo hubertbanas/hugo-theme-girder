@@ -240,7 +240,7 @@
   {{ $high := 0 }}
   {{ $low := 0 }}
   {{ range $i, $item := $items }}
-    {{ $longest = math.Max $longest (len (index .texts 0)) }}
+    {{ $longest = math.Max $longest (strings.RuneCount (index .texts 0)) }}
     {{ if gt (index .values 0) (index (index $items $high).values 0) }}{{ $high = $i }}{{ end }}
     {{ if lt (index .values 0) (index (index $items $low).values 0) }}{{ $low = $i }}{{ end }}
   {{ end }}
