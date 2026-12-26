@@ -12,6 +12,10 @@ disableKinds = ["taxonomy", "term"]
 theme = "hugo-theme-girder"
 themesDir = "../../.."
 
+[params]
+  # With a slash in front, under a sub-path.
+  favicon = "/images/static.svg"
+
 # Phone links, which Go's templates don't trust on their own.
 [[params.social]]
   name = "Phone"

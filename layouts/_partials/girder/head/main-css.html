@@ -94,7 +94,11 @@
 {{ if not (in (slice "pattern" "none") $background) }}
   {{ $img := resources.Get $background }}
   {{ if not $img }}{{ errorf "[params] background is pattern, none or a picture under assets/, not %q" $background }}{{ end }}
-  {{ if and (ne $img.MediaType.SubType "svg") (gt $img.Width 1920) }}{{ $img = $img.Resize "1920x webp q75" }}{{ end }}
+  {{ if ne $img.MediaType.SubType "svg" }}
+    {{ if gt (partial "girder/helpers/oriented.html" (dict "image" $img)).width 1920 }}
+      {{ $img = (partial "girder/helpers/oriented.html" (dict "image" $img "spec" "resize 1920x webp q75")).image }}
+    {{ end }}
+  {{ end }}
   {{ $vars = merge $vars (dict "background-image" (css.Quoted ($img | resources.Fingerprint).RelPermalink)) }}
 {{ end }}
 {{ $vars = merge $vars (dict "hero-ratio" (partial "girder/helpers/hero-ratio.html" .)) }}

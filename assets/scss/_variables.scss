@@ -77,7 +77,11 @@ $-rtl: hugo.$feature-rtl == 'true';
 // text-align: left or right.
 @mixin text-align($side) {
   @if $-rtl {
-    text-align: if($side == left, start, end);
+    @if $side == left {
+      text-align: start;
+    } @else {
+      text-align: end;
+    }
   } @else {
     text-align: $side;
   }
