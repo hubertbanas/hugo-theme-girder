@@ -21,7 +21,7 @@
 {{- with $image -}}
   {{- $file := partial "girder/helpers/resource.html" (dict "page" $ "path" . "key" "share image") -}}
   {{- if in (slice "jpeg" "png" "webp") $file.MediaType.SubType -}}
-    {{- $picture = $file.Fill "1200x630 jpg q85" -}}
+    {{- $picture = (partial "girder/helpers/oriented.html" (dict "image" $file "spec" "fill 1200x630 jpg q85")).image -}}
   {{- end -}}
 {{- end }}
 <meta property="og:type" content="website">

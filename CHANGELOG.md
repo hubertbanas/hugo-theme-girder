@@ -29,6 +29,12 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 - Fixed: the shortcodes have their styles when only a project's `details`, a chart's `note` or the `copyright` line uses one.
 - Fixed: on the projects page, categories that differ only in a sign or in capitals ("C" and "C#") showed each other's projects.
 - Fixed: a chart left out some values it had room for, when they had a "€" or another character outside ASCII.
+- Fixed: a phone photo lay on its side in every resized picture (a gallery's thumbnails, a photo beside the text, a card, the sharing preview): its EXIF orientation is applied now.
+- Fixed: a `favicon` or `apple_touch_icon` with a slash in front (`/favicon.svg`) lost the sub-path of a site that has one.
+- Fixed: the scale of a line chart with several series rounded its steps when they were small (0.25 showed as 0.3).
+- Fixed: a line chart's `max` under its largest value drew the line out of the chart. Its scale goes up to the largest value then.
+- Fixed: a chart value in a data file with a decimal comma ("1,5") was read as 15. It stops the build now; "12,500" is still 12500.
+- No deprecation warning from Dart Sass 1.95 or later on a site with a right-to-left language.
 
 ## [0.15.2] - 2026-12-26
 

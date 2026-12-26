@@ -31,8 +31,9 @@
   {{ else if le $normal 5 }}{{ $step = mul $magnitude 5 }}
   {{ end }}
   {{ $top = mul $step (math.Ceil (sub (div $top $step) 0.000001)) }}
-  {{ if lt $step 1 }}{{ $tickDecimals = cond (lt (mul $step 10) 1) 2 1 }}{{ end }}
-  {{ if eq $step 2.5 }}{{ $tickDecimals = 1 }}{{ end }}
+  {{/* As many decimals as the step has: 0.25 has two, 0.002 three. */}}
+  {{ $text := strings.TrimRight "0" (printf "%.10f" $step) }}
+  {{ $tickDecimals = len (index (split $text ".") 1) }}
   {{ range seq 0 (int (math.Round (div $top $step))) }}
     {{ $ticks = $ticks | append (mul $step .) }}
   {{ end }}
