@@ -4,6 +4,9 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- **Breaking:** the settings deprecated before 1.0 are gone, and stop the build with the name of what to use instead: `dark_mode` and `dark_mode_toggle` (`color_scheme`, `color_scheme_toggle`), and the home page's `tagline`, `buttons`, `featured`, `cards`, `banner` and `logos` (`blocks`). [Upgrading](docs/upgrading.md) has the steps; a site that builds on 0.15 without warnings needs none.
+- Stylesheet: the tagline, cards, banner and logos blocks' rules are only in it when a page has `blocks`.
+
 ## [0.15.2] - 2026-12-26
 
 - Fixed: a picture in the page's own bundle works wherever front matter names one: `image`, `logo_image`, `figures`, `slides`, and the `cards` and `logos` blocks. They only looked under `assets/`, and stopped the build. With the same path in both places, the page's own file is used.
