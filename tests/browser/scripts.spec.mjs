@@ -47,6 +47,27 @@ test.describe('menu', () => {
     await expect(services).toBeFocused();
   });
 
+  test('desktop: a submenu at the edge opens to the other side', async ({ page }, testInfo) => {
+    test.skip(isPhone(testInfo));
+    await page.setViewportSize({ width: 992, height: 800 });
+    await page.goto('');
+    // The demo's third level is in the middle of the menu: move it to the end.
+    await page.evaluate(() => {
+      const menu = document.getElementById('primary-menu');
+      menu.append(menu.querySelector('.navbar__subitem--dropdown').closest('.navbar__item'));
+      window.dispatchEvent(new Event('resize'));
+    });
+    const extra = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(extra).toBe(0);
+    await page.locator('#primary-menu').getByRole('link', { name: 'About' }).hover();
+    await page.locator('#primary-menu').getByRole('link', { name: 'Offices' }).hover();
+    await expect(
+      page.locator('#primary-menu').getByRole('link', { name: 'North Office' }),
+    ).toBeInViewport({ ratio: 1 });
+  });
+
   test('desktop: it stays in view as the page scrolls', async ({ page }, testInfo) => {
     test.skip(isPhone(testInfo));
     await page.goto('');

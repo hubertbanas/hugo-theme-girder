@@ -13,6 +13,13 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 - Fixed: a card without a `link` linked to the home page. It isn't a link now.
 - Fixed: the `button`, `icon` and `download` shortcodes have their styles when only front matter uses them, such as a block's text, and a button there isn't underlined.
 - Fixed: a post's `author` can be a list; it showed as `[Ann Bob]`.
+- Fixed: a `tel:` or `sms:` link in front matter or the site's settings (a header box, a menu entry, a social link, a button, a card) went nowhere: its address came out as `#ZgotmplZ`. Only the numbers in `[params.contact]` and links in Markdown worked.
+- Fixed: on small desktop windows and tablets on their side (992px and a little wider), a third-level menu under one of the last entries made every page scroll sideways, and opened partly off the page. A submenu that doesn't fit opens towards the other side now.
+- Fixed: a post's card without a `description`, and a blog's feed, showed the "(opens in a new tab)" meant for screen readers after each link to another site.
+- Fixed: on a site whose languages each have a domain of their own (a `baseURL` for each), the top bar's language links stayed on the same domain.
+- Fixed: with a sidebar on every page (in the home page's `cascade`), the 404 page's listed every page of the site. It lists the home page and the top pages now.
+- Fixed: a slide with only a picture had an empty heading, and an empty caption box over it; and a phone number without a `label` started with a colon.
+- A `javascript:` link in Markdown is blocked, as Hugo's own link template does.
 - Fixed: a page whose text opens with a numbered list, a quote, a table, a figure, code or a heading other than an `h2` had no space above it.
 
 ## [0.15.2] - 2026-12-26

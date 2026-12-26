@@ -111,6 +111,38 @@
     });
   });
 
+  // Desktop: a submenu that would cross the window's edge, such as a third
+  // level under one of the last entries, opens towards the other side
+  // instead. Hidden ones count too: they'd make the page scroll sideways.
+  // Outer submenus come first in the document, so an inner one is measured
+  // where it will be.
+  var submenus = document.querySelectorAll('#primary-menu .navbar__submenu');
+  var desktop = window.matchMedia('(min-width: 992px)');
+
+  function crossesEdge(submenu) {
+    var box = submenu.getBoundingClientRect();
+    return box.left < 0 || box.right > document.documentElement.clientWidth;
+  }
+
+  function placeSubmenus() {
+    submenus.forEach(function (submenu) {
+      submenu.classList.remove('navbar__submenu--flip');
+    });
+    if (!desktop.matches) return;
+    submenus.forEach(function (submenu) {
+      if (!crossesEdge(submenu)) return;
+      submenu.classList.add('navbar__submenu--flip');
+      if (crossesEdge(submenu)) submenu.classList.remove('navbar__submenu--flip');
+    });
+  }
+
+  if (submenus.length) {
+    placeSubmenus();
+    window.addEventListener('resize', placeSubmenus);
+    // The menu's font changes how wide its entries are.
+    if (document.fonts) document.fonts.ready.then(placeSubmenus);
+  }
+
   // Bfcache restores the DOM exactly as it was left, so a menu opened
   // before navigating away would otherwise still show as open when the
   // user comes back via the browser's back/forward button.
