@@ -1,9 +1,11 @@
 {{- /* A phone number from [params.contact] phones ({label, number, icon}),
        for contact.html and contact-details.html: a tel: link, except a fax
        (icon "fax"), which nobody can call; on a right-to-left page it stays
-       left to right. An extension at the end ("555 0100 ext. 2", "x2" or
-       "#2") goes in the link as one (tel:5550100;ext=2), not as more digits
-       of the number. Returns HTML. */ -}}
+       left to right. An extension at the end ("555 0100 ext. 2", "(ext. 2)",
+       "extension 2", "x2" or "#2") goes in the link as one
+       (tel:5550100;ext=2), not as more digits of the number; the (0) of
+       "+44 (0)20 …", dialed only inside the country, is left out. Returns
+       HTML. */ -}}
 {{- $dir := cond (partial "girder/helpers/language.html" site.Language).rtl ` dir="ltr"` "" -}}
 {{- $number := string .number -}}
 {{- $text := $number | htmlEscape -}}
@@ -12,10 +14,11 @@
   {{- $html = cond (ne $dir "") (printf `<span%s>%s</span>` $dir $text) $text -}}
 {{- else -}}
   {{- $extension := "" -}}
-  {{- with findRESubmatch `(?i)(?:ext\.?|x|#)\s*([0-9]+)\s*$` $number 1 -}}
+  {{- with findRESubmatch `(?i)(?:(?:extension|extn|ext)[.:]?|x|#)\s*([0-9]+)[\s)]*$` $number 1 -}}
     {{- $extension = printf ";ext=%s" (index . 0 1) -}}
     {{- $number = strings.TrimSuffix (index . 0 0) $number -}}
   {{- end -}}
+  {{- if hasPrefix (strings.TrimSpace $number) "+" }}{{ $number = replace $number "(0)" "" }}{{ end -}}
   {{- $html = printf `<a href="tel:%s%s"%s>%s</a>` (replaceRE `[^0-9+]` `` $number) $extension $dir $text -}}
 {{- end -}}
 {{- return safeHTML $html -}}

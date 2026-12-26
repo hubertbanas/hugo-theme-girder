@@ -143,10 +143,36 @@
     if (document.fonts) document.fonts.ready.then(placeSubmenus);
   }
 
+  // Desktop widths on a touch screen (a tablet, a laptop): there's no pointer
+  // to hover with, and no submenu button, so the first tap on a link with a
+  // submenu opens it, and the next one follows the link.
+  dropdowns.forEach(function (item) {
+    var link = item.querySelector(':scope > a[href]');
+    var submenu = item.querySelector(':scope > .navbar__submenu');
+    if (!link || !submenu) return;
+    var opens = false;
+    link.addEventListener('pointerdown', function (event) {
+      opens =
+        desktop.matches &&
+        event.pointerType === 'touch' &&
+        getComputedStyle(submenu).visibility === 'hidden';
+    });
+    link.addEventListener('pointercancel', function () {
+      opens = false;
+    });
+    link.addEventListener('click', function (event) {
+      if (opens) event.preventDefault();
+      opens = false;
+    });
+  });
+
   // Bfcache restores the DOM exactly as it was left, so a menu opened
   // before navigating away would otherwise still show as open when the
-  // user comes back via the browser's back/forward button.
-  window.addEventListener('pageshow', function () {
+  // user comes back via the browser's back/forward button. Only then: the
+  // event also comes at the end of a page's first load, when a visitor may
+  // already have opened the menu.
+  window.addEventListener('pageshow', function (event) {
+    if (!event.persisted) return;
     if (menu) {
       slideRun++;
       menu.classList.remove('is-open');

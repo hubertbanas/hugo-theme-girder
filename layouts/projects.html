@@ -23,7 +23,7 @@
   <div class="projects__filter" role="group" aria-label="{{ T "projects_filter" }}" hidden>
     <button type="button" class="projects__filter-button" aria-pressed="true" data-category="">{{ T "projects_all" }}</button>
     {{- range $categories }}
-    <button type="button" class="projects__filter-button" aria-pressed="false" data-category="{{ urlize . }}">{{ . }}</button>
+    <button type="button" class="projects__filter-button" aria-pressed="false" data-category="{{ urlquery . }}">{{ . }}</button>
     {{- end }}
   </div>
   <p class="sr-only" aria-live="polite" data-projects-status></p>
@@ -32,7 +32,7 @@
     {{- range $projects }}
       {{- $project := . }}
       {{- $cats := partial "girder/projects/project-categories.html" . }}
-      {{- $keys := slice }}{{ range $cats }}{{ $keys = $keys | append (urlize .) }}{{ end }}
+      {{- $keys := slice }}{{ range $cats }}{{ $keys = $keys | append (urlquery .) }}{{ end }}
     <li class="project-card" data-categories="{{ delimit $keys " " }}">
       {{- with partial "girder/helpers/card-image.html" . }}
       <a class="project-card__picture" href="{{ $project.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "girder/helpers/img.html" (dict "image" . "alt" "" "width" 360 "height" 240) }}</a>

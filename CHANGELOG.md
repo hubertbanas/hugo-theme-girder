@@ -24,6 +24,14 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 - Fixed: a slide with only a picture had an empty heading, and an empty caption box over it; and a phone number without a `label` started with a colon.
 - A `javascript:` link in Markdown is blocked, as Hugo's own link template does.
 - Fixed: a page whose text opens with a numbered list, a quote, a table, a figure, code or a heading other than an `h2` had no space above it.
+- Fixed: on phones, a menu opened before the page had finished loading (a slow connection, large photos) shut by itself when it had.
+- Fixed: on a touch screen wide enough for the desktop menu, such as a tablet on its side, a tap on an entry with a submenu went to its page, so the submenu couldn't be opened. The first tap opens it now, and the next one follows the link.
+- Fixed: some phone numbers in `[params.contact]` dialed a wrong number: the extension in "555 0100 (ext. 2)" or "555 0100 extension 2" was added to it, and so was the (0) in "+44 (0)20 …".
+- Fixed: an SVG as the map's `pin` stopped the build. It shows 41px tall, as the map's own marker.
+- Fixed: a link to a file under `static/` with a `#` or `%` in its name (`%23`, `%25`) went to the wrong address, or stopped the build.
+- Fixed: the shortcodes have their styles when only a project's `details`, a chart's `note` or the `copyright` line uses one.
+- Fixed: on the projects page, categories that differ only in a sign or in capitals ("C" and "C#") showed each other's projects.
+- Fixed: a chart left out some values it had room for, when they had a "€" or another character outside ASCII.
 
 ## [0.15.2] - 2026-12-26
 

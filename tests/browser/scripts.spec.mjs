@@ -35,6 +35,37 @@ test.describe('menu', () => {
     await expect(menu).toBeHidden();
   });
 
+  test('phone: opened before the page has loaded, it stays open', async ({ page }, testInfo) => {
+    test.skip(!isPhone(testInfo));
+    let load;
+    const loading = new Promise((resolve) => (load = resolve));
+    await page.route('**/*.webp', async (route) => {
+      await loading;
+      await route.continue();
+    });
+    await page.goto('', { waitUntil: 'domcontentloaded' });
+    await page.getByRole('button', { name: 'MENU', exact: true }).click();
+    load();
+    await page.waitForLoadState('load');
+    await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 100)));
+    await expect(page.locator('#primary-menu')).toBeVisible();
+  });
+
+  test('wide touch screen: a tap opens a submenu, the next follows the link', async ({
+    page,
+  }, testInfo) => {
+    test.skip(!isPhone(testInfo));
+    await page.setViewportSize({ width: 1180, height: 820 });
+    await page.goto('');
+    const services = page.locator('#primary-menu').getByRole('link', { name: 'Services' });
+    await services.tap();
+    await expect(
+      page.locator('#primary-menu').getByRole('link', { name: 'Structural Design' }),
+    ).toBeVisible();
+    await services.tap();
+    await expect(page).toHaveURL(/\/services\/$/);
+  });
+
   test('desktop: focus opens a submenu, and Escape closes it', async ({ page }, testInfo) => {
     test.skip(isPhone(testInfo));
     await page.goto('');
