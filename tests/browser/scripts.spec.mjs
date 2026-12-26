@@ -208,6 +208,31 @@ test('the project buttons show one category at a time', async ({ page }) => {
   await expect(cards).toHaveCount(all);
 });
 
+test('on paper, a title on a photo is printed without the photo', async ({ page }) => {
+  for (const [path, photo] of [
+    ['about/history/', '.page-header__image'],
+    ['coming-soon/', '.blank-page__image'],
+  ]) {
+    await page.emulateMedia({ media: 'screen' });
+    await page.goto(path);
+    await expect(page.locator(photo)).toBeVisible();
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.locator(photo)).toBeHidden();
+  }
+});
+
+test("a chart's legend and numbers keep their own spacing and side", async ({ page }) => {
+  await page.goto('charts/');
+  const style = (selector, property) =>
+    page
+      .locator(selector)
+      .first()
+      .evaluate((element, name) => getComputedStyle(element)[name], property);
+  expect(await style('.chart__split + .chart__legend', 'marginTop')).toBe('12px');
+  expect(await style('.chart__note', 'marginTop')).toBe('10px');
+  expect(await style('.chart__data td', 'textAlign')).toBe('end');
+});
+
 test('a gallery photo opens in the photo viewer', async ({ page }) => {
   await page.goto('gallery/');
   await page.locator('a.glightbox').first().click();

@@ -151,4 +151,11 @@ $photo-shade: rgb(0 0 0 / 55%);
     z-index: 1;
     background: $photo-shade;
   }
+
+  // On paper the text is black (_reset.scss), so without the photo.
+  @media print {
+    .#{$image-class} {
+      display: none;
+    }
+  }
 }
