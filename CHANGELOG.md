@@ -4,6 +4,9 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-26
+
+- The first stable version. The documented settings, front matter, blocks, shortcodes, hooks and texts now keep working through every 1.x release: [What stays the same](docs/upgrading.md#what-stays-the-same) has the list, and what can still change.
 - **Breaking:** the settings deprecated before 1.0 are gone, and stop the build with the name of what to use instead: `dark_mode` and `dark_mode_toggle` (`color_scheme`, `color_scheme_toggle`), and the home page's `tagline`, `buttons`, `featured`, `cards`, `banner` and `logos` (`blocks`). [Upgrading](docs/upgrading.md) has the steps; a site that builds on 0.15 without warnings needs none.
 - Stylesheet: the tagline, cards, banner and logos blocks' rules are only in it when a page has `blocks`.
 
@@ -192,7 +195,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 - First version: boxed layout, hero carousel, three-level navigation, page, section, gallery and contact layouts, dark mode (automatic, with a light/dark/automatic button, and an optional dark-scheme logo and featured image), demo site published to GitHub Pages.
 
-[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.15.2...HEAD
+[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.15.2...v1.0.0
 [0.15.2]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.15.1...v0.15.2
 [0.15.1]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.15.0...v0.15.1
 [0.15.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.14.0...v0.15.0
