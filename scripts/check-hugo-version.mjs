@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 const sources = [
   ['hugo.toml', /^\s*min\s*=\s*"([0-9.]+)"/m],
   ['theme.toml', /^min_version\s*=\s*"([0-9.]+)"/m],
-  ['README.md', /^- Hugo \*\*extended\*\* ([0-9.]+) or later/m],
+  ['README.md', /^- Hugo ([0-9.]+) or later/m],
 ];
 
 const found = sources.map(([file, re]) => [file, readFileSync(file, 'utf8').match(re)?.[1]]);

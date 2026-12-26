@@ -10,6 +10,9 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 - Fixed: the 404 page's title in the browser tab is the theme's text (`not_found_title`), which a site can translate, instead of Hugo's "404 Page not found".
 - The second page of a blog's posts, and the ones after it, have their number in the browser tab ("News – Page 2").
 - A site without a `main` menu has no MENU button on phones and no empty menu bar.
+- Requirements: the standard edition of Hugo is enough; the README and the module's settings asked for the extended one, which Hugo no longer has since 0.170. The oldest version is still 0.166.0.
+- Docs: the README's [Quick start](README.md#quick-start) has a short config and two pages that build as they are, and adds the theme at a release. It said to copy the demo's config, which names the demo's folders and images, so the build stopped.
+- Docs: `navbar__item--active`, on the current page's or section's menu entry, is listed with what [stays the same](docs/upgrading.md#what-stays-the-same) within 1.x. The theme gives it no style of its own; it's there for a site's.
 
 ## [0.15.1] - 2026-12-25
 

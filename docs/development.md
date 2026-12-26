@@ -16,7 +16,7 @@ The demo site in `exampleSite/` uses the theme from the repo itself. With [Docke
 ./site.sh check     # what CI runs (needs Node 22+): format, lint, spelling, private terms, builds, build checks, browser tests, minimum Hugo
 ```
 
-Another port: `PORT=1314 ./site.sh start`, or `PORT=1314` in a `.env` file. Without Docker, with Hugo extended and Dart Sass installed: `hugo server --source exampleSite --themesDir ../..` from the repo root (the clone's folder must be called `hugo-theme-girder`).
+Another port: `PORT=1314 ./site.sh start`, or `PORT=1314` in a `.env` file. Without Docker, with Hugo and Dart Sass installed: `hugo server --source exampleSite --themesDir ../..` from the repo root (the clone's folder must be called `hugo-theme-girder`).
 
 The oldest Hugo the theme supports is stated in three places, `hugo.toml`'s `[module.hugoVersion] min`, `theme.toml`'s `min_version` and the README's Requirements, and `npm run check` fails unless they agree. `./site.sh build-min` builds the demo and the test site with Hugo's image for that version, and fails on any error or warning: raise the minimum, in all three, when the theme starts using something newer.
 
