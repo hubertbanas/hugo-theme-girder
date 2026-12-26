@@ -233,6 +233,16 @@ test("a chart's legend and numbers keep their own spacing and side", async ({ pa
   expect(await style('.chart__data td', 'textAlign')).toBe('end');
 });
 
+test("a list of pages has its own headings, not the text's", async ({ page }) => {
+  await page.goto('about/');
+  const title = page.locator('.page-list__title').first();
+  const style = (name, pseudo) =>
+    title.evaluate((element, [n, p]) => getComputedStyle(element, p)[n], [name, pseudo]);
+  expect(await style('fontSize')).toBe('16px');
+  expect(await style('borderBottomWidth')).toBe('0px');
+  expect(await style('content', '::after')).toBe('none');
+});
+
 test('a gallery photo opens in the photo viewer', async ({ page }) => {
   await page.goto('gallery/');
   await page.locator('a.glightbox').first().click();

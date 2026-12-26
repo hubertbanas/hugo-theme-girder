@@ -36,8 +36,14 @@
     padding-top: 30px;
   }
 
-  .block--tagline {
+  // At the top of the home page only: anywhere else it would touch what's
+  // above it.
+  .block--tagline:first-child {
     padding-top: 0;
+
+    .page-content > .blocks > & {
+      padding-top: 30px;
+    }
   }
 
   // Logos are 60px below a banner, and at the end of the home page 90px
@@ -132,11 +138,12 @@
       display: grid;
       grid-template-columns: auto minmax(0, 1fr);
       align-content: start;
-      column-gap: 15px;
     }
 
     &__icon {
       grid-row: span 2;
+      // Here, not a gap between the columns: an item can have no icon.
+      @include side(margin-right, 15px);
       color: $color-link;
 
       svg {

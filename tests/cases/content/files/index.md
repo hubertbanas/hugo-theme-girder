@@ -2,6 +2,7 @@
 title: Files
 blocks:
   - { type: download, file: https://example.com/report.pdf, title: Elsewhere }
+  - { type: download, file: 'Plan #2.pdf' }
   - type: tagline
     text: Phone links
     buttons:
@@ -16,6 +17,7 @@ blocks:
 - [Bundle file, dotted](./notes.txt#end)
 - [Static file](/images/static.svg)
 - [Call](tel:5550100)
+- [Another site's page](//example.com/numbers/)
 
 ![Bundle "image" & more](photo.svg 'A title')
 
