@@ -4,6 +4,13 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Fixed: a picture in the page's own bundle works wherever front matter names one: `image`, `logo_image`, `figures`, `slides`, and the `cards` and `logos` blocks. They only looked under `assets/`, and stopped the build. With the same path in both places, the page's own file is used.
+- Fixed: a page without a date showed "January 1, 1" on its post, its card on a blog, category or tag page, and in the sidebar's recent posts. It shows no date now.
+- Fixed: the preload tag for a site's own `.woff`, `.ttf` or `.otf` font (`preload = true`) said it was a `.woff2`.
+- Fixed: the 404 page's title in the browser tab is the theme's text (`not_found_title`), which a site can translate, instead of Hugo's "404 Page not found".
+- The second page of a blog's posts, and the ones after it, have their number in the browser tab ("News – Page 2").
+- A site without a `main` menu has no MENU button on phones and no empty menu bar.
+
 ## [0.15.1] - 2026-12-25
 
 - Fixed: a Markdown link to a file in the page's bundle (`[Our brochure](brochure.pdf)`) went to the site's root, where there is no such file.

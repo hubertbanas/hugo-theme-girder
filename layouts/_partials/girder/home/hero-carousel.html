@@ -1,5 +1,6 @@
 {{/* The home page hero: front matter slides, each {image, kicker, heading,
-     link, alt, text (Markdown), buttons (buttons.html)}. Every photo is cropped to the hero's shape (1920x580 by
+     link, alt, text (Markdown), buttons (buttons.html)}. image is a file
+     beside the page or under assets/. Every photo is cropped to the hero's shape (1920x580 by
      default, [params] hero_width/hero_height), so any landscape photo fits.
      assets/js/carousel.js moves the slides; it pauses on hover and focus,
      has a pause button, and doesn't start for visitors who prefer reduced
@@ -19,7 +20,7 @@
         <div class="carousel__slide{{ if eq $i 0 }} is-active{{ end }}" role="group" aria-roledescription="{{ T "carousel_slide" }}" aria-label="{{ T "carousel_slide_number" (dict "number" (add $i 1) "count" (len $slides)) }}">
           {{/* Full width up to the 1230px box; the first slide is the page's
                largest image, so it loads at once. */}}
-          {{ partial "girder/helpers/img.html" (dict "src" $slide.image "alt" ($slide.alt | default "") "class" "carousel__image" "width" 1536 "height" (math.Round (mul 1536 $ratio)) "widths" (slice 480 768 1024 1536 1920) "sizes" "(max-width: 1230px) 100vw, 1230px" "eager" (eq $i 0)) }}
+          {{ partial "girder/helpers/img.html" (dict "page" $ "src" $slide.image "alt" ($slide.alt | default "") "class" "carousel__image" "width" 1536 "height" (math.Round (mul 1536 $ratio)) "widths" (slice 480 768 1024 1536 1920) "sizes" "(max-width: 1230px) 100vw, 1230px" "eager" (eq $i 0)) }}
           <div class="container">
             <div class="carousel__caption">
               {{ with $slide.kicker }}<div class="carousel__kicker">{{ . }}</div>{{ end }}

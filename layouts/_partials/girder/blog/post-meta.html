@@ -1,15 +1,21 @@
 {{- /* A post's date, author, reading time (with reading_time: true) and
-       categories, in one line. */ -}}
+       categories, in one line; without a date, the rest, and nothing at all when
+       there's none of it. */ -}}
+{{- $categories := partial "girder/blog/post-terms.html" (dict "page" . "taxonomy" "categories") -}}
+{{- if or (not .Date.IsZero) .Params.author .Params.reading_time $categories -}}
 <p class="post-meta">
+  {{- if not .Date.IsZero }}
   <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+  {{- end }}
   {{- with .Params.author }}
   <span>{{ T "post_by" (dict "author" .) }}</span>
   {{- end }}
   {{- if .Params.reading_time }}
   <span>{{ T "reading_time" .ReadingTime }}</span>
   {{- end }}
-  {{- with partial "girder/blog/post-terms.html" (dict "page" . "taxonomy" "categories") }}
+  {{- with $categories }}
   <span>{{ . }}</span>
   {{- end }}
 </p>
+{{- end -}}
 {{- /* chomp trailing newline */ -}}
