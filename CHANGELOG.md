@@ -4,6 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Stylesheet: a rule for old Firefox versions (`button::-moz-focus-inner`) is gone. Current ones ignored it, with a warning in the console.
+
 ## [1.0.0] - 2026-12-26
 
 - The first stable version. The documented settings, front matter, blocks, shortcodes, hooks and texts now keep working through every 1.x release: [What stays the same](docs/upgrading.md#what-stays-the-same) has the list, and what can still change.
