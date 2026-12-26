@@ -4,8 +4,16 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
-- **Breaking:** the settings deprecated before 1.0 are gone, and stop the build with the name of what to use instead: `dark_mode` and `dark_mode_toggle` (`color_scheme`, `color_scheme_toggle`), and the home page's `tagline`, `buttons`, `featured`, `cards`, `banner` and `logos` (`blocks`). [Upgrading](docs/upgrading.md) has the steps; a site that builds on 0.15 without warnings needs none.
+- **Breaking:** the settings deprecated before 1.0 are gone, and stop the build with the name of what to use instead: `dark_mode` and `dark_mode_toggle` (`color_scheme`, `color_scheme_toggle`), and the home page's `tagline`, `buttons`, `featured`, `cards`, `banner` and `logos` (`blocks`). [Upgrading](docs/upgrading.md) has the steps.
 - Stylesheet: the tagline, cards, banner and logos blocks' rules are only in it when a page has `blocks`.
+- **Breaking:** a button without a `link`, in a slide or a block, and a `[params.map]` without `lat` and `lng`, stop the build. The button went to the home page, and the map didn't draw.
+- Fixed: a picture in Markdown text wider than the column ran off the page, and so did a word too long for its line, such as a long address on a phone. Pictures, videos and embedded pages are as wide as the column at most, and long words break.
+- Fixed: a menu entry with neither `pageRef` nor `url`, a heading for the entries under it, was a link that loaded the same page again. It isn't a link now; it opens its submenu with the pointer, the keyboard, or a tap.
+- The build warns when a menu entry's `pageRef` has no page (missing, or a draft). It made the same empty link.
+- Fixed: a card without a `link` linked to the home page. It isn't a link now.
+- Fixed: the `button`, `icon` and `download` shortcodes have their styles when only front matter uses them, such as a block's text, and a button there isn't underlined.
+- Fixed: a post's `author` can be a list; it showed as `[Ann Bob]`.
+- Fixed: a page whose text opens with a numbered list, a quote, a table, a figure, code or a heading other than an `h2` had no space above it.
 
 ## [0.15.2] - 2026-12-26
 

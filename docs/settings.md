@@ -204,7 +204,7 @@ A page's own picture is its `share_image`, else its `image`, else its first slid
 
 ## Menus
 
-`main` is the navigation, up to three levels with `parent`; `topbar` the top bar's links; `footer` the links in the copyright bar. Any other menu can fill a footer column. Use `pageRef`, not `url`, for your own pages, so the links work under a sub-path:
+`main` is the navigation, up to three levels with `parent`; `topbar` the top bar's links; `footer` the links in the copyright bar. Any other menu can fill a footer column. Use `pageRef`, not `url`, for your own pages, so the links work under a sub-path. An entry with neither is a heading for the entries under it, and isn't a link. The build warns when a `pageRef`'s page isn't there:
 
 ```toml
 [[menus.main]]

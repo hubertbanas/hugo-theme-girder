@@ -49,7 +49,7 @@ A page's `title` is its heading and its name in the browser tab; `description` (
 
 - **The quick way:** put the `uploads` folder at `static/wp-content/uploads/`. Every image link in the converted text keeps working, at the same address as before, so other sites' links to your images still work too.
 - **The better way, page by page:** move a page's photos into its page bundle (`content/about-us/index.md` beside `team.jpg`), or under `assets/images/`. Girder makes responsive WebP copies in several sizes from what's there, for the settings that take images (`image`, `slides`, `cards`, galleries). WordPress's own resized copies (`photo-300x200.jpg`) aren't needed for those: keep only the originals.
-- **Images in the text** (Markdown's `![alt](photo.jpg)`) are served as they are, at full size: resize large originals first (about 1200 px wide fits the text column).
+- **Images in the text** (Markdown's `![alt](photo.jpg)`) are shown no wider than the text, but served as they are, at full size: resize large originals first (about 1200 px wide fits the text column).
 
 The featured image becomes the page's `image`: on a page it sits beside the text, on a post above it and on its card.
 

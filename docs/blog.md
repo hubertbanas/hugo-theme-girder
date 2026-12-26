@@ -23,7 +23,7 @@ cascade:
 # content/news/a-new-contract.md (or a-new-contract/index.md, beside its photos)
 title: A new contract
 date: 2026-12-15 # shown on the post and its card; without one, no date
-author: Jane Lorem
+author: Jane Lorem # or a list
 categories: [Company]
 tags: [bridges, contracts]
 image: images/bridge.jpg # above the text, on its card and when it's shared

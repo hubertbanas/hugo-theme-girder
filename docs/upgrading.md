@@ -28,6 +28,8 @@ So a site that copies a template to change it, or styles the theme's classes, sh
 2. Move those settings, and build again until there are no warnings.
 3. Update to 1.0. It stops the build if one is left, so nothing changes without a word.
 
+1.0 also stops the build on two mistakes that 0.15 let through without a warning: a button without a `link` (it went to the home page), and a `[params.map]` without `lat` and `lng` (no map was drawn). And it warns about a menu entry whose `pageRef` has no page.
+
 ### `dark_mode` and `dark_mode_toggle`
 
 Deprecated in 0.2, removed in 1.0. In `[params]`:

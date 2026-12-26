@@ -7,7 +7,8 @@
          blocks          any page's front matter has blocks
          block-<type>    a block of that type, in front matter or through
                          the block shortcode (_blocks.scss)
-         shortcode-<name>  a page uses that shortcode (button, icon,
+         shortcode-<name>  a page uses that shortcode, in its text or in
+                         its front matter's or the site's (button, icon,
                          download; _shortcodes.scss)
          charts          any page's front matter has charts (_charts.scss)
          slide-extras    a home page slide (in any language) has text or
@@ -67,10 +68,12 @@
 {{- $search := false -}}
 {{- $extras := false -}}
 {{- $charts := false -}}
+{{- $texts := slice -}}
 {{- range hugo.Sites }}{{ range .Pages -}}
   {{- $page := . -}}
   {{- range .Params.blocks }}{{ $types = $types | append .type }}{{ end -}}
   {{- range $name, $used := $shortcodes }}{{ if and (not $used) ($page.HasShortcode $name) }}{{ $shortcodes = merge $shortcodes (dict $name true) }}{{ end }}{{ end -}}
+  {{- range slice "blocks" "facts" "intro" "sidebar_blocks" "slides" }}{{ with index $page.Params . }}{{ $texts = $texts | append (printf "%v" .) }}{{ end }}{{ end -}}
   {{- with .Params.charts }}{{ $charts = true }}{{ end -}}
   {{- with .Params.title_band }}{{ $bands = $bands | append . }}{{ end -}}
   {{- with .Params.title_image }}{{ $titleImage = true }}{{ end -}}
@@ -90,7 +93,11 @@
 {{- range partial "girder/blocks/block-types.html" -}}
   {{- $f = merge $f (dict (printf "block-%s" (replace . "_" "-")) (in $types .)) -}}
 {{- end -}}
+{{- /* HasShortcode only knows a page's text, not the Markdown in its front
+       matter (a block's text, facts) and in the site's settings. */ -}}
+{{- $texts = $texts | append (printf "%v %v" site.Params.topbar site.Params.footer) -}}
 {{- range $name, $used := $shortcodes -}}
+  {{- if not $used }}{{ $used = gt (len (findRE (printf `\{\{[<%%]\s*%s\b` $name) (delimit $texts "\n") 1)) 0 }}{{ end -}}
   {{- $f = merge $f (dict (printf "shortcode-%s" $name) $used) -}}
 {{- end -}}
 {{- $width := site.Params.width | default "boxed" -}}

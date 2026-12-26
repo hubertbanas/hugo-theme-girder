@@ -6,6 +6,7 @@
 {{- range .buttons }}
   {{- $style := .style | default "primary" }}
   {{- if not (in (slice "primary" "default") $style) }}{{ errorf "%s: button style %q isn't primary or default" $.where $style }}{{ end }}
+  {{- if not .link }}{{ errorf "%s: the button %q needs a link" $.where (string .label) }}{{ end }}
   {{- $class := cond $onBand (printf "btn btn-band-%s" $style) (printf "btn btn-%s" $style) }}
             {{ partial "girder/helpers/anchor.html" (dict "dest" .link "content" .label "class" $class) }}
 {{- end }}
