@@ -37,14 +37,14 @@ As a git submodule:
 
 ```bash
 git submodule add https://github.com/hubertbanas/hugo-theme-girder.git themes/hugo-theme-girder
-git -C themes/hugo-theme-girder checkout v0.15.2
+git -C themes/hugo-theme-girder checkout v1.0.0
 ```
 
 Or as a [Hugo Module](https://gohugo.io/hugo-modules/) (needs Go), with the `[module]` lines below in `hugo.toml` instead of `theme`:
 
 ```bash
 hugo mod init github.com/you/your-site
-hugo mod get github.com/hubertbanas/hugo-theme-girder@v0.15.2
+hugo mod get github.com/hubertbanas/hugo-theme-girder@v1.0.0
 ```
 
 Then a `hugo.toml` to start from:

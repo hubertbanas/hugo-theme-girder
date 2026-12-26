@@ -4,26 +4,12 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
-- Fixed: on paper, the title of a page with a `title_image`, and all of a `layout: blank` page with one, was black text over the photo. They print without the photo now.
-- Fixed: a page whose text opens with a code block, a button, a download, a video, a `details` or a `block` shortcode had no space, or less, above it.
-- Fixed: with `title_band: none`, a blog, a post, a project and the search page started 60px below the title instead of 30px, as other pages do.
-- Fixed: a chart's note and legend sat right against the chart, and the numbers in its table were on the left: the page's own text styles replaced the chart's.
-- Fixed: a chart label or series written as a plain number, such as a year (`label: 2024`), was read out by screen readers as `%!s(int=2024)`.
-- Fixed: a chart label of `0` stopped the build, as if it were missing.
-- Fixed: a project's detail without a `value` left a comment in the page and a warning in the build. It's empty now.
-- Fixed: the titles in a section's list of pages (`list_pages`) had the rule and bar of a heading in the text, above each entry's own rule, and more space than meant.
-- Fixed: a `cards` block on a page other than the home page had its titles lower than their pictures, and a rule under the featured heading.
-- Fixed: a `tagline` block that isn't at the top of the home page touched what's above it.
-- Fixed: in a `features` block, an item without an icon was set in 15px from the edge.
-- Fixed: the buttons of `tagline` and `cta` blocks were 5px off on a site that also uses the `button` shortcode.
-- Fixed: a Markdown link to another site without its `https:` (`//example.com/about/`) went to this site's own page at that path, if it had one. Such links open in a new tab now, as others to other sites do.
-- Fixed: a download with a `#` in its file name lost the rest of its name, and its type.
-- Fixed: a photo caption with a `<` in it could lose text in the photo viewer, which took it as HTML.
-- Fixed: a chart's `highlight` written as a number, such as a year, didn't match the same label in a CSV file, and stopped the build.
+## [1.0.0] - 2026-12-26
 
+- The first stable version. The documented settings, front matter, blocks, shortcodes, hooks and texts now keep working through every 1.x release: [What stays the same](docs/upgrading.md#what-stays-the-same) has the list, and what can still change.
 - **Breaking:** the settings deprecated before 1.0 are gone, and stop the build with the name of what to use instead: `dark_mode` and `dark_mode_toggle` (`color_scheme`, `color_scheme_toggle`), and the home page's `tagline`, `buttons`, `featured`, `cards`, `banner` and `logos` (`blocks`). [Upgrading](docs/upgrading.md) has the steps.
-- Stylesheet: the tagline, cards, banner and logos blocks' rules are only in it when a page has `blocks`.
 - **Breaking:** a button without a `link`, in a slide or a block, and a `[params.map]` without `lat` and `lng`, stop the build. The button went to the home page, and the map didn't draw.
+- Stylesheet: the tagline, cards, banner and logos blocks' rules are only in it when a page has `blocks`.
 - Fixed: a picture in Markdown text wider than the column ran off the page, and so did a word too long for its line, such as a long address on a phone. Pictures, videos and embedded pages are as wide as the column at most, and long words break.
 - Fixed: a menu entry with neither `pageRef` nor `url`, a heading for the entries under it, was a link that loaded the same page again. It isn't a link now; it opens its submenu with the pointer, the keyboard, or a tap.
 - The build warns when a menu entry's `pageRef` has no page (missing, or a draft). It made the same empty link.
@@ -51,6 +37,22 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 - Fixed: the scale of a line chart with several series rounded its steps when they were small (0.25 showed as 0.3).
 - Fixed: a line chart's `max` under its largest value drew the line out of the chart. Its scale goes up to the largest value then.
 - Fixed: a chart value in a data file with a decimal comma ("1,5") was read as 15. It stops the build now; "12,500" is still 12500.
+- Fixed: on paper, the title of a page with a `title_image`, and all of a `layout: blank` page with one, was black text over the photo. They print without the photo now.
+- Fixed: a page whose text opens with a code block, a button, a download, a video, a `details` or a `block` shortcode had no space, or less, above it.
+- Fixed: with `title_band: none`, a blog, a post, a project and the search page started 60px below the title instead of 30px, as other pages do.
+- Fixed: a chart's note and legend sat right against the chart, and the numbers in its table were on the left: the page's own text styles replaced the chart's.
+- Fixed: a chart label or series written as a plain number, such as a year (`label: 2024`), was read out by screen readers as `%!s(int=2024)`.
+- Fixed: a chart label of `0` stopped the build, as if it were missing.
+- Fixed: a project's detail without a `value` left a comment in the page and a warning in the build. It's empty now.
+- Fixed: the titles in a section's list of pages (`list_pages`) had the rule and bar of a heading in the text, above each entry's own rule, and more space than meant.
+- Fixed: a `cards` block on a page other than the home page had its titles lower than their pictures, and a rule under the featured heading.
+- Fixed: a `tagline` block that isn't at the top of the home page touched what's above it.
+- Fixed: in a `features` block, an item without an icon was set in 15px from the edge.
+- Fixed: the buttons of `tagline` and `cta` blocks were 5px off on a site that also uses the `button` shortcode.
+- Fixed: a Markdown link to another site without its `https:` (`//example.com/about/`) went to this site's own page at that path, if it had one. Such links open in a new tab now, as others to other sites do.
+- Fixed: a download with a `#` in its file name lost the rest of its name, and its type.
+- Fixed: a photo caption with a `<` in it could lose text in the photo viewer, which took it as HTML.
+- Fixed: a chart's `highlight` written as a number, such as a year, didn't match the same label in a CSV file, and stopped the build.
 - No deprecation warning from Dart Sass 1.95 or later on a site with a right-to-left language.
 
 ## [0.15.2] - 2026-12-26
@@ -238,7 +240,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 - First version: boxed layout, hero carousel, three-level navigation, page, section, gallery and contact layouts, dark mode (automatic, with a light/dark/automatic button, and an optional dark-scheme logo and featured image), demo site published to GitHub Pages.
 
-[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.15.2...HEAD
+[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.15.2...v1.0.0
 [0.15.2]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.15.1...v0.15.2
 [0.15.1]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.15.0...v0.15.1
 [0.15.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.14.0...v0.15.0
