@@ -26,7 +26,7 @@
 {{- end }}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ site.Title }}">
-<meta property="og:title" content="{{ if $.IsHome }}{{ site.Title }}{{ else }}{{ $.Title }}{{ end }}">
+<meta property="og:title" content="{{ if $.IsHome }}{{ site.Title }}{{ else }}{{ partial "girder/head/title.html" $ }}{{ end }}">
 {{- with or $.Description site.Params.description }}
 <meta property="og:description" content="{{ . }}">
 {{- end }}

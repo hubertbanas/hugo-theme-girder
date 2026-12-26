@@ -5,7 +5,7 @@
       <div class="home-grid home-grid--logos">
         {{ range .logos }}
           {{/* height only for an SVG (for a photo, img.html would crop to it) */}}
-          {{ $opts := dict "src" .image "alt" .name "class" "home-widget__img" "width" (.width | default 165) }}
+          {{ $opts := dict "page" $.page "src" .image "alt" .name "class" "home-widget__img" "width" (.width | default 165) }}
           {{ if strings.HasSuffix .image ".svg" }}{{ $opts = merge $opts (dict "height" .height) }}{{ end }}
           {{ $img := partial "girder/helpers/img.html" $opts }}
           <div class="home-widget">

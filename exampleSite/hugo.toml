@@ -1,4 +1,6 @@
-# The Girder theme's demo site. Every setting the theme reads is shown here.
+# The Girder theme's demo site, with nearly every setting the theme reads. To
+# start a site of your own, use the README's Quick start and copy the parts you
+# want from here: themesDir, the mounts, the images and the menus are the demo's.
 # From the repo root: ./site.sh start (Docker), or
 #   hugo server --source exampleSite --themesDir ../..
 baseURL = "https://example.org/"

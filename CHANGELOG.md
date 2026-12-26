@@ -7,6 +7,18 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 - **Breaking:** the settings deprecated before 1.0 are gone, and stop the build with the name of what to use instead: `dark_mode` and `dark_mode_toggle` (`color_scheme`, `color_scheme_toggle`), and the home page's `tagline`, `buttons`, `featured`, `cards`, `banner` and `logos` (`blocks`). [Upgrading](docs/upgrading.md) has the steps; a site that builds on 0.15 without warnings needs none.
 - Stylesheet: the tagline, cards, banner and logos blocks' rules are only in it when a page has `blocks`.
 
+## [0.15.2] - 2026-12-26
+
+- Fixed: a picture in the page's own bundle works wherever front matter names one: `image`, `logo_image`, `figures`, `slides`, and the `cards` and `logos` blocks. They only looked under `assets/`, and stopped the build. With the same path in both places, the page's own file is used.
+- Fixed: a page without a date showed "January 1, 1" on its post, its card on a blog, category or tag page, and in the sidebar's recent posts. It shows no date now.
+- Fixed: the preload tag for a site's own `.woff`, `.ttf` or `.otf` font (`preload = true`) said it was a `.woff2`.
+- Fixed: the 404 page's title in the browser tab is the theme's text (`not_found_title`), which a site can translate, instead of Hugo's "404 Page not found".
+- The second page of a blog's posts, and the ones after it, have their number in the browser tab ("News – Page 2").
+- A site without a `main` menu has no MENU button on phones and no empty menu bar.
+- Requirements: the standard edition of Hugo is enough; the README and the module's settings asked for the extended one, which Hugo no longer has since 0.170. The oldest version is still 0.166.0.
+- Docs: the README's [Quick start](README.md#quick-start) has a short config and two pages that build as they are, and adds the theme at a release. It said to copy the demo's config, which names the demo's folders and images, so the build stopped.
+- Docs: `navbar__item--active`, on the current page's or section's menu entry, is listed with what [stays the same](docs/upgrading.md#what-stays-the-same) within 1.x. The theme gives it no style of its own; it's there for a site's.
+
 ## [0.15.1] - 2026-12-25
 
 - Fixed: a Markdown link to a file in the page's bundle (`[Our brochure](brochure.pdf)`) went to the site's root, where there is no such file.
@@ -180,7 +192,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 - First version: boxed layout, hero carousel, three-level navigation, page, section, gallery and contact layouts, dark mode (automatic, with a light/dark/automatic button, and an optional dark-scheme logo and featured image), demo site published to GitHub Pages.
 
-[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.15.1...HEAD
+[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.15.2...HEAD
+[0.15.2]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.15.1...v0.15.2
 [0.15.1]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.15.0...v0.15.1
 [0.15.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.13.0...v0.14.0

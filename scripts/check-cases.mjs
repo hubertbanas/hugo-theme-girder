@@ -40,6 +40,48 @@ for (const value of ['1,500,000<', '1,500,000.5<', '12,345,678.9<', '2,000,000.0
   check(`a chart prints ${value.slice(0, -1)}`, numbers.includes(value));
 }
 
+// Pictures in a page's own bundle, wherever its front matter names one.
+const pictures = await read('pictures/index.html');
+for (const [name, key] of [
+  ['image', 'an image'],
+  ['logo-image', 'a logo_image'],
+  ['figure', 'a figure'],
+  ['card', "a card's image"],
+  ['featured', 'a featured image'],
+  ['logo', "a logos block's image"],
+]) {
+  check(
+    `${key} in the page's bundle`,
+    new RegExp(`<img src=${base}pictures/${name}\\.[0-9a-f]+\\.svg`).test(pictures),
+  );
+}
+check(
+  "a slide's image beside the home page",
+  new RegExp(`<img src=${base}slide\\.[0-9a-f]+\\.svg`).test(await read('index.html')),
+);
+
+// Pages without a date, and a blog's second page.
+const log = await read('log/index.html');
+const log2 = await read('log/page/2/index.html');
+check('a dated post shows its date', log.includes('datetime=2026-01-02'));
+check('an undated post is on the second page', log2.includes('Undated post'));
+for (const [name, html] of [
+  ['its card', log2],
+  ['its page', await read('log/undated/index.html')],
+]) {
+  check(`an undated post shows no date on ${name}`, !html.includes('0001-01-01'));
+}
+check("a blog's first page has a plain title", log.includes('<title>Log – Cases</title>'));
+check("a blog's second page says so", log2.includes('<title>Log – Page 2 – Cases</title>'));
+
+const notFound = await read('404.html');
+check("the 404 page's title is the theme's", notFound.includes('<title>Page not found – Cases<'));
+check('no menu, no menu button or bar', !/navbar__toggle|<nav class=navbar/.test(log));
+check(
+  'a .ttf font is preloaded as one',
+  /<link rel=preload href=[^ ]+\.ttf as=font type=font\/ttf/.test(await read('de/index.html')),
+);
+
 // Each language's own language code, colors and fonts.
 for (const [page, lang, font, color] of [
   ['index.html', 'en', 'First Font', '#112233'],

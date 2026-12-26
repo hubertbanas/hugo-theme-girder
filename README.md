@@ -4,7 +4,7 @@ A boxed, corporate [Hugo](https://gohugo.io/) theme for company sites: a hero ca
 
 **Demo:** <https://hubertbanas.github.io/hugo-theme-girder/> (all placeholder text, CC0 photos)
 
-![Girder's home page](images/screenshot.png)
+![Girder's home page](https://raw.githubusercontent.com/hubertbanas/hugo-theme-girder/main/images/screenshot.png)
 
 ## Features
 
@@ -26,31 +26,90 @@ A boxed, corporate [Hugo](https://gohugo.io/) theme for company sites: a hero ca
 
 ## Requirements
 
-- Hugo **extended** 0.166.0 or later; every change is tested with that version and a current one
+- Hugo 0.166.0 or later (the standard edition is enough); every change is tested with that version and a current one
 - [Dart Sass](https://gohugo.io/functions/css/sass/#dart-sass) 1.79 or later on the `PATH` (Hugo's own Docker image includes it)
 
 ## Quick start
+
+In a Hugo site (`hugo new site my-site`, then `git init` in it), add the theme one of two ways, at a [release](https://github.com/hubertbanas/hugo-theme-girder/releases) rather than whatever is on `main`.
 
 As a git submodule:
 
 ```bash
 git submodule add https://github.com/hubertbanas/hugo-theme-girder.git themes/hugo-theme-girder
-echo 'theme = "hugo-theme-girder"' >> hugo.toml
+git -C themes/hugo-theme-girder checkout v0.15.2
 ```
 
-Or as a [Hugo Module](https://gohugo.io/hugo-modules/) (needs Go):
+Or as a [Hugo Module](https://gohugo.io/hugo-modules/) (needs Go), with the `[module]` lines below in `hugo.toml` instead of `theme`:
 
 ```bash
 hugo mod init github.com/you/your-site
+hugo mod get github.com/hubertbanas/hugo-theme-girder@v0.15.2
 ```
+
+Then a `hugo.toml` to start from:
 
 ```toml
-[module]
-  [[module.imports]]
-    path = "github.com/hubertbanas/hugo-theme-girder"
+baseURL = "https://example.org/"
+locale = "en-US"
+title = "Example Co."
+theme = "hugo-theme-girder"
+
+# As a Hugo Module, these instead of theme:
+# [module]
+#   [[module.imports]]
+#     path = "github.com/hubertbanas/hugo-theme-girder"
+
+[params]
+  description = "What the company does, in a sentence."
+  # logo = "images/logo.svg" # under assets/; without one, the title shows
+  # logo_width = 200
+  # logo_height = 60
+
+  [params.colors]
+    primary = "#2f6b3a"
+    primary_dark = "#265830"
+
+  [params.contact]
+    address = ["Example Co.", "123 Example Street"]
+    email = "hello@example.com"
+
+[menus]
+  [[menus.main]]
+    name = "Home"
+    pageRef = "/"
+    weight = 10
+  [[menus.main]]
+    name = "Contact"
+    pageRef = "/contact"
+    weight = 20
 ```
 
-Then copy [`exampleSite/hugo.toml`](exampleSite/hugo.toml) as a starting point: it shows every setting, with comments. Use `pageRef` (not `url`) for menu entries to your own pages, so the links work under a sub-path.
+And two pages, `content/_index.md`:
+
+```markdown
+---
+title: Home
+blocks:
+  - type: tagline
+    text: What we do, in a line.
+    buttons:
+      - { label: CONTACT US, link: /contact/ }
+---
+
+Welcome.
+```
+
+and `content/contact.md`:
+
+```markdown
+---
+title: Contact
+layout: contact
+---
+```
+
+`hugo server` shows the site. Use `pageRef` (not `url`) for menu entries to your own pages, so the links work under a sub-path. The demo's [`exampleSite/hugo.toml`](exampleSite/hugo.toml) shows nearly every setting, with comments: copy the parts you want from it, not the whole file, which names the demo's own images and pages.
 
 **Moving a site from WordPress?** [Coming from WordPress](docs/coming-from-wordpress.md) has the steps (exporting the content, images, menus, keeping the old addresses) and where each part of a WordPress theme (its options, widgets, page templates and shortcodes) is in Girder.
 

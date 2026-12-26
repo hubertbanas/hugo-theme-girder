@@ -11,12 +11,13 @@ From 1.0, the version number says what a release can change ([Semantic Versionin
 - the two [hook partials](customizing.md), `hooks/head-end.html` and `hooks/body-end.html`
 - the text keys in `i18n/en.yaml`; new ones are added in English
 - the `dark` mixin, and the color and font variables [listed for your own styles](customizing.md), in your `assets/scss/_custom.scss`
+- the class `navbar__item--active`, on the main menu's entry for the current page or its section, for your own styles
 
 These can change in any release, with a note in the changelog:
 
 - the partials under `layouts/_partials/girder/`, and the layouts' own markup
 - the other variables and mixins in the theme's stylesheets
-- the CSS class names, spacing and other details of the look
+- the other CSS class names, spacing and other details of the look
 - the oldest Hugo version the theme supports, in a minor release
 
 So a site that copies a template to change it, or styles the theme's classes, should check them after each update. Pin the theme to a version, and read the changelog before moving it.

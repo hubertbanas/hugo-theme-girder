@@ -1,0 +1,4 @@
+{{- /* A page's title for the browser tab and for sharing: its own, but on the
+       404 page, whose title Hugo sets in English, the theme's text for it.
+       Returns text. */ -}}
+{{- return (cond (eq .Kind "404") (T "not_found_title") .Title) -}}
