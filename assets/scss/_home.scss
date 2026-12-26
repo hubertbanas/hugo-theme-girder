@@ -76,7 +76,8 @@
       margin-top: 30px;
     }
 
-    &__heading {
+    .home-grid__heading {
+      @include plain-heading;
       margin: 10.5px 0;
       color: $color-text;
       font-size: 18px;
@@ -201,7 +202,7 @@
       min-width: 0;
     }
 
-    &__title {
+    .page-box__title {
       margin: 0 0 10.5px;
       text-transform: uppercase;
       font-size: 14px;

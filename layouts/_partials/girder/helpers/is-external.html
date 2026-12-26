@@ -1,3 +1,5 @@
-{{- /* Whether a link goes to another site (http: or https:), so it opens in
-       a new tab and says so to screen readers. Returns true or false. */ -}}
-{{- return (in (slice "http" "https") (urls.Parse .).Scheme) -}}
+{{- /* Whether a link goes to another site (http:, https:, or // and a host),
+       so it opens in a new tab and says so to screen readers. Returns true or
+       false. */ -}}
+{{- $u := urls.Parse . -}}
+{{- return (or (in (slice "http" "https") $u.Scheme) (and (eq $u.Scheme "") (ne $u.Host ""))) -}}

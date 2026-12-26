@@ -117,15 +117,17 @@
 
 {{/* Each row: label, values (floats; one without series), total. */}}
 {{ $rows := slice }}
+{{ $labels := slice }}
 {{ $decimals := 0 }}
 {{ range $raw }}
   {{ if and (not .label) (ne .label 0) }}{{ errorf "%s: an item with no label" $where }}{{ end }}
   {{ $label := .label }}
+  {{ $labels = $labels | append (printf "%v" $label) }}
   {{ $given := slice .value }}
   {{ if $multi }}
     {{ $given = .values | default slice }}
     {{ if ne (len $given) (len $series) }}
-      {{ errorf "%s: %q has %d values for %d series" $where $label (len $given) (len $series) }}
+      {{ errorf "%s: %q has %d values for %d series" $where (printf "%v" $label) (len $given) (len $series) }}
     {{ end }}
   {{ end }}
   {{ $values := slice }}
@@ -133,7 +135,7 @@
   {{ range $given }}
     {{ $n := partial "girder/chart/number.html" . }}
     {{ if not $n.ok }}
-      {{ errorf "%s: %q has the value %v, not a number of 0 or more" $where $label . }}
+      {{ errorf "%s: %q has the value %v, not a number of 0 or more" $where (printf "%v" $label) . }}
     {{ end }}
     {{ $values = $values | append $n.n }}
     {{ $total = add $total $n.n }}
@@ -152,15 +154,16 @@
   {{ errorf "%s: center only goes with donut" $where }}
 {{ end }}
 
-{{/* Highlighted items (bar and column). */}}
+{{/* Highlighted items (bar and column), compared as text: a year is a number
+     in front matter, and text in a CSV file. */}}
 {{ $highlight := slice }}
 {{ with $c.highlight }}
   {{ if not (in (slice "bar" "column") $type) }}
     {{ errorf "%s: highlight only goes with bar or column" $where }}
   {{ end }}
-  {{ $highlight = cond (reflect.IsSlice .) . (slice .) }}
+  {{ range (cond (reflect.IsSlice .) . (slice .)) }}{{ $highlight = $highlight | append (printf "%v" .) }}{{ end }}
   {{ range $highlight }}
-    {{ if not (where $rows "label" .) }}
+    {{ if not (in $labels .) }}
       {{ errorf "%s: highlight %q isn't one of the labels" $where . }}
     {{ end }}
   {{ end }}
@@ -183,7 +186,7 @@
   {{ $max = math.Max $max $largest }}
   {{ $sum = add $sum .total }}
   {{ $totalText := printf "%s%s%s" $prefix (lang.FormatNumber $decimals .total) $unit }}
-  {{ $items = $items | append (merge . (dict "texts" $texts "totalText" $totalText "highlight" (in $highlight .label))) }}
+  {{ $items = $items | append (merge . (dict "texts" $texts "totalText" $totalText "highlight" (in $highlight (printf "%v" .label)))) }}
   {{ if $multi }}
     {{ $parts := slice }}
     {{ range $k, $t := $texts }}

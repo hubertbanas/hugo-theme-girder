@@ -36,6 +36,15 @@ check(
 );
 check('a download here opens in the same tab', files.includes(`notes.txt>Here</a>`));
 
+has(
+  'a // link goes to the other site, in a new tab',
+  '<a href=//example.com/numbers/ target=_blank rel=noopener>',
+);
+check(
+  'a download with a # in its name keeps the name and type',
+  /Plan%20%232\.pdf>Plan #2\.pdf<.*?download__meta>PDF, /s.test(files),
+);
+
 has('a phone link in Markdown', '<a href=tel:5550100>Call</a>');
 has('a phone link on a button', '<a href=tel:5550101 class=btn');
 has('a phone link on a card', '<a href=tel:5550102>');
@@ -87,10 +96,16 @@ check(
 );
 check('a line over its max stays on the chart', !/points=[^>]*,-/.test(numbers));
 check('a label can be a number, 0 too', numbers.includes('A label of zero. 0: 7; 1: 3'));
+check('a highlight can be a number, for a label from a CSV', /chart__strong>2024</.test(numbers));
 check('a value can have thousands separators', numbers.includes('Text: 12,500'));
 check(
   "a favicon with a slash in front keeps the site's sub-path",
   files.includes(`<link rel=icon href=${base}images/static.svg`),
+);
+
+check(
+  "a photo's caption is text for the viewer, which takes HTML",
+  /data-title=[^>]*&amp;lt;b &amp;amp; width/.test(await read('photos/index.html')),
 );
 
 // A phone photo (400 x 200, EXIF orientation 6: to be turned to 200 x 400).
