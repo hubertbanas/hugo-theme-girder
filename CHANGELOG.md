@@ -4,6 +4,14 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+- Fixed: on paper, the title of a page with a `title_image`, and all of a `layout: blank` page with one, was black text over the photo. They print without the photo now.
+- Fixed: a page whose text opens with a code block, a button, a download, a video, a `details` or a `block` shortcode had no space, or less, above it.
+- Fixed: with `title_band: none`, a blog, a post, a project and the search page started 60px below the title instead of 30px, as other pages do.
+- Fixed: a chart's note and legend sat right against the chart, and the numbers in its table were on the left: the page's own text styles replaced the chart's.
+- Fixed: a chart label or series written as a plain number, such as a year (`label: 2024`), was read out by screen readers as `%!s(int=2024)`.
+- Fixed: a chart label of `0` stopped the build, as if it were missing.
+- Fixed: a project's detail without a `value` left a comment in the page and a warning in the build. It's empty now.
+
 - **Breaking:** the settings deprecated before 1.0 are gone, and stop the build with the name of what to use instead: `dark_mode` and `dark_mode_toggle` (`color_scheme`, `color_scheme_toggle`), and the home page's `tagline`, `buttons`, `featured`, `cards`, `banner` and `logos` (`blocks`). [Upgrading](docs/upgrading.md) has the steps.
 - Stylesheet: the tagline, cards, banner and logos blocks' rules are only in it when a page has `blocks`.
 - **Breaking:** a button without a `link`, in a slide or a block, and a `[params.map]` without `lat` and `lng`, stop the build. The button went to the home page, and the map didn't draw.

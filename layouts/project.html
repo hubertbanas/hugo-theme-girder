@@ -35,7 +35,7 @@
       {{- range .Params.details }}
       <div class="project-details__row">
         <dt>{{ with .icon }}<span class="project-details__icon">{{ partial "girder/helpers/icon.html" . }}</span>{{ end }}{{ .label }}</dt>
-        <dd>{{ $.RenderString (printf "%v" .value) }}</dd>
+        <dd>{{ if ne .value nil }}{{ $.RenderString (printf "%v" .value) }}{{ end }}</dd>
       </div>
       {{- end }}
     </dl>

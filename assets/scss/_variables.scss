@@ -126,8 +126,9 @@ $font-body: map.get($-site, 'font-body') or ('Source Sans Pro', Helvetica, Arial
 $font-heading: map.get($-site, 'font-heading') or ('Montserrat', Helvetica, Arial, sans-serif);
 
 // What else a page's text can open with, besides a paragraph, a bulleted
-// list or an h2, to start as far below the breadcrumb bar as those.
-$text-starts: ':where(h1, h3, h4, h5, h6, ol, dl, blockquote, table, figure, .highlight)';
+// list or an h2, to start as far below the breadcrumb bar as those. (The
+// div with no class is Hugo's own video shortcodes'.)
+$text-starts: ':where(h1, h3, h4, h5, h6, ol, dl, blockquote, table, figure, pre, details, div:not([class]), .highlight, .btn, .download, .block--inline)';
 
 // Screen widths. Below $breakpoint-tablet, phones: most rows stack into
 // one column. From it, the container is 750px wide; from

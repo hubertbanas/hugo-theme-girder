@@ -71,6 +71,11 @@ check(
   ),
 );
 
+check(
+  'a detail without a value is empty',
+  /<dt>No value yet<\/dt><dd><\/dd>/.test(await read('work/one/index.html')),
+);
+
 const numbers = await read('numbers/index.html');
 for (const value of ['1,500,000<', '1,500,000.5<', '12,345,678.9<', '2,000,000.0<']) {
   check(`a chart prints ${value.slice(0, -1)}`, numbers.includes(value));
@@ -81,6 +86,7 @@ check(
   ['0.00', '0.25', '0.50', '0.75', '1.00'].every((tick) => numbers.includes(`>${tick}</text>`)),
 );
 check('a line over its max stays on the chart', !/points=[^>]*,-/.test(numbers));
+check('a label can be a number, 0 too', numbers.includes('A label of zero. 0: 7; 1: 3'));
 check('a value can have thousands separators', numbers.includes('Text: 12,500'));
 check(
   "a favicon with a slash in front keeps the site's sub-path",

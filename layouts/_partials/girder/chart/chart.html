@@ -119,7 +119,7 @@
 {{ $rows := slice }}
 {{ $decimals := 0 }}
 {{ range $raw }}
-  {{ if not .label }}{{ errorf "%s: an item with no label" $where }}{{ end }}
+  {{ if and (not .label) (ne .label 0) }}{{ errorf "%s: an item with no label" $where }}{{ end }}
   {{ $label := .label }}
   {{ $given := slice .value }}
   {{ if $multi }}
@@ -187,11 +187,11 @@
   {{ if $multi }}
     {{ $parts := slice }}
     {{ range $k, $t := $texts }}
-      {{ $parts = $parts | append (printf "%s %s" (index $series $k) $t) }}
+      {{ $parts = $parts | append (printf "%v %s" (index $series $k) $t) }}
     {{ end }}
-    {{ $spoken = $spoken | append (printf "%s: %s" .label (delimit $parts ", ")) }}
+    {{ $spoken = $spoken | append (printf "%v: %s" .label (delimit $parts ", ")) }}
   {{ else }}
-    {{ $spoken = $spoken | append (printf "%s: %s" .label (index $texts 0)) }}
+    {{ $spoken = $spoken | append (printf "%v: %s" .label (index $texts 0)) }}
   {{ end }}
 {{ end }}
 
