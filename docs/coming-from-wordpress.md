@@ -30,7 +30,7 @@ Whichever you use, read the result before relying on it: converters keep what th
 
 ### 3. Set up the site
 
-Follow the README's [Quick start](../README.md#quick-start), then copy the demo's `hugo.toml` and fill it in: the site's `title`, `baseURL` (your domain), and the settings in the [table below](#theme-options-and-their-girder-settings). Add `enableRobotsTXT = true` for a `robots.txt` that points at the sitemap.
+Follow the README's [Quick start](../README.md#quick-start), then fill in its `hugo.toml`, with parts copied from the demo's: the site's `title`, `baseURL` (your domain), and the settings in the [table below](#theme-options-and-their-girder-settings). Add `enableRobotsTXT = true` for a `robots.txt` that points at the sitemap.
 
 ### 4. Put the pages where their addresses are
 

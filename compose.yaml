@@ -4,7 +4,7 @@ name: hugo-theme-girder
 
 services:
   hugo:
-    # Hugo's official image: the extended edition, with Dart Sass bundled.
+    # Hugo's official image: with Dart Sass bundled.
     # CI builds with this same image (.github/workflows/ci.yml).
     image: ghcr.io/gohugoio/hugo:v0.173.1@sha256:de8d15c3cdc2b0b595e83231d8d0bc4ca741516e57fdd5c41a0988ab258ae227
     # Straight to hugo (the image's default entrypoint would npm install).
