@@ -1,7 +1,8 @@
-{{/* The body of a page or section page. Front matter, all optional:
-       logo_image     a logo above the text (path under assets/), linked to
+{{/* The body of a page or section page. Its pictures are files in the
+     page's bundle or under assets/. Front matter, all optional:
+       logo_image     a logo above the text, linked to
                       logo_link; logo_in_column narrows it to a third
-       image          a photo beside the text (path under assets/)
+       image          a photo beside the text
        intro          with image: Markdown shown beside the photo, with the
                       page's content below the pair instead
        facts          a list of short points (Markdown), under facts_heading
@@ -14,7 +15,7 @@
        list_pages     true: list this section's pages at the end */}}
 {{ with .Params.logo_image }}
   <div class="page-logo{{ if $.Params.logo_in_column }} page-logo--in-column{{ end }}">
-    {{ $logo := partial "girder/helpers/img.html" (dict "src" . "alt" (or $.Params.logo_alt $.Title) "width" 300 "class" "page-logo__img") }}
+    {{ $logo := partial "girder/helpers/img.html" (dict "page" $ "src" . "alt" (or $.Params.logo_alt $.Title) "width" 300 "class" "page-logo__img") }}
     {{ with $.Params.logo_link }}
       {{ partial "girder/helpers/anchor.html" (dict "dest" . "content" $logo) }}
     {{ else }}
@@ -30,7 +31,7 @@
       {{ with $.Params.intro }}{{ . | $.RenderString (dict "display" "block") }}{{ else }}{{ $main }}{{ end }}
     </div>
     <div class="prose-with-photo__photo">
-      {{ partial "girder/helpers/img.html" (dict "src" . "alt" ($.Params.image_alt | default "") "width" 450) }}
+      {{ partial "girder/helpers/img.html" (dict "page" $ "src" . "alt" ($.Params.image_alt | default "") "width" 450) }}
     </div>
   </div>
   {{ with $.Params.intro }}{{ $main }}{{ end }}
@@ -47,7 +48,7 @@
 {{ if or .Params.figures $charts }}
   <div class="figure-row">
     {{ range .Params.figures }}
-      {{ partial "girder/helpers/img.html" (dict "src" .src "alt" .alt "width" 400) }}
+      {{ partial "girder/helpers/img.html" (dict "page" $ "src" .src "alt" .alt "width" 400) }}
     {{ end }}
     {{ range $charts }}
       {{ partial "girder/chart/chart.html" (dict "chart" . "page" $) }}

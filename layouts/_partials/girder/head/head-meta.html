@@ -1,6 +1,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} – {{ site.Title }}{{ end }}</title>
+{{- $title := partial "girder/head/title.html" . }}
+{{- /* A blog's second page and on say which they are. */}}
+{{- with partial "girder/blog/blog-pager.html" . }}{{ if gt .PageNumber 1 }}{{ $title = printf "%s – %s" $title (T "pagination_page" .PageNumber) }}{{ end }}{{ end }}
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ $title }} – {{ site.Title }}{{ end }}</title>
 {{ with or .Description site.Params.description }}
 <meta name="description" content="{{ . }}">
 {{ end }}
@@ -19,9 +22,10 @@
 {{/* The web fonts are declared in assets/scss/_fonts.scss (and the site's
      own in site-fonts.html). Every page uses these files at the top, so
      fetch them alongside the stylesheet instead of after it. */}}
+{{ $types := dict ".woff2" "font/woff2" ".woff" "font/woff" ".ttf" "font/ttf" ".otf" "font/otf" }}
 {{ range partial "girder/head/font-preloads.html" . }}
   {{ with . }}
-<link rel="preload" href="{{ .RelPermalink }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ .RelPermalink }}" as="font" type="{{ index $types (path.Ext .RelPermalink) }}" crossorigin>
   {{ end }}
 {{ end }}
 

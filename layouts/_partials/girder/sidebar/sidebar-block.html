@@ -31,7 +31,7 @@
   <h2 class="sidebar-block__heading">{{ .heading | default (T "recent_posts") }}</h2>
   <ul class="sidebar-nav recent-posts">
       {{- range first (int (.count | default 5)) $blog.RegularPagesRecursive.ByDate.Reverse }}
-    <li><a href="{{ .RelPermalink }}"{{ if eq . $page }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a><time class="recent-posts__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time></li>
+    <li><a href="{{ .RelPermalink }}"{{ if eq . $page }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>{{ if not .Date.IsZero }}<time class="recent-posts__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>{{ end }}</li>
       {{- end }}
   </ul>
   {{- else if eq $type "terms" }}

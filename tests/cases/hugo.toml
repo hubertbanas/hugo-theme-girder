@@ -29,3 +29,8 @@ themesDir = "../../.."
   [[languages.de.params.fonts.files]]
     family = "Second Font"
     file = "vendor/fonts/montserrat/montserrat-latin.woff2"
+  # Not a real font: only its preload tag is checked.
+  [[languages.de.params.fonts.files]]
+    family = "Third Font"
+    file = "fonts/third.ttf"
+    preload = true

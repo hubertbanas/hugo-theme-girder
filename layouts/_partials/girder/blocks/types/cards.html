@@ -17,9 +17,9 @@
               <div class="home-widget">
                 {{ $alt := $featured.alt | default "" }}
                 {{ $dark := and $featured.image_dark (ne (partialCached "girder/helpers/color-scheme.html" $page "color-scheme").scheme "light") }}
-                {{ $img := partial "girder/helpers/img.html" (dict "src" . "alt" $alt "class" (cond $dark "home-widget__img home-widget__img--light" "home-widget__img") "width" 360) }}
+                {{ $img := partial "girder/helpers/img.html" (dict "page" $page "src" . "alt" $alt "class" (cond $dark "home-widget__img home-widget__img--light" "home-widget__img") "width" 360) }}
                 {{ if $dark }}
-                  {{ $img = printf "%s%s" $img (partial "girder/helpers/img.html" (dict "src" $featured.image_dark "alt" $alt "class" "home-widget__img home-widget__img--dark" "width" 360)) | safeHTML }}
+                  {{ $img = printf "%s%s" $img (partial "girder/helpers/img.html" (dict "page" $page "src" $featured.image_dark "alt" $alt "class" "home-widget__img home-widget__img--dark" "width" 360)) | safeHTML }}
                 {{ end }}
                 {{ with $featured.link }}{{ partial "girder/helpers/anchor.html" (dict "dest" . "content" $img) }}{{ else }}{{ $img }}{{ end }}
               </div>
@@ -29,7 +29,7 @@
         {{ with .cards }}
           <div class="home-grid__cell home-grid__cell--cards">
             {{ range . }}
-              <div class="home-widget">{{ partial "girder/blocks/card.html" . }}</div>
+              <div class="home-widget">{{ partial "girder/blocks/card.html" (dict "card" . "page" $page) }}</div>
             {{ end }}
           </div>
         {{ end }}

@@ -1,7 +1,10 @@
 {{/* Renders an image as WebP with a srcset, so each screen downloads only the
      pixels it shows. SVG files are shown as they are.
      Params:
-       src            path relative to assets/ (or image: a page resource)
+       src            a file's path: under assets/, or with page (the page
+                      whose front matter names it) one in that page's
+                      bundle, which comes first
+       image          the picture itself, a resource, instead of src
        alt, class
        width          the widest it's shown, in CSS px (default: the file's
                       own width). The srcset offers this and twice it (for
@@ -16,8 +19,9 @@
                       shown
        eager          the page's largest image: load now, at high priority */}}
 {{ $img := .image }}
+{{ if and (not $img) .page }}{{ $img = .page.Resources.Get .src }}{{ end }}
 {{ if not $img }}{{ $img = resources.Get .src }}{{ end }}
-{{ if not $img }}{{ errorf "img.html: no image assets/%s" .src }}{{ end }}
+{{ if not $img }}{{ if .page }}{{ errorf "%s: no image %q in the page's bundle or under assets/" .page.Path .src }}{{ else }}{{ errorf "img.html: no image assets/%s" .src }}{{ end }}{{ end }}
 {{ if eq $img.MediaType.SubType "svg" }}
   <img src="{{ ($img | resources.Fingerprint).RelPermalink }}"{{ with .width }} width="{{ . }}"{{ end }}{{ with .height }} height="{{ . }}"{{ end }}{{ with .class }} class="{{ . }}"{{ end }} alt="{{ .alt | default "" }}"{{ if .eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }}>
 {{ else }}

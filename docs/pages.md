@@ -1,6 +1,6 @@
 # Page front matter
 
-What a page's front matter can set. All of it is optional. [Projects](projects.md), the [blog and search](blog.md), [blocks](blocks.md) and [charts](charts.md) have their own pages.
+What a page's front matter can set. All of it is optional. A picture it names (`image`, a slide's, a block's) is a file in the page's bundle, beside its `index.md` or `_index.md`, or one under `assets/`; with the same path in both, the page's own wins. [Projects](projects.md), the [blog and search](blog.md), [blocks](blocks.md) and [charts](charts.md) have their own pages.
 
 - [The home page](#the-home-page)
 - [Any page](#any-page)
@@ -23,7 +23,7 @@ What a page's front matter can set. All of it is optional. [Projects](projects.m
 | `slides_label`    | The carousel's name for screen readers                                                                                                |
 | `blocks`          | The parts under the hero, any [blocks](blocks.md) in any order. The page's own content comes last, unless a `content` block places it |
 
-A slide has an `image` (under `assets/`), with `alt` if the photo says something the text doesn't, a `kicker` (a small line above the heading), a `heading`, a `link` for it, `text` (Markdown) and `buttons` (`label`, `link`, `style`).
+A slide has an `image`, with `alt` if the photo says something the text doesn't, a `kicker` (a small line above the heading), a `heading`, a `link` for it, `text` (Markdown) and `buttons` (`label`, `link`, `style`).
 
 ```yaml
 slides:
@@ -65,7 +65,7 @@ Without a `layout`, a page shows its text and, if set:
 
 | Key                           | What it does                                                                             |
 | ----------------------------- | ---------------------------------------------------------------------------------------- |
-| `image`, `image_alt`          | A photo beside the text, under `assets/`, and its alt text                               |
+| `image`, `image_alt`          | A photo beside the text, and its alt text                                                |
 | `intro`                       | With `image`: Markdown beside the photo, and the page's text below the two               |
 | `facts`, `facts_heading`      | A list of short points (Markdown), and its heading (default "Quick facts")               |
 | `links`, `links_heading`      | A list of links (`title`, `link`), and its heading (default "Learn more"; `""` for none) |

@@ -14,7 +14,7 @@
       {{- if not $p }}{{ errorf "%s: featured_pages block: no page %q" $page.Path . }}{{ end }}
     <li class="featured-pages__item">
       {{- with $p.Params.image }}
-      <a class="featured-pages__picture" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "girder/helpers/img.html" (dict "src" . "image" ($p.Resources.Get .) "alt" "" "width" 360 "height" 203) }}</a>
+      <a class="featured-pages__picture" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "girder/helpers/img.html" (dict "page" $p "src" . "alt" "" "width" 360 "height" 203) }}</a>
       {{- end }}
       {{- $link := printf `<a href="%s">%s</a>` $p.RelPermalink ($p.LinkTitle | htmlEscape) | safeHTML }}
       {{- if eq $level 2 }}
