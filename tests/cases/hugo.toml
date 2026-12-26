@@ -20,6 +20,21 @@ themesDir = "../../.."
   title = "Text us"
   link = "sms:5550105"
 
+# Phone numbers as people write them, and a map pin that's an SVG.
+[params.contact]
+  [[params.contact.phones]]
+    number = "+44 (0)20 7946 0018"
+  [[params.contact.phones]]
+    number = "555 0106 (ext. 2)"
+  [[params.contact.phones]]
+    number = "555 0107 extension 34"
+  [[params.contact.phones]]
+    number = "(555) 010-8000 x5"
+[params.map]
+  lat = 51.47788
+  lng = -0.00147
+  pin = "images/pin.svg"
+
 # Two languages, each with colors and a font file of its own; one with a
 # locale, one without.
 [languages.en]

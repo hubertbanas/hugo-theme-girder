@@ -73,7 +73,7 @@
   {{- $page := . -}}
   {{- range .Params.blocks }}{{ $types = $types | append .type }}{{ end -}}
   {{- range $name, $used := $shortcodes }}{{ if and (not $used) ($page.HasShortcode $name) }}{{ $shortcodes = merge $shortcodes (dict $name true) }}{{ end }}{{ end -}}
-  {{- range slice "blocks" "facts" "intro" "sidebar_blocks" "slides" }}{{ with index $page.Params . }}{{ $texts = $texts | append (printf "%v" .) }}{{ end }}{{ end -}}
+  {{- range slice "blocks" "facts" "intro" "sidebar_blocks" "slides" "charts" "details" }}{{ with index $page.Params . }}{{ $texts = $texts | append (printf "%v" .) }}{{ end }}{{ end -}}
   {{- with .Params.charts }}{{ $charts = true }}{{ end -}}
   {{- with .Params.title_band }}{{ $bands = $bands | append . }}{{ end -}}
   {{- with .Params.title_image }}{{ $titleImage = true }}{{ end -}}
@@ -94,8 +94,9 @@
   {{- $f = merge $f (dict (printf "block-%s" (replace . "_" "-")) (in $types .)) -}}
 {{- end -}}
 {{- /* HasShortcode only knows a page's text, not the Markdown in its front
-       matter (a block's text, facts) and in the site's settings. */ -}}
-{{- $texts = $texts | append (printf "%v %v" site.Params.topbar site.Params.footer) -}}
+       matter (a block's text, facts, a chart's note, a project's
+       details) and in the site's settings. */ -}}
+{{- $texts = $texts | append (printf "%v %v %v" site.Params.topbar site.Params.footer site.Params.copyright) -}}
 {{- range $name, $used := $shortcodes -}}
   {{- if not $used }}{{ $used = gt (len (findRE (printf `\{\{[<%%]\s*%s\b` $name) (delimit $texts "\n") 1)) 0 }}{{ end -}}
   {{- $f = merge $f (dict (printf "shortcode-%s" $name) $used) -}}

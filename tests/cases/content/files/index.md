@@ -26,3 +26,5 @@ blocks:
 ![Assets image](images/asset.svg)
 
 {{< download file="notes.txt" title="Here" />}}
+
+[Odd name](/images/50%25%20C%23.svg)

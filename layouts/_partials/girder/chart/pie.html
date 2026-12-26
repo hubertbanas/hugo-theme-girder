@@ -45,7 +45,7 @@
                long enough: 11.4px a character, 10px to spare. */}}
           {{- $text := index .texts 0 -}}
           {{- $mid := mul math.Pi (sub (add $start $end) 0.5) -}}
-          {{- if and (eq $hole 0.0) (ge (mul $share 2 math.Pi $labelR) (add 10 (mul 11.4 (len $text)))) -}}
+          {{- if and (eq $hole 0.0) (ge (mul $share 2 math.Pi $labelR) (add 10 (mul 11.4 (strings.RuneCount $text)))) -}}
             {{- $labels = $labels | append (dict "i" (add $i 1) "text" $text "x" (mul $labelR (math.Cos $mid)) "y" (mul $labelR (math.Sin $mid))) -}}
           {{- end -}}
           {{- $start = $end -}}

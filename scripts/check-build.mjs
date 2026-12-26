@@ -30,9 +30,11 @@ const SITE_DIR = (process.env.SITE_DIR || 'exampleSite').replace(/\/+$/, '');
 const root = new URL(`../${SITE_DIR}/public/`, import.meta.url);
 const content = new URL(`../${SITE_DIR}/content/`, import.meta.url);
 const problems = [];
-const read = (file) => readFile(new URL(file, root), 'utf8');
+// A file in public/, whatever is in its name (%, #).
+const at = (file) => new URL(file.split('/').map(encodeURIComponent).join('/'), root);
+const read = (file) => readFile(at(file), 'utf8');
 const exists = (file) =>
-  access(new URL(file, root)).then(
+  access(at(file)).then(
     () => true,
     () => false,
   );
@@ -62,7 +64,7 @@ if (!robots.split('\n').includes(`Sitemap: ${SITE}sitemap.xml`)) {
 // A same-site path as a file in public/: /hugo-theme-girder/contact/ ->
 // contact/index.html. Paths outside BASE_PATH don't exist on the site.
 async function resolves(ref) {
-  const pathname = decodeURI(ref.split(/[?#]/)[0]);
+  const pathname = decodeURIComponent(ref.split(/[?#]/)[0]);
   if (!pathname.startsWith(BASE_PATH)) return false;
   const path = pathname.slice(BASE_PATH.length);
   if (path === '' || path.endsWith('/')) return exists(`${path}index.html`);
@@ -150,7 +152,7 @@ for (const file of files.filter((f) => f.endsWith('.css'))) {
 }
 
 for (const file of files) {
-  const info = await stat(new URL(file, root));
+  const info = await stat(at(file));
   if (info.isFile() && info.size > MAX_FILE_BYTES) {
     problems.push(`${file}: ${(info.size / 2 ** 20).toFixed(1)} MiB, over 100 MiB`);
   }

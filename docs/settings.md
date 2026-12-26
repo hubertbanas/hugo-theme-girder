@@ -156,13 +156,13 @@ A column's parts, shown in this order: `text` (Markdown); `menu`, a menu's name,
 
 `[params.map]` puts a map on the contact page, from OpenStreetMap, with no key or account:
 
-| Key                    | What it does                                                    |
-| ---------------------- | --------------------------------------------------------------- |
-| `lat`, `lng`, `zoom`   | The place, and how close (default 15)                           |
-| `title`, `label`       | The marker's name, and the map's name for screen readers        |
-| `pin`                  | Your own marker, a picture under `assets/`                      |
-| `snapshot`             | A picture of the map under `assets/`, shown until the map loads |
-| `tiles`, `attribution` | Another tile server, and its credit                             |
+| Key                    | What it does                                                       |
+| ---------------------- | ------------------------------------------------------------------ |
+| `lat`, `lng`, `zoom`   | The place, and how close (default 15)                              |
+| `title`, `label`       | The marker's name, and the map's name for screen readers           |
+| `pin`                  | Your own marker, a picture under `assets/`; an SVG shows 41px tall |
+| `snapshot`             | A picture of the map under `assets/`, shown until the map loads    |
+| `tiles`, `attribution` | Another tile server, and its credit                                |
 
 ```toml
 [params.contact]
