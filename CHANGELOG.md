@@ -4,6 +4,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 ## [Unreleased]
 
+## [0.15.2] - 2026-12-26
+
 - Fixed: a picture in the page's own bundle works wherever front matter names one: `image`, `logo_image`, `figures`, `slides`, and the `cards` and `logos` blocks. They only looked under `assets/`, and stopped the build. With the same path in both places, the page's own file is used.
 - Fixed: a page without a date showed "January 1, 1" on its post, its card on a blog, category or tag page, and in the sidebar's recent posts. It shows no date now.
 - Fixed: the preload tag for a site's own `.woff`, `.ttf` or `.otf` font (`preload = true`) said it was a `.woff2`.
@@ -187,7 +189,8 @@ All notable changes to this theme are listed here. Versions follow [Semantic Ver
 
 - First version: boxed layout, hero carousel, three-level navigation, page, section, gallery and contact layouts, dark mode (automatic, with a light/dark/automatic button, and an optional dark-scheme logo and featured image), demo site published to GitHub Pages.
 
-[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.15.1...HEAD
+[Unreleased]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.15.2...HEAD
+[0.15.2]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.15.1...v0.15.2
 [0.15.1]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.15.0...v0.15.1
 [0.15.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/hubertbanas/hugo-theme-girder/compare/v0.13.0...v0.14.0
